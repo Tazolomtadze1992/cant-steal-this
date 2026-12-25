@@ -36,7 +36,7 @@ function Head({ id, title }) {
 // whole pages at one scale, the longest first (in screens of 1440 × 900: 13, 8 and 6, on 25 December 2026)
 const PAGES = [
   [BOG, 'bog-page', [420, 3298]],
-  [CREDO, 'credo-page', [420, 2033]],
+  [CREDO, 'credo-page', [420, 2091]],
   [TBC, 'tbc-page', [420, 1462]],
 ];
 
