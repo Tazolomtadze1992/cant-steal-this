@@ -11,9 +11,9 @@
 .main :global(.shared-bento-field) rect{rx:calc(var(--radius-card) - 1px)}
 .main :global(.product-heading) h3{font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
 
-/* ── The new calculators: the title and the tabs over the middle of the card, as BOG has (25 Dec 2026) ── */
+/* ── The loan calculator: the title over the middle of the card, as BOG has (25 Dec 2026). The bento's loan card moves the focus here ── */
+.centred:focus{outline:none}
 .main .centred h2{margin-inline:auto;text-align:center}
-.main .centred [role=tablist]{grid-column:1/-1;justify-self:center}
 
 /* ── Mycredo, as on /emigrants ── */
 .main .banner{border-radius:var(--radius-block)}

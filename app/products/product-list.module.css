@@ -11,6 +11,9 @@
 /* photos 16:9 as on the offers page */
 .list{--photo-ratio:16/9}
 
+/* a bank card on its tile (/cards): the whole card, with a shadow of its own */
+.list [data-cutout=card]>img{object-fit:contain;padding:8.5% 0;filter:drop-shadow(0 10px 14px rgb(14 21 43/.22))}
+
 /* Gray cards (DialKit): the gray plate of the hover, always there. It is the card itself, not a plate behind it, so the cards
    end on the page's edges and 24 stands between them; the plates of the hover reach half the gap and would touch.
    On hover the gray is a step darker. Things without a background stand on white. */

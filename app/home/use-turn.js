@@ -94,7 +94,7 @@ export function useAuto(turn, count, look) {
   useEffect(() => {
     if (still || count < 2) return;
     const fill = box.current.querySelector('[data-fill]');
-    const run = clock.current = new Animation(new KeyframeEffect(fill, [{ translate: '-100%' }, { translate: '0' }], { duration: EVERY, fill: 'both' }), document.timeline);
+    const run = clock.current = new Animation(new KeyframeEffect(fill, [{ clipPath: 'inset(0 100% 0 0 round 4px)' }, { clipPath: 'inset(0 0% 0 0 round 4px)' }], { duration: EVERY, fill: 'both' }), document.timeline);
     run.onfinish = () => next.current();
     run.pause();
     return () => { clock.current = null; run.cancel(); };

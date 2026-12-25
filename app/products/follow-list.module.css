@@ -1,0 +1,29 @@
+/* The list with one card that follows (FollowList.jsx). The names stop short of the card, so it never stands on words. */
+.wrap{--card:clamp(260px,34vw,420px);position:relative}
+.list{list-style:none;margin:0;padding:0}
+.row{display:flex;flex-direction:column;align-items:flex-start;gap:var(--text-gap);padding:32px 0;border-top:1px solid var(--color-line);color:var(--color-text);text-decoration:none}
+.row>*{max-width:calc(100% - var(--card) - 48px)}
+.row h3{margin:0;font:var(--type-heading);letter-spacing:var(--type-heading-track);text-wrap:balance}
+.row span{font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
+.row:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
+
+/* Its top edge is the list's; the springs bring it to a row's middle, and .lift centres it there. It lets the mouse through to the rows. */
+.stage{position:absolute;z-index:1;top:0;right:24px;width:var(--card);pointer-events:none}
+.lift{translate:0 -50%}
+.card{display:grid;transform-style:preserve-3d}
+.face{--corner:3.73%/5.91%;grid-area:1/1;position:relative;display:block;aspect-ratio:1020/643;border-radius:var(--corner);backface-visibility:hidden;box-shadow:0 1px 2px rgb(14 21 43/.12),0 18px 36px -14px rgb(14 21 43/.38)}
+.face:nth-child(2){transform:rotateX(180deg)}
+.face img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.face img[data-on]{visibility:visible}
+
+/* A phone: the card stays at the top, under the header when it is back, and the list goes under it */
+@media(max-width:640px){
+  .wrap{--card:min(248px,66vw)}
+  .stage{position:sticky;top:0;right:auto;display:grid;place-items:center;width:auto;margin:0 calc(var(--gutter)*-1);padding:20px 0 28px;background:var(--page);transition:top 250ms var(--ease-out)}
+  .lift{width:var(--card);translate:none}
+  .row{padding:24px 0}
+  .row>*{max-width:none}
+  .list>li:first-child .row{border-top:0}
+  :global(html[data-phone=new][data-head=over]) .stage{top:var(--head-high)}
+}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}

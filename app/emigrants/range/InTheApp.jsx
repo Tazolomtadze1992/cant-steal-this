@@ -91,6 +91,6 @@ const WITHOUT = [{ ...DAILY, photo: 'laptop', items: DAILY.items.filter(x => x !
 export default function InTheApp({ transfers }) {
   return <>
     <div className={`${p.variantBody} ${s.look}`}><Arrives /><Grows />{transfers && <Sent wide />}</div>
-    <div className={s.rows}><Open groups={transfers ? WITHOUT : REST} first={[]} /></div>
+    <div className={s.rows}><Open groups={transfers ? WITHOUT : REST} first={-1} /></div>
   </>;
 }

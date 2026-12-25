@@ -12,11 +12,11 @@ const place = (list, value) => ({ '--n': list.length, '--i': list.findIndex(x =>
 
 export const Words = ({ list, className, look }) => <span className={className} data-words aria-hidden="true">{list.map(x => <span key={x.id} className={look}>{x.label}</span>)}</span>;
 
-// Arrow keys, Home and End on a row of tabs. With the keys everything jumps: nothing to wait for.
-export function useTabKeys(tabs, value, onChange) {
+// Arrow keys, Home and End on a row of tabs, or on a column of them (`vertical`). With the keys everything jumps: nothing to wait for.
+export function useTabKeys(tabs, value, onChange, vertical) {
   const rail = useRef(null);
   function onKeyDown(e) {
-    const at = tabs.findIndex(tab => tab.id === value), step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const at = tabs.findIndex(tab => tab.id === value), step = (vertical ? { ArrowDown: 1, ArrowUp: -1 } : { ArrowRight: 1, ArrowLeft: -1 })[e.key];
     const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : step ? (at + step + tabs.length) % tabs.length : -1;
     if (next < 0) return;
     e.preventDefault();

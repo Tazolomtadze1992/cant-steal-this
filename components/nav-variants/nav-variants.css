@@ -291,7 +291,6 @@
 .nvj-drawer .site-mobile-language{font-weight:500}
 .nvj-drawer .site-product-link,.nvj-drawer .site-product-title{color:var(--nav-ink,#193746);font-size:16px;font-weight:400}
 .nvj-drawer .nvx-acc-all{color:var(--nav-ink,#193746);font-size:16px}
-.nvj-drawer .nvx-count,.nvj-drawer .site-group-count{color:var(--nav-muted,#617580);font-weight:400}
 .nvj-drawer .site-mobile-products .site-product-group h3{display:flex;align-items:baseline;gap:6px;font-size:16px;font-weight:500;line-height:1.4}
 .nvj-drawer .site-mobile-products .site-product-group ul{gap:0;margin-top:20px}
 .nvj-drawer .site-mobile-products .site-product-group .site-product-link{display:flex;min-height:0;padding:10px 0}

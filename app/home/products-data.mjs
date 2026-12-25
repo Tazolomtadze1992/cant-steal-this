@@ -9,3 +9,6 @@ export const ALL_SERVICES = 'https://credobank.ge/services';
 const percent = v => `${String(v).replace('.', ',')}%`;
 const forAll = ({ href, rate, effective }) => ({ href, number: percent(rate), note: `ლარში, ეფექტური ${percent(effective)}-დან` });
 export const productGroups = sets.map(g => ({ ...g, items: g.items.map(p => ({ ...p, photo: rowPhotos[p.id] ?? p.photo, href: p.href.split('?')[0], ...(loanTerms[p.id] && forAll(loanTerms[p.id])) })) }));
+
+// Where the bento's card about money transfers leads, the same page as their row's
+export const TRANSFERS = productGroups.flatMap(g => g.items).find(p => p.id === 'remittances').href;

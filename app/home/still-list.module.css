@@ -1,0 +1,31 @@
+/* The still list (StillList.jsx) */
+.look{display:grid;gap:var(--space-24)}
+.list{display:none}
+.panels{display:grid;min-width:0}
+/* one place for all, and no fade: the change is instant, as the photos' is */
+.panel{grid-area:1/1;display:grid;align-content:start;gap:var(--space-16);min-width:0;visibility:hidden}
+.panel[data-on]{visibility:visible}
+@media(min-width:641px) and (max-width:1279px){.panel.panel>div{aspect-ratio:2.2}}
+@media(min-width:1024px){
+  .look{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--grid-gap)}
+  .tabs{display:none}
+  .list{display:grid;grid-column:span 4;align-content:start}
+  .panels{grid-column:5/-1}
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .panel.panel>div{grid-column:1/-1}
+  /* only the colour says which one is picked; the plate under the mouse is the product rows' */
+  .title{position:relative;isolation:isolate;min-height:72px;padding:0;background:none;text-align:left;font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text-secondary);white-space:nowrap}
+  .title[aria-selected=true]{color:var(--color-text)}
+  .title::before{content:'';position:absolute;z-index:-1;inset:4px 0 4px -16px;border-radius:16px}
+  .title:focus-visible{outline:none}
+  .title:focus-visible::before{outline:var(--focus-ring);outline-offset:-3px}
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){.title:hover{color:var(--color-text)}.title:hover::before{background:var(--color-surface)}}
+/* room for three columns: the photo is as tall as the four titles */
+@media(min-width:1280px){
+  .list{grid-column:span 3}
+  .panels{grid-column:4/-1}
+  .panel{grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--grid-gap);align-items:center}
+  .panel.panel>div{grid-column:span 4;aspect-ratio:auto;height:288px}
+  .panel.panel>ul{grid-column:5/-1}
+}

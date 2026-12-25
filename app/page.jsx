@@ -22,7 +22,8 @@ import Calculator from './home/calculators/Calculator';
 import ProductRows from './emigrants/range/Open';
 import Branches from './home/Branches';
 import Offers from './home/Offers';
-import { ALL_SERVICES, productGroups } from './home/products-data.mjs';
+import StillList from './home/StillList';
+import { ALL_SERVICES, productGroups, TRANSFERS } from './home/products-data.mjs';
 import Banner from './home/Banner';
 import BannerDial from './home/BannerDial';
 import { BANNER_FIRST } from './home/banner-first.mjs';
@@ -30,16 +31,17 @@ import MortgageCard from './home/house/MortgageCard';
 import h from './home/home.module.css';
 
 const Views = dynamic(() => import('./home/Views'), { ssr: false });
+const ProductsPanel = dynamic(() => import('./home/ProductsPanel'), { ssr: false });
 
 export default function Home() {
-  const [tab, setTab] = useState('loan');
   const [dialog, setDialog] = useState('');
   const [pick, setPick] = useState(BANNER_FIRST);
-  // A card of the bento opens its tab of the calculator
-  function explore(next) {
-    setTab(next);
-    document.getElementById('calculator').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-    requestAnimationFrame(() => document.getElementById(`calculator-${next}`).focus({ preventScroll: true }));
+  const [products, setProducts] = useState('rows');
+  // The bento's loan card leads down to the calculator
+  function toCalculator() {
+    const section = document.getElementById('calculator');
+    section.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    section.focus({ preventScroll: true });
   }
   return <>
     <a className="skip-link" href="#products">გადადით მთავარ შინაარსზე</a>
@@ -48,11 +50,11 @@ export default function Home() {
       <Banner look={pick.look} />
 
       <section className={h.section} id="products" aria-labelledby="products-title"><SectionHeading id="products-title" title="იპოვე შენთვის საჭირო პროდუქტი" /><div className="product-grid">
-        <ProductCard kind="loan" title="მიიღე სესხი სახლიდან გაუსვლელად" background={<LoanRibbonBackground />} onExplore={() => explore('loan')}><ArtStage width={733} height={698}><CredoPhoneVideo /></ArtStage></ProductCard>
+        <ProductCard kind="loan" title="მიიღე სესხი სახლიდან გაუსვლელად" background={<LoanRibbonBackground />} onExplore={toCalculator}><ArtStage width={733} height={698}><CredoPhoneVideo /></ArtStage></ProductCard>
         <ProductCard kind="split" title="და-ყა-ვი შენს ტემპში" onExplore={() => window.location.assign('/prototypes/dayavi')}><SplitPayment /></ProductCard>
         <MortgageCard />
         <ProductCard kind="card" title="ბარათი ყოველდღიური ფინანსებისთვის" onExplore={() => setDialog('ბარათი ყოველდღიური ფინანსებისთვის')}><BankCard3D><div className="bank-card-art"><ArtStage width={244} height={387}><CardArt /></ArtStage></div></BankCard3D></ProductCard>
-        <ProductCard kind="transfer" title="გააგზავნე და მიიღე ფული საზღვარგარეთ" onExplore={() => explore('currency')}><TransferGlobe /></ProductCard>
+        <ProductCard kind="transfer" title="გააგზავნე და მიიღე ფული საზღვარგარეთ" onExplore={() => window.open(TRANSFERS, '_blank', 'noopener')}><TransferGlobe /></ProductCard>
         <SharedBentoBackground />
       </div></section>
 
@@ -63,14 +65,14 @@ export default function Home() {
 
       <AppShowcase className={h.banner} title="ყველა შენი საბანკო საქმე ერთ სივრცეში" switchable={false} />
 
-      <section className={`${h.section} ${h.centred}`} id="calculator" aria-labelledby="calculator-title">
+      <section className={`${h.section} ${h.centred}`} id="calculator" tabIndex={-1} aria-labelledby="calculator-title">
         <SectionHeading id="calculator-title" title="გამოთვალე მარტივად" />
-        <Calculator id="calculator" loan="consumer" tab={tab} onTab={setTab} />
+        <Calculator loan="consumer" />
       </section>
 
       <section className={h.section} id="services" aria-labelledby="services-title">
         <SectionHeading id="services-title" title="პროდუქტები და სერვისები"><MoreLink href={ALL_SERVICES}>ყველა სერვისი</MoreLink></SectionHeading>
-        <ProductRows groups={productGroups} answering />
+        {products === 'list' ? <StillList groups={productGroups} /> : <ProductRows groups={productGroups} answering />}
       </section>
 
       <NewsSection />
@@ -81,6 +83,7 @@ export default function Home() {
       </section>
     </main>
     <BannerDial onPick={setPick} />
+    <ProductsPanel onPick={setProducts} />
     <Views />
     <SiteFooter dial />
     <Window open={Boolean(dialog)} onClose={() => setDialog('')} title={dialog} foot={() => <Button onClick={() => setDialog('')}>დახურვა</Button>}>

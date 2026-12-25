@@ -22,5 +22,4 @@ export function Choice({ label, options, value, onChange }) {
   </Field>;
 }
 
-export const codes = list => list.map(c => ({ id: c, label: `${SYMBOL[c]} ${c}` }));
 export const symbols = list => list.map(c => ({ id: c, label: <><span aria-hidden="true">{SYMBOL[c]}</span><span className={s.said}>{c}</span></> }));

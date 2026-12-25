@@ -7,9 +7,8 @@ import { calcLoans, TRANSFERS_URL, transferCountries } from '../emigrants-data.m
 import { calcCurrencies, convert, currencies, money, rate } from '../rates/rates-data.mjs';
 import { ka, products } from '../sections/loans-data.mjs';
 
-export const TABS = [{ id: 'loan', label: 'სესხი' }, { id: 'deposit', label: 'ანაბარი' }, { id: 'currency', label: 'ვალუტა' }];
-// Three as on the homepage, with what emigrants do most in place of the currency (Tazo, 25 Dec 2026). Before, six: every loan apart, and a goal.
-export const EMIGRANT_TABS = [TABS[0], TABS[1], { id: 'transfer', label: 'გზავნილი' }];
+// Tazo, 25 Dec 2026. Before, six: every loan apart, and a goal. The homepage has the loan alone.
+export const EMIGRANT_TABS = [{ id: 'loan', label: 'სესხი' }, { id: 'deposit', label: 'ანაბარი' }, { id: 'transfer', label: 'გზავნილი' }];
 export const SYMBOL = Object.fromEntries(calcCurrencies.map(c => [c.code, c.symbol]));
 
 const percent = v => `${String(v).replace('.', ',')}%`;
@@ -91,24 +90,5 @@ export function useTransfer() {
     answer: { label: 'საქართველოში მიიღებენ', value: money(convert(amount, currency, 'GEL')), symbol: '₾' },
     lines: [['კურსი Mycredo-ში', `1 ${currency} = ${rate(convert(1, currency, 'GEL'))} ₾`], ['გაგზავნის საკომისიო', 'სისტემის ტარიფით'], ['სისტემა', country.systems.map(name => name.replaceAll(' ', '\u00a0')).join(', '), 'words']],
     action: { label: 'გზავნილების პირობები', href: TRANSFERS_URL, target: '_blank', rel: 'noreferrer' },
-  };
-}
-
-export function useCurrency() {
-  const [amount, setAmount] = useState(1000);
-  const [from, setFrom] = useState('EUR');
-  const [to, setTo] = useState('GEL');
-  const swap = () => { setFrom(to); setTo(from); };
-  const mobile = convert(amount, from, to), branch = convert(amount, from, to, 'branch');
-  const byCode = Object.fromEntries(currencies.map(c => [c.code, c]));
-  const line = from === 'GEL' ? `1 ${to} = ${rate(byCode[to].mobile.sell)} ₾` : to === 'GEL' ? `1 ${from} = ${rate(byCode[from].mobile.buy)} ₾` : `1 ${from} = ${rate(convert(1, from, to))} ${to}`;
-  return {
-    amountLabel: 'გადასაცვლელი თანხა', amount, setAmount, symbol: SYMBOL[from],
-    currencies: calcCurrencies.map(c => c.code), from, to, swap,
-    // picking the currency already on the other side swaps the two
-    setFrom: code => code === to ? swap() : setFrom(code), setTo: code => code === from ? swap() : setTo(code),
-    answer: { label: 'მიიღებ', value: money(mobile), symbol: SYMBOL[to] },
-    lines: [['კურსი Mycredo-ში', line], ['ფილიალში მიიღებდი', `${money(branch)} ${SYMBOL[to]}`], ['სხვაობა', `+${money(Math.max(0, mobile - branch))} ${SYMBOL[to]}`, 'up']],
-    action: { label: 'გადაცვალე Mycredo-ში', href: '#mycredo' },
   };
 }

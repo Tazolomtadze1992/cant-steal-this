@@ -1,10 +1,10 @@
 'use client';
 
-// A list of the bank's products, for /loans and /insurance: the title, the tabs and a card for each product. Three designs to
+// A list of the bank's products, for /loans, /insurance and /cards: the title, the tabs and a card for each product. Three designs to
 // compare in DialKit: rounded, open on white (the one it opens with, Tazo, 22 Dec 2026), the Swiss grid, and gray cards: the rounded
-// ones with the gray they have on hover, always. /insurance has two more, Pill and photo and Price on photo (PillCard.jsx). The page's frame, title and the first two designs are the offers page's own.
+// ones with the gray they have on hover, always. /insurance has two more, Pill and photo and Price on photo (PillCard.jsx), and /cards one more, Card follows (FollowList.jsx). The page's frame, title and the first two designs are the offers page's own.
 //   `page`: { id, title, tabsLabel, panel (the DialKit panel's name), tabs: [[id, label]], items, photos,
-//   kinds: { group: label }, if the cards say their type while all are shown }, from the page's data file
+//   kinds: { group: label }, if the cards say their type while all are shown, design: the one it opens with, if not Rounded }, from the page's data file
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { CardList, ProductCard } from '../../components/Cards';
@@ -14,9 +14,10 @@ import SectionTabs from '../../components/SectionTabs';
 import { useLook } from '../promotions/promo-swiss';
 import top from '../promotions/promo-top.module.css';
 import s from '../promotions/promotions.module.css';
+import FollowList from './FollowList';
 import { KindIcon } from './kind-icons';
 import PillCard, { onPhotoList, pillList } from './PillCard';
-import { PILL, PRICE, designsFor } from './product-designs.mjs';
+import { FOLLOW, PILL, PRICE, designsFor } from './product-designs.mjs';
 import l from './product-list.module.css';
 
 const ProductDial = dynamic(() => import('./product-dial'), { ssr: false });
@@ -24,28 +25,28 @@ const ProductDial = dynamic(() => import('./product-dial'), { ssr: false });
 const away = href => (href.startsWith('https:') ? { target: '_blank', rel: 'noreferrer' } : {});
 
 export default function ProductList({ page, initial }) {
-  const { id: name, tabs, items, photos: fresh, kinds } = page;
+  const { id: name, tabs, items, photos: fresh, kinds, design: first = 'now' } = page;
   const [tab, setTab] = useState(tabs.some(([id]) => id === initial.tab) ? initial.tab : 'all');
   const [photos, setPhotos] = useState(initial.photos === 'bank' ? 'bank' : 'new');
   const [pill, setPill] = useState(initial.pill !== '0');
   const designs = designsFor(items), typeOf = Object.fromEntries(tabs);
-  const look = useLook(initial, { design: 'now', main: '#products-main', lines: l, designs });
+  const look = useLook(initial, { design: first, main: '#products-main', lines: l, designs });
   const { design, swiss, three, columns, sides, corners, list } = look;
   const pilled = design === PILL || design === PRICE;
-  const shown = tab === 'all' ? items : items.filter(item => item.group === tab);
+  const shown = tab === 'all' ? items : items.filter(item => item.group === tab || item.also === tab);
   // The address keeps what differs from the defaults, so a tab or a look can be shared.
   useEffect(() => {
     const url = new URL(window.location.href), keep = (key, value, on) => (on ? url.searchParams.set(key, value) : url.searchParams.delete(key));
     keep('tab', tab, tab !== 'all');
     keep('photos', 'bank', photos === 'bank');
     keep('pill', '0', !!kinds && !pill);
-    keep('design', design, design !== 'now');
+    keep('design', design, design !== first);
     keep('row', '4', !three);
     keep('columns', '0', swiss && !columns);
     keep('sides', '0', swiss && !sides);
     keep('corners', corners, swiss && corners !== '8');
     window.history.replaceState(null, '', url);
-  }, [tab, photos, kinds, pill, design, swiss, three, columns, sides, corners]);
+  }, [tab, photos, kinds, pill, design, first, swiss, three, columns, sides, corners]);
   // On a phone the row of tabs is wider than the screen: the picked one comes to the middle.
   const rail = useRef(null);
   useEffect(() => {
@@ -61,14 +62,14 @@ export default function ProductList({ page, initial }) {
         <SectionTabs id={name} label={page.tabsLabel} value={tab} onChange={setTab} tabs={tabs.map(([id, label]) => ({ id, label, panel: 'list' }))} />
       </div>
       <section id={`${name}-list-panel`} role="tabpanel" aria-labelledby={`${name}-${tab}`}>
-        <CardList className={`${l.list} ${three ? l.three : ''} ${design === 'gray' ? l.gray : ''} ${pilled ? pillList : ''} ${design === PRICE ? onPhotoList : ''} ${list.className}`}>
+        {design === FOLLOW ? <FollowList key={tab} items={shown} /> : <CardList className={`${l.list} ${three ? l.three : ''} ${design === 'gray' ? l.gray : ''} ${pilled ? pillList : ''} ${design === PRICE ? onPhotoList : ''} ${list.className}`}>
           {shown.map(({ id, group, before, title, text, fact, short, href, photo }) => {
             const picture = photos === 'bank' ? { photo } : { photo: fresh[id].src, at: fresh[id].at, cutout: fresh[id].cutout };
             const full = (before ?? '') + title;
             if (pilled) return <PillCard key={id} onPhoto={design === PRICE} group={group} type={typeOf[group]} title={full} text={text} fact={design === PRICE && short ? short : fact} href={href} {...away(href)} {...picture} />;
             return <ProductCard key={id} {...list.card} href={href} {...away(href)} kind={pill && tab === 'all' && kinds?.[group] && <><KindIcon kind={group} />{kinds[group]}</>} {...(pill ? { before, title } : { title: full })} fact={fact} {...picture} />;
           })}
-        </CardList>
+        </CardList>}
       </section>
     </main>
     <SiteFooter />

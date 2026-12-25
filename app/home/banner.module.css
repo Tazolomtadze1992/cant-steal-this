@@ -36,7 +36,8 @@
 .dots button{display:grid;place-items:center;width:24px;height:44px;padding:0;background:none;touch-action:manipulation;transition:width 280ms var(--ease-out)}
 .dots button[aria-current]{width:56px}
 .dots span{display:block;width:calc(100% - 16px);height:8px;overflow:hidden;border-radius:4px;background:var(--color-disabled);transition:background-color 120ms ease}
-.dots i{display:block;height:100%;border-radius:inherit;background:var(--color-accent)}
+/* The timer has the main button's gradient (Tazo, 25 Dec 2026), uncovered from its coral end (use-turn.js) */
+.dots i{display:block;height:100%;background:var(--fill-action)}
 .block[data-instant] .dots button{transition:none}
 @media(hover:hover) and (pointer:fine){.dots button:not([aria-current]):hover span{background:var(--color-mark)}}
 

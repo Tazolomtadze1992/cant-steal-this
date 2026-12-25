@@ -143,6 +143,7 @@ function useMenuAim(targetRef, onSelect) {
 }
 
 /* ---------- Panels ---------- */
+// How many products there are is not said (Tazo's boss, 25 Dec 2026). Only a search counts: how much it found, and where.
 function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
   const groups = categories(seg, vert);
   const all = groups.flatMap(g => g.cats);
@@ -158,7 +159,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
   const setQuery = value => { onQuery(value); setOnly(-1); };
   const index = lock < all.length ? lock : 0;
   const selected = searching ? only : index;
-  const cur = all[index] ?? { name: '', n: 0, subs: [] };
+  const cur = all[index] ?? { name: '', subs: [] };
   const { cols, subs } = layout(cur);
   const shown = searching ? foundCats.filter((c, i) => c.found && (only < 0 || i === only)) : [];
   let offset = 0;
@@ -170,7 +171,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
           const from = offset;
           offset += g.cats.length;
           return <div key={g.label} className="nvj-group">
-            <div className="nvj-group-head"><span>{g.label}</span><span>{searching ? g.found : g.n}</span></div>
+            <div className="nvj-group-head"><span>{g.label}</span>{searching && <span>{g.found}</span>}</div>
             {g.cats.map((c, k) => {
               const i = from + k;
               const empty = searching && !c.found;
@@ -178,7 +179,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
               return <button key={c.name} type="button" role="tab" className="nvj-cat" aria-selected={i === selected} disabled={empty} data-empty={empty ? '' : undefined} onClick={choose} onMouseEnter={event => { if (!searching) aim.enter(i, event); }}>
                 <Icon name={c.icon} className="nvj-cat-icon" />
                 <span className="nvj-cat-name">{c.name}</span>
-                <span className="nvj-cat-n">{searching ? c.found : c.n}</span>
+                {searching && <span className="nvj-cat-n">{c.found}</span>}
               </button>;
             })}
           </div>;
@@ -201,7 +202,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
         </div>
       : <div ref={listRef} className="nvj-list" role="tabpanel">
           <div key={cur.name} className="nvj-list-body nvj-list-swap">
-            <p className="nvj-list-head">{cur.name}<span>{cur.n} პროდუქტი</span></p>
+            <p className="nvj-list-head">{cur.name}</p>
             <div className="nvj-list-grid" style={{ '--nvj-cols': cols }}>
               {subs.map((sb, n) => <section key={`${cur.name}-${n}`} className="nvj-sub">
                 {sb.t && <h3>{sb.t}</h3>}
@@ -209,7 +210,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
               </section>)}
             </div>
           </div>
-          <div className="site-menu-footer nvj-list-footer"><NavigationMenu.Link asChild><Destination className="site-footer-link" href={categoryHref(cur)} onClick={onChoose}>ყველა - {cur.name} ({cur.n})<Arrow /></Destination></NavigationMenu.Link></div>
+          <div className="site-menu-footer nvj-list-footer"><NavigationMenu.Link asChild><Destination className="site-footer-link" href={categoryHref(cur)} onClick={onChoose}>ყველა - {cur.name}<Arrow /></Destination></NavigationMenu.Link></div>
         </div>}
   </div>;
 }
@@ -318,7 +319,7 @@ function ClassicSegments({ seg, vert, home, onPick }) {
 }
 
 function mobileSections(seg, vert) {
-  const products = { id: 'products', label: 'პროდუქტები', kind: 'compact', groups: categories(seg, vert).flatMap(g => g.cats).map((c, i) => ({ id: `m-${i}`, label: c.name, count: c.n, href: categoryHref(c) === '#' ? undefined : categoryHref(c), links: unique(c.subs.flatMap(sb => sb.items).map(x => ({ label: x.name, href: href(x.url) }))) })) };
+  const products = { id: 'products', label: 'პროდუქტები', kind: 'compact', groups: categories(seg, vert).flatMap(g => g.cats).map((c, i) => ({ id: `m-${i}`, label: c.name, href: categoryHref(c) === '#' ? undefined : categoryHref(c), links: unique(c.subs.flatMap(sb => sb.items).map(x => ({ label: x.name, href: href(x.url) }))) })) };
   const packages = { id: 'packages', label: 'პაკეტები', kind: 'compact', groups: [{ id: 'm-packs', label: 'პაკეტები', href: href('/packages'), links: J.packs.map(p => ({ label: p.name, href: href(p.url) })) }] };
   const rest = (J.sections[seg] ?? []).filter(s => s.key !== 'packages').map(s => ({ id: s.key, label: s.title, href: href(s.url) }));
   return [products, packages, ...rest];

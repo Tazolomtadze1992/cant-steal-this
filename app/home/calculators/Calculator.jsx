@@ -2,18 +2,19 @@
 
 // The calculator of the homepage and of /emigrants (25 Dec 2026), after a comparison with BOG's: questions on the left, the answer on the right and the
 // biggest thing in the card. The few choices are in view instead of in menus, and the limits are said before you break them.
-// The homepage has three tabs and the loans' terms for everyone (loan-terms.mjs); /emigrants has three of its own, on its own terms
+// The homepage has the loan alone, on the terms for everyone (loan-terms.mjs): its deposit and currency tabs went at the word of Tazo's boss,
+// 25 Dec 2026 (in git at b701c64). /emigrants has three tabs, on its own terms
 // (../../emigrants/calculators/CalculatorSection.jsx). The sums are in ../../emigrants/calculators/use-calculator.js.
 import { useState } from 'react';
 import Button from '../../../components/Button';
-import { Info, Swap } from '../../../components/icons';
+import { Info } from '../../../components/icons';
 import Roll, { Fade } from '../../emigrants/calculators/Roll';
-import { LOANS, TABS, useCurrency, useDeposit, useLoan } from '../../emigrants/calculators/use-calculator';
+import { LOANS, useLoan } from '../../emigrants/calculators/use-calculator';
 import Amount from '../../emigrants/sections/Amount';
 import TabFrame from '../../emigrants/sections/TabFrame';
 import { loanTerms } from '../loan-terms.mjs';
 import Kinds, { KindIcon } from './Kinds';
-import { Choice, codes, Menu, symbols } from './parts';
+import { Choice, Menu, symbols } from './parts';
 import s from './calculators.module.css';
 
 const NOTE = 'განაკვეთები მინიმალურია. ზუსტ პირობებს განაცხადის დამტკიცების შემდეგ გაიგებ.';
@@ -25,15 +26,6 @@ function Product({ calc }) {
   const all = { label: calc.productLabel, value: calc.product, onChange: calc.setProduct };
   if (calc.flags) return <Menu {...all} flags options={calc.products} />; // countries are always too many
   return <div className={s.product}><Menu {...all} options={calc.products} icon={id => <KindIcon id={id} />} /><Kinds {...all} options={kinds(calc.products)} /></div>;
-}
-
-function Exchange({ calc }) {
-  const [turns, setTurns] = useState(0);
-  return <div className={s.pair}>
-    <Choice label="რას ცვლი" options={codes(calc.currencies)} value={calc.from} onChange={calc.setFrom} />
-    <button type="button" className={s.swap} aria-label="ვალუტების გაცვლა" onClick={() => { calc.swap(); setTurns(t => t + 1); }}><span style={{ rotate: `${turns * 180}deg` }}><Swap /></span></button>
-    <Choice label="რას იღებ" options={codes(calc.currencies)} value={calc.to} onChange={calc.setTo} />
-  </div>;
 }
 
 function Answer({ calc, still }) {
@@ -48,10 +40,11 @@ function Answer({ calc, still }) {
 }
 
 // `still`: the last change came from the keys, typed or picked. Then the answer changes at once; after a press it moves (Roll.jsx).
-function Panel({ id, tab, on, use, loan }) {
+// `tab`: the one it belongs to; without it the calculator is alone
+function Panel({ id, tab, on = true, use, loan }) {
   const calc = use(loan), [still, setStill] = useState(false), [left, setLeft] = useState(false);
-  const wrong = calc.over || (left && calc.wrong), money = calc.currencies && !calc.from;
-  return <div className={s.panel} id={`${id}-${tab}-panel`} role="tabpanel" aria-labelledby={`${id}-${tab}`} data-on={on || undefined} inert={!on}
+  const wrong = calc.over || (left && calc.wrong), money = calc.currencies;
+  return <div className={s.panel} {...(tab && { id: `${id}-${tab}-panel`, role: 'tabpanel', 'aria-labelledby': `${id}-${tab}` })} data-on={on || undefined} inert={!on}
     onKeyDownCapture={() => setStill(true)} onPointerDownCapture={() => setStill(false)}>
     <form className={s.ask} onSubmit={e => { e.preventDefault(); document.activeElement.blur(); }}>
       {calc.products && <Product calc={calc} />}
@@ -63,22 +56,22 @@ function Panel({ id, tab, on, use, loan }) {
       </div>
       {/* loans have too many lengths for a switch (Tazo, 25 Dec 2026); deposits have four, all in view */}
       {calc.lengths ? <Menu label="ვადა" options={calc.lengths} value={calc.term} onChange={calc.setTerm} />
-        : calc.terms ? <Choice label="ვადა" options={calc.terms} value={calc.term} onChange={calc.setTerm} /> : calc.from && <Exchange calc={calc} />}
+        : calc.terms && <Choice label="ვადა" options={calc.terms} value={calc.term} onChange={calc.setTerm} />}
     </form>
     <Answer calc={calc} still={still} />
   </div>;
 }
 
-// `tabs`: [{ id, label }], and `use`: what each one counts with, by its id. `loan`: the one it starts with
-export function Tabbed({ id, tabs, use, loan, tab, onTab }) {
+// `tabs`: [{ id, label }], and `use`: what each one counts with, by its id
+export function Tabbed({ id, tabs, use, tab, onTab }) {
   return <TabFrame tabs={tabs} long={tabs.length > 4} value={tab} onChange={onTab} id={id} label="კალკულატორი" className={s.card}>
-    {tabs.map(t => <Panel key={t.id} id={id} tab={t.id} on={t.id === tab} use={use[t.id]} loan={loan} />)}
+    {tabs.map(t => <Panel key={t.id} id={id} tab={t.id} on={t.id === tab} use={use[t.id]} />)}
   </TabFrame>;
 }
 
 // the same three loans, on the terms for everyone
 const loans = LOANS.map(p => { const { apply, limits, ...sum } = loanTerms[p.id]; return { ...p, apply, limits, sum: { terms: p.sum.terms, ...sum } }; });
 const useHomeLoan = first => useLoan(first, undefined, loans);
-const USE = { loan: useHomeLoan, deposit: useDeposit, currency: useCurrency };
 
-export default function Calculator(props) { return <Tabbed tabs={TABS} use={USE} {...props} />; }
+// `loan`: the one it starts with
+export default function Calculator({ loan }) { return <div className={s.card}><Panel use={useHomeLoan} loan={loan} /></div>; }

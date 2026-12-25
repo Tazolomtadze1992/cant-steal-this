@@ -115,7 +115,7 @@ function AccordionSection({ section, open, onToggle, onChoose, buttonRef }) {
     <Collapse open={open} id={id}>
       {/* Only the section opens. A category in it leads to its page (Tazo, 23 Dec 2026); '#' until there is one. */}
       {groups.length === 1 ? <AccordionLinks group={groups[0]} onChoose={onChoose} /> : <ul className="nvx-acc-groups">
-        {groups.map(g => <li key={g.id}><Destination href={g.href ?? '#'} onClick={onChoose}><span>{g.label}{g.count != null && <span className="nvx-count"> {g.count}</span>}</span><Arrow /></Destination></li>)}
+        {groups.map(g => <li key={g.id}><Destination href={g.href ?? '#'} onClick={onChoose}><span>{g.label}</span><Arrow /></Destination></li>)}
       </ul>}
     </Collapse>
   </>;
