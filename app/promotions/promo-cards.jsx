@@ -9,10 +9,10 @@ import { COVER as DAYAVI_COVER, partnerOf } from './promo-dayavi';
 import { WHERE, endOfOffer, logoOf, termText, timing, useNow } from './promo-card';
 import { marked } from './promo-marks';
 
-// `href` and `title` can be changed by a page that shows a few of them (/emigrants); `className` goes to the list, `card` to each card
-export function BankCards({ offers, even, className, card, href = o => `#offer-${o.id}`, title = o => o.title }) {
+// `href`, `title` and `photo` can be changed by a page that shows a few of them (/emigrants); `className` goes to the list, `card` to each card
+export function BankCards({ offers, even, className, card, href = o => `#offer-${o.id}`, title = o => o.title, photo = o => BANK_COVER[o.id] }) {
   const now = useNow();
-  return <CardList even={even} className={className}>{offers.map(o => <OfferCard key={o.id} {...card} href={href(o)} title={title(o)} photo={BANK_COVER[o.id]} end={endOfOffer(o, timing(o, now))} />)}</CardList>;
+  return <CardList even={even} className={className}>{offers.map(o => <OfferCard key={o.id} {...card} href={href(o)} title={title(o)} photo={photo(o)} end={endOfOffer(o, timing(o, now))} />)}</CardList>;
 }
 
 export function DayaviCards({ offers, onOpen, className, card, marks }) {

@@ -3,8 +3,9 @@
 // without its effective one.
 import { sets } from '../emigrants/range/range-data.mjs';
 import { loanTerms } from './loan-terms.mjs';
+import { rowPhotos } from './products-photos.mjs';
 
 export const ALL_SERVICES = 'https://credobank.ge/services';
 const percent = v => `${String(v).replace('.', ',')}%`;
 const forAll = ({ href, rate, effective }) => ({ href, number: percent(rate), note: `ლარში, ეფექტური ${percent(effective)}-დან` });
-export const productGroups = sets.map(g => ({ ...g, items: g.items.map(p => ({ ...p, href: p.href.split('?')[0], ...(loanTerms[p.id] && forAll(loanTerms[p.id])) })) }));
+export const productGroups = sets.map(g => ({ ...g, items: g.items.map(p => ({ ...p, photo: rowPhotos[p.id] ?? p.photo, href: p.href.split('?')[0], ...(loanTerms[p.id] && forAll(loanTerms[p.id])) })) }));

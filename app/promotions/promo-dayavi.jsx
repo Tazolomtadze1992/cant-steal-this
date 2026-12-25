@@ -13,7 +13,7 @@ export { countdown, endOf } from './promo-card';
 export const COVER = {
   o1: '/promotions/dayavi-o1.jpg',
   o2: U('1626806787461-102c1bfaaea1'),  // washing machine
-  o3: U('1592890288564-76628a30a657'),  // smartphone
+  o3: '/assets/offers-draft/smartphone.webp',  // draft, midjourney.com/jobs/a851270f-abef-4cb8-a740-0332a5634a2d (see bank-offer-card.jsx)
   o4: U('1593784991251-92ded75ea290'),  // TV
   o5: U('1522336284037-91f7da073525'),  // hair dryer
   o6: U('1556911220-bff31c812dba'),     // kitchen

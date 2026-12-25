@@ -3,8 +3,9 @@
 import { heroCampaign } from '../emigrants/emigrants-data.mjs';
 import { lede, title } from '../loans/digital-loan/digital-data.mjs';
 
-// Two photos are MJ Pro by ciguleva (mjpro.ai): AI-made, free for own projects, credited. Each one's page stands above it.
-// All five are in public/assets/banner, so the banner works without internet (25 Dec 2026).
+// Tazo's picks for და-ყა-ვი, auto loan and emigrants, 25 Dec 2026: Credo's orange-red or blue is in every picture.
+// DRAFTS: those three are small previews of other people's Midjourney pictures (each one's page stands above it). Make our own before this page goes live, under the same names in public/assets/banner-draft.
+// All five are in the project, so the banner works without internet.
 
 export const SLIDES = [
   // Tazo's photo, and his pick for the first place (25 Dec 2026)
@@ -12,11 +13,11 @@ export const SLIDES = [
   // Tazo's photo, 25 Dec 2026, in place of the კარტლისი offer, and second at his word. The text is the bank's own, credobank.ge/products/student-loan
   { id: 'student', title: 'სტუდენტური სესხი', text: 'მიიღე მხოლოდ სტუდენტური მოწმობის საფუძველზე და დაიწყე გადახდა სწავლის დასრულებიდან 6\u00a0თვის შემდეგ.', href: 'https://credobank.ge/products/student-loan',
     photo: { src: '/assets/banner/student-loan.webp', at: '50% 36%', alt: 'მოღიმარი წითურთმიანი გოგონა' } },
-  // https://mjpro.ai/image/collections/beauty/Street_style_moment_--chaos_20_--ar_34_--exp_10_--raw_--sref__2fca7f08-2a4c-4f6e-8322-73c8877310f5_0
-  { id: 'dayavi', offer: 'b13', text: 'წინასწარ მოითხოვე და-ყა-ვის ლიმიტი, ნებისმიერი ტიპის შემოსავლით.', photo: { src: '/assets/banner/dayavi.webp', at: '50% 48%', alt: 'ღიმილიანი ქალი ახალი პალტოთი და ხელჩანთით' } },
-  // Tazo's pick, 25 Dec 2026. Alexander Popovkin, unsplash.com/photos/kl_eo34ypec (free Unsplash licence)
+  // Draft: midjourney.com/jobs/39a41615-23eb-4091-b87e-21ac7afac674. The card is blank, ours can carry the Credo card
+  { id: 'dayavi', offer: 'b13', text: 'წინასწარ მოითხოვე და-ყა-ვის ლიმიტი, ნებისმიერი ტიპის შემოსავლით.', photo: { src: '/assets/banner-draft/dayavi.webp', at: '50% 40%', alt: 'ორი მოცინარი ქალი, ხელში ბარათით' } },
+  // Draft: midjourney.com/jobs/97aeae62-4d39-4ff8-8648-36a5d5b684ff. No seat belts on, ours must have them. The Kazbegi road before it is still in public/assets/banner
   { id: 'auto', title: 'ავტო სესხი', text: 'შეიძინე ახალი ან მეორადი ავტომობილი მარტივი პირობებით და მართე განაცხადი შენთვის მოსახერხებლად.', href: '/auto-loan',
-    photo: { src: '/assets/banner/auto-loan.webp', alt: 'ავტომობილი ყაზბეგის გზაზე, უკან მყინვარწვერი' } },
-  // https://mjpro.ai/image/collections/beauty/gen_z_having_fun_against_a_blown-out_sky._--chaos_20_--ar_125_5bc9f7b0-5c58-40ef-acee-68ba50bf8d0e_1
-  { id: 'emigrants', title: heroCampaign.title, text: 'გახსენი ანგარიში საზღვარგარეთიდან, ერთი ვიდეოზარით.', href: '/emigrants', photo: { src: '/assets/banner/emigrants.webp', at: '50% 40%', alt: 'მოცინარი გოგონა, რომელსაც ახლობელი ეხუტება' } },
+    photo: { src: '/assets/banner-draft/auto-loan.webp', at: '50% 60%', alt: 'მოღიმარი წყვილი ავტომობილში, მთის გზაზე' } },
+  // Draft: midjourney.com/jobs/4d5813f4-9206-4640-bff6-a1b51068a580
+  { id: 'emigrants', title: heroCampaign.title, text: 'გახსენი ანგარიში საზღვარგარეთიდან, ერთი ვიდეოზარით.', href: '/emigrants', photo: { src: '/assets/banner-draft/emigrants.webp', at: '50% 50%', alt: 'მოცინარი ოჯახი სელფის იღებს' } },
 ];

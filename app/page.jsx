@@ -70,7 +70,7 @@ export default function Home() {
 
       <section className={h.section} id="services" aria-labelledby="services-title">
         <SectionHeading id="services-title" title="პროდუქტები და სერვისები"><MoreLink href={ALL_SERVICES}>ყველა სერვისი</MoreLink></SectionHeading>
-        <ProductRows groups={productGroups} />
+        <ProductRows groups={productGroups} answering />
       </section>
 
       <NewsSection />

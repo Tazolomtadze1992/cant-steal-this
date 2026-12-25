@@ -13,7 +13,11 @@
 .item[data-open] .body{grid-template-rows:1fr}
 .body>div{overflow:hidden;min-height:0;margin-inline:-16px;padding-inline:16px}
 .in{display:grid;gap:var(--space-16);padding-bottom:var(--space-32)}
-.in img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:var(--radius-block)}
+.photo{position:relative;aspect-ratio:1.6;overflow:hidden;border-radius:var(--radius-block)}
+.photo img{width:100%;height:100%;object-fit:cover}
+/* A photo for every row on one strip, a gap between them so that no edge of the next one shows (Answering) */
+.strip{--gap:12px;display:grid;grid-auto-rows:100%;gap:var(--gap);height:100%;transform:translateY(calc(var(--on)*(-100% - var(--gap))))}
+@media(hover:none){.strip{transform:none}.strip img:not(:first-child){display:none}}
 /* the phone: the names under an open title are gone, so the photo moves up into their place */
 @media(max-width:1023px){.body{transition-property:grid-template-rows,margin-top}.item[data-open] .body{margin-top:-20px}}
 @media(min-width:1024px){
@@ -21,7 +25,7 @@
   .inside{grid-row:1;grid-column:2;font-size:16px}
   .item i{grid-column:3}
   .in{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--grid-gap);align-items:center;padding-bottom:var(--space-40)}
-  .in img{grid-column:span 5;aspect-ratio:1.7}
+  .photo{grid-column:span 5;aspect-ratio:1.7}
   .in ul{grid-column:6/-1}
 }
 /* the plate of the product rows inside, clear of the dashed lines */
