@@ -43,7 +43,7 @@ function Panel({ own }) {
     if (url.href !== location.href) history.replaceState(null, '', url);
   }, [look]);
   return <>
-    {own && <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} productionEnabled />}
+    {own && <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} />}
     <DialTips tips={TIPS} />
   </>;
 }

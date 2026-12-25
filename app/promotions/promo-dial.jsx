@@ -41,7 +41,7 @@ export default function PromoDial({ design, onDesign, row, onRow, columns, onCol
     return () => { window.removeEventListener('focusin', keep, true); window.removeEventListener('focusout', keep, true); };
   }, []);
   return <>
-    <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} productionEnabled />
+    <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} />
     <ColumnsView />
     <SpacingView />
     <DialTips tips={TIPS} />

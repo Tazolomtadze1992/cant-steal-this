@@ -27,6 +27,6 @@ export default function GlobeDialKit({ onFramingChange }) {
 
   // DialRoot portals to the body. Stop React's portal events reaching the card.
   return <div onClick={event => event.stopPropagation()}>
-    <DialRoot position="bottom-left" theme="light" defaultOpen productionEnabled />
+    <DialRoot position="bottom-left" theme="light" defaultOpen />
   </div>;
 }

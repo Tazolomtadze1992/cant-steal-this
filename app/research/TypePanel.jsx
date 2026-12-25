@@ -36,7 +36,7 @@ export default function TypePanel() {
     for (const [name, value] of Object.entries(set)) main.style.setProperty(name, value);
   }, [v]);
   return <>
-    <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} productionEnabled />
+    <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} />
     <DialTips tips={TIPS} />
   </>;
 }

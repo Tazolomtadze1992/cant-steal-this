@@ -31,7 +31,8 @@ export default function DialPanels({ onDesign, onNavigation, onLooks, onTransfer
     {all && <><ButtonPanel onButtons={onButtons} /><ThemePanel onTheme={onTheme} /><HeroButtonPanel /><HeroPanel /><GlobePanel /><LayoutPanel /><WidthPanel /><SpacePanel /><TypePanel /></>}
     <ColumnsView />
     <SpacingView />
-    <DialRoot position="bottom-right" theme="light" productionEnabled />
+    {/* Every DialRoot of the site is without `productionEnabled`: the panels show with `npm run dev` only, never on the live site (25 Dec 2026) */}
+    <DialRoot position="bottom-right" theme="light" />
     <DialTips tips={TIPS} />
   </>;
 }

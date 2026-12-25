@@ -40,7 +40,7 @@ export default function ProductDial({ name, designs, look, photos, setPhotos, pi
   useEffect(() => setSides(picked.sideLines), [picked.sideLines, setSides]);
   useEffect(() => setCorners(picked.corners), [picked.corners, setCorners]);
   return <>
-    <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} productionEnabled />
+    <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} />
     <ColumnsView />
     <SpacingView />
     <DialTips tips={{ ...TIPS, [name]: OFFER_TIPS['Offers page'] }} />

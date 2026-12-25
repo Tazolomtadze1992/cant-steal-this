@@ -27,6 +27,6 @@ export default function DayaviDialKit({ onSettingsChange, mountRoot = true }) {
 
   // When both editors are requested, the existing globe root displays both panels.
   return mountRoot ? <div onClick={event => event.stopPropagation()}>
-    <DialRoot position="bottom-left" theme="light" defaultOpen productionEnabled />
+    <DialRoot position="bottom-left" theme="light" defaultOpen />
   </div> : null;
 }

@@ -30,7 +30,7 @@ export default function LoanDial({ design, setDesign, layout, setLayout, income,
   useEffect(() => setLayout(picked.layout), [picked.layout, setLayout]);
   useEffect(() => setIncome(picked.income), [picked.income, setIncome]);
   return <>
-    <DialRoot position="bottom-left" theme="light" defaultOpen={window.innerWidth > 700} productionEnabled />
+    <DialRoot position="bottom-left" theme="light" defaultOpen={window.innerWidth > 700} />
     <ColumnsView />
     <SpacingView />
     <DialTips tips={TIPS} />
