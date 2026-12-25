@@ -59,14 +59,9 @@ export function seeded(seed) {
 }
 
 export const FONT = 'Inter, Georgian, "Helvetica Neue", Arial, sans-serif';
-/* What the scenes are drawn with, a set for each theme of the page. main: the filled card and the head; accent: the ring, the tick and
-   the edges; scan: the band on the head; soft: the hatching; dots: the calendar's outlines; card: the bank card, top to bottom. A scene reads them when it draws. */
-const SETS = {
-  blue: { ink: '#223946', label: '#5c6a74', main: '#1e6e91', accent: '#fc6250', scan: '#fc6250', soft: '#7fafc9', dots: '#6f9fb9', card: ['#e25a43', '#dc4838', '#d43a2f'], shadow: '18,62,84', cardShadow: '122,36,24' },
-  orange: { ink: '#282625', label: '#686565', main: '#f94916', accent: '#f94916', scan: '#b0310c', soft: '#fdad99', dots: '#fe8264', card: ['#fe6a3d', '#f94916', '#e8420f'], shadow: '99,25,5', cardShadow: '137,36,8' },
-};
-export const COLORS = { ...SETS.blue };
-export const setSceneColors = theme => Object.assign(COLORS, SETS[theme]);
+/* What the scenes are drawn with. main: the filled card and the head; accent: the ring, the tick and the edges; scan: the band on
+   the head; soft: the hatching; dots: the calendar's outlines; card: the bank card, top to bottom. */
+export const COLORS = { ink: '#223946', label: '#5c6a74', main: '#1e6e91', accent: '#fc6250', scan: '#fc6250', soft: '#7fafc9', dots: '#6f9fb9', card: ['#e25a43', '#dc4838', '#d43a2f'], shadow: '18,62,84', cardShadow: '122,36,24' };
 export const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 
 const images = new Map();

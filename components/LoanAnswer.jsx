@@ -1,6 +1,6 @@
 // What every calculator answers: its number and the facts under it, name on the left and number on the right, all at 14, the numbers
 // in Strong (23 Dec 2026; they were 48, then 20, in the wide cards). On the homepage, /emigrants (section and windows), /expats and /loans/digital-loan.
-import Roll, { Fade } from '../app/emigrants/calculators/polished/Roll';
+import Roll, { Fade } from '../app/emigrants/calculators/Roll';
 import { Info } from './icons';
 import s from './LoanAnswer.module.css';
 

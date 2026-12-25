@@ -89,7 +89,7 @@ export default function StepsPlay({ loan: now, link }) {
   return <section className={s.section} aria-labelledby={id}><div className={s.play}>
     <div className={s.left}>
       <div className={s.title}><SectionHeading id={id} title={stepsTitle} alone /></div>
-      <ol className={`${list.list} ${s.list}`} data-kind="open">{steps.map((x, i) => {
+      <ol className={`${list.list} ${s.list}`}>{steps.map((x, i) => {
         const on = i === open;
         return <li key={x.name} data-on={on || undefined}>
           <button type="button" className={list.step} aria-pressed={on} onClick={() => { go(i); setPaused(false); }}>

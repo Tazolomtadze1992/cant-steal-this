@@ -1,0 +1,59 @@
+/* InTheApp.jsx */
+.look{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
+.look p{margin:0}
+.rows{margin-top:var(--space-32)}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-24);min-height:432px;padding:var(--space-32);overflow:hidden;border-radius:var(--radius-block);background:var(--color-surface);color:var(--color-text)}
+.look .card:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.copy{display:grid;justify-items:start}
+.look.look .copy h3{margin:0;font:var(--type-heading);font-size:24px;letter-spacing:var(--type-title-track);color:var(--color-text)}
+.look .copy p{max-width:36ch;margin-top:var(--space-8);font:var(--type-text);font-size:16px;color:var(--color-text-secondary);text-wrap:balance}
+.look .more{margin-top:var(--space-16);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link)}
+
+/* The loan: two messages over the card, which runs off the bottom. The second comes in front and the first steps back */
+.stage{position:relative;height:264px;margin-bottom:calc(var(--space-32)*-1)}
+.blue{position:absolute;left:50%;bottom:-72px;width:380px;margin-left:-190px}
+.message{position:absolute;top:0;left:50%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:var(--space-12);align-items:center;width:min(100%,440px);height:64px;padding:0 var(--space-20);border-radius:16px;background:var(--color-raised);box-shadow:0 12px 32px -12px oklch(.33 .061 232/.28);font:var(--type-text);font-size:16px;translate:-50% 0;transition:transform 420ms var(--ease-out),opacity 200ms ease}
+.message svg{color:var(--blue-500)}
+.message b{font-weight:550;color:var(--color-up);font-variant-numeric:tabular-nums}
+.second{opacity:0;transform:translateY(-24px) scale(.97)}
+[data-on] .second{opacity:1;transform:none}
+[data-on] .first{transform:translateY(12px) scale(.94)}
+
+/* The deposit: a white panel that runs off the bottom of the card */
+.panel{display:flex;flex-direction:column;align-items:stretch;height:264px;margin-bottom:calc(var(--space-32)*-1);padding:var(--space-24) var(--space-24) 0;overflow:hidden;border-radius:16px 16px 0 0;background:var(--color-raised);font:var(--type-text);font-size:16px}
+.big{position:relative;font:var(--type-title);letter-spacing:var(--type-title-track);font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{margin-left:.24em;font-size:inherit;font-weight:inherit}
+.up{color:var(--color-up)}
+.label{margin-top:var(--space-4);font:var(--type-text);color:var(--color-text-secondary)}
+.feed{flex:1;min-height:0;margin-top:var(--space-16);overflow:hidden;border-top:1px solid var(--color-line);mask-image:linear-gradient(#000 72%,transparent)}
+.list{display:block;transform:translateY(-52px);transition:transform 420ms var(--ease-out)}
+[data-on] .list{transform:none}
+.row{display:flex;justify-content:space-between;align-items:center;height:52px;border-bottom:1px solid var(--color-line)}
+.row b{font-weight:550;font-variant-numeric:tabular-nums}
+
+/* Transfers: as wide as the two above, its white panel under the deposit's */
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--space-32)*2 + var(--grid-gap));align-items:center;min-height:0}
+.wide .copy{align-self:start}
+.sent{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);padding:var(--space-24);border-radius:16px;background:var(--color-raised);font:var(--type-text);font-size:16px}
+.end{display:flex;align-items:center;gap:var(--space-12)}
+.end+.end{padding-top:var(--space-16);border-top:1px solid var(--color-line)}
+.end img{border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px oklch(0 0 0/.08)}
+.end b{margin-left:auto;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+.end .big{font:var(--type-title);letter-spacing:var(--type-title-track)}
+.sent .label{margin:0;font-variant-numeric:tabular-nums}
+
+@media(max-width:1100px){.stage,.panel{margin-bottom:-24px}.panel{padding-inline:var(--space-20)}.sent{padding:var(--space-20)}.end{gap:var(--space-8)}.end .big{font-size:22px}}
+@media(min-width:761px) and (max-width:1100px){.card{padding:var(--space-24)}.card.wide{column-gap:calc(var(--space-24)*2 + var(--grid-gap))}}
+@media(max-width:760px){
+  .look{grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
+  .card.wide{grid-template-columns:minmax(0,1fr);gap:var(--space-24)}
+  .rows{margin-top:var(--space-16)}
+  .card{min-height:0;padding:var(--space-24)}
+  .look.look .copy h3{font-size:22px}
+  .stage{height:228px}
+  .blue{width:300px;margin-left:-150px;bottom:-52px}
+  .message{padding:0 var(--space-16)}
+  .panel{height:280px}
+}
+@media(max-width:374px){.end img{display:none}}
+@media(prefers-reduced-motion:reduce){.list,.message{transition:none}}

@@ -1,0 +1,97 @@
+/* Bentos.jsx: the five cards in three looks. What all of them share, then one block for each. Sizes in cqi are parts of the section's width. */
+.wrap{container-type:inline-size}
+.grid{--low:320px;--high:432px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--grid-gap)}
+.item{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-24);grid-column:span 2;min-height:var(--low);padding:var(--space-32);overflow:hidden;border-radius:var(--radius-block);background:var(--color-surface);color:var(--color-text);--quiet:var(--color-text-secondary);--go:var(--color-link)}
+.item:nth-child(-n+2){grid-column:span 3;min-height:var(--high)}
+.item:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.top,.end{position:relative;display:grid;justify-items:start}
+.grid .top h3{margin:0;font:var(--type-heading);font-size:clamp(17px,2.1cqi,24px);letter-spacing:var(--type-title-track);color:inherit}
+.more{display:inline-flex;align-items:center;gap:var(--space-8);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--go)}
+.more svg{transition:transform 200ms var(--ease-out)}
+.top .more{margin-top:var(--space-16)}
+.rate{display:grid;gap:var(--space-4);font:var(--type-text);color:var(--quiet)}
+.rate b{font:var(--type-title);letter-spacing:var(--type-title-track);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rate>b{color:var(--strong,var(--color-text))}
+.rate small{font-size:inherit;font-weight:inherit}
+.rate+.more{margin-top:var(--space-16)}
+.art{position:absolute;inset:0;z-index:-1}
+.whole{white-space:nowrap}
+.photo{display:block;width:100%;height:100%;object-fit:cover;transition:scale 600ms var(--ease-out)}
+.phone{position:absolute;display:block;padding:7px;border-radius:38px;background:oklch(.2 .01 232);box-shadow:0 24px 48px -20px oklch(.2 .04 232/.5);transition:translate 420ms var(--ease-out)}
+.phone img{display:block;width:100%;border-radius:31px}
+.message{display:flex;align-items:center;gap:var(--space-12);width:max-content;max-width:100%;min-height:60px;padding:var(--space-12) var(--space-20);border-radius:16px;background:var(--color-raised);box-shadow:0 0 0 1px oklch(0 0 0/.04),0 12px 32px -12px oklch(.33 .061 232/.28);font:var(--type-text);font-size:16px;color:var(--color-text);transition:translate 420ms var(--ease-out)}
+.message svg{flex:none;color:var(--blue-500)}
+.message b{font-weight:550;color:var(--color-up);font-variant-numeric:tabular-nums;white-space:nowrap}
+.blue{position:absolute;transition:rotate 420ms var(--ease-out),translate 420ms var(--ease-out)}
+
+/* ── Mixed ── */
+.grid[data-look=mix] .item[data-card=mortgage]{--strong:#fff;--quiet:oklch(1 0 0/.86);--go:#fff;color:#fff;background:oklch(.3 .03 232)}
+.grid[data-look=mix] .item[data-card=mortgage] .art::after{content:'';position:absolute;inset:0;background:linear-gradient(oklch(.2 .03 232/.62),transparent 42%,transparent 58%,oklch(.16 .02 232/.8))}
+.grid[data-look=mix] .item[data-card=transfers] .art{inset:auto var(--space-32) var(--space-32)}
+.grid[data-look=mix] .item[data-card=transfers] .end{display:none}
+.grid[data-look=mix] .item[data-card=transfers] .art b:has(+*),.grid[data-look=mix] .item[data-card=transfers] .art [class*=big]{font-size:clamp(28px,4cqi,48px)}
+.grid[data-look=mix] .item[data-card=consumer]{min-height:412px}
+.grid[data-look=mix] .phone{top:204px;left:50%;width:210px;margin-left:-105px}
+.grid[data-look=mix] .item[data-card=consumer] .rate{margin-top:0}
+.grid[data-look=mix] .item[data-card=consumer] .end{position:absolute;top:112px;left:var(--space-32);margin:0}
+.grid[data-look=mix] .item[data-card=consumer] .rate b{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+.grid[data-look=mix] .message{position:absolute;left:var(--space-20);right:var(--space-20);bottom:var(--space-24);width:auto}
+.grid[data-look=mix] .message b{margin-left:auto}
+.grid[data-look=mix] .item[data-on] .message{translate:0 -6px}
+.grid[data-look=mix] .item[data-card=deposits] .rate b{margin-left:-.05em;font-size:clamp(44px,7.4cqi,88px);line-height:1;letter-spacing:-.055em}
+.grid[data-look=mix] .item[data-card=deposits] .rate small{font-size:.3em;letter-spacing:-.02em}
+.grid[data-look=mix] .item[data-card=deposits] .rate{gap:var(--space-12)}
+.grid[data-look=mix] .blue{width:min(108%,420px);left:16%;top:43%;rotate:-14deg}
+.grid[data-look=mix] .item[data-on] .blue{rotate:-10deg;translate:4px -8px}
+
+/* the edge of the card would cut its number in half */
+@media(min-width:1101px){.grid[data-look=mix] .blue text{display:none}}
+
+/* ── Life photos ── */
+.grid[data-look=photos]{--low:400px;--high:460px}
+.grid[data-look=photos] .item,.grid[data-look=object] .item{--strong:#fff;--quiet:oklch(1 0 0/.88);--go:#fff;color:#fff;background:oklch(.3 .03 232)}
+.grid[data-look=photos] .item{justify-content:flex-end;gap:var(--space-12)}
+.grid[data-look=photos] .art::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 12%,oklch(.13 .01 30/.08) 26%,oklch(.13 .01 30/.3) 40%,oklch(.13 .01 30/.6) 54%,oklch(.13 .01 30/.78) 70%,oklch(.12 .01 30/.86))}
+.grid[data-look=photos] .item[data-on] .photo,.grid[data-look=object] .item[data-on] .photo{scale:1.03}
+
+/* ── One object ── */
+.grid[data-look=object]{--low:360px}
+.grid[data-look=object] .item{background:linear-gradient(160deg,oklch(.33 .05 232),oklch(.22 .035 232))}
+.grid[data-look=object] .art:has(.photo)::after{content:'';position:absolute;inset:0;background:linear-gradient(oklch(.16 .02 232/.72),oklch(.16 .02 232/.1) 40%,oklch(.14 .02 232/.2) 52%,oklch(.12 .02 232/.86))}
+.grid[data-look=object] .phone{top:72px;right:6%;width:min(230px,18.7cqi);rotate:8deg}
+.grid[data-look=object] .item[data-on] .phone{translate:0 -8px}
+.grid[data-look=object] .blue{width:78%;left:11%;top:32%;rotate:-8deg}
+.grid[data-look=object] .item[data-on] .blue{rotate:-4deg;translate:0 -6px}
+
+/* ── Tablet ── */
+@media(min-width:761px) and (max-width:1100px){
+  .item{padding:var(--space-24)}
+  .rate b{font-size:clamp(26px,3.6vw,32px)}
+  .grid[data-look=mix] .item[data-card=transfers] .art{inset-inline:var(--space-16);bottom:var(--space-16)}
+  .grid[data-look=mix] .item[data-card=consumer] .end{left:var(--space-24)}
+  .message{gap:var(--space-8);font-size:14px;padding-inline:var(--space-12)}
+  .grid[data-look=mix] .message svg{display:none}
+  .grid[data-look=mix] .message{inset-inline:var(--space-12)}
+  .grid[data-look=mix] .item[data-card=consumer]{min-height:440px}
+  .grid[data-look=mix] .item[data-card=consumer] .end{top:130px}
+  .grid[data-look=mix] .phone{top:240px;width:176px;margin-left:-88px}
+}
+/* ── Phone ── one under another */
+@media(max-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:var(--space-16);--low:300px;--high:360px}
+  .grid .item,.grid .item:nth-child(n){grid-column:auto;grid-row:auto;min-height:var(--low);padding:var(--space-24)}
+  .grid .item:first-child,.grid .item:nth-child(2){min-height:var(--high)}
+  .grid .top h3{font-size:22px}
+  .grid[data-look=mix] .item[data-card=consumer]{min-height:412px}
+  .grid[data-look=mix] .item[data-card=consumer] .end{left:var(--space-24)}
+  .grid[data-look] .item[data-card=transfers] .art:has(>[class*=sent]){inset-inline:var(--space-16);bottom:var(--space-16)}
+  .grid[data-look=mix] .item[data-card=deposits] .rate b{font-size:clamp(64px,24cqi,88px)}
+  .grid[data-look=object] .item[data-card=transfers] .rate>span{max-width:130px}
+}
+/* a whole phone beside words needs a wide card */
+@media(max-width:1100px){
+  .grid[data-look=object] .phone{padding:5px;border-radius:26px}
+  .grid[data-look=object] .phone img{border-radius:21px}
+  .grid[data-look=object] .phone{top:64px;right:-36px;width:150px}
+}
+@media(prefers-reduced-motion:reduce){.photo,.phone,.message,.blue,.more svg{transition:none}}

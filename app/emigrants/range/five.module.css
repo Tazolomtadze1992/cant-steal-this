@@ -1,0 +1,25 @@
+/* Five.jsx, over the cards of in-the-app.module.css: 2 over 3 */
+.look{grid-template-columns:repeat(6,minmax(0,1fr))}
+.look>*{grid-column:span 2;min-height:320px}
+.look>:nth-child(-n+2){grid-column:span 3;min-height:432px}
+/* the name alone needs no line under it */
+.look p:empty{display:none}
+.rate{display:grid;gap:var(--space-4);font:var(--type-text);color:var(--color-text-secondary)}
+.rate b{font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text);font-variant-numeric:tabular-nums}
+.rate small{font-size:inherit;font-weight:inherit}
+.home{display:grid;gap:var(--space-24)}
+.home img{display:block;width:calc(100% + 2*var(--space-32));height:232px;margin:0 calc(var(--space-32)*-1) calc(var(--space-32)*-1);object-fit:cover}
+.card{display:block;height:148px;margin-bottom:calc(var(--space-32)*-1)}
+.card>*{width:min(100%,300px);margin-inline:auto}
+
+/* three beside each other on a tablet: სამომხმარებლო is one word and must fit */
+@media(min-width:761px) and (max-width:1100px){.look.look>:nth-child(n+3) h3{font-size:clamp(17px,2.35vw,24px)}.rate b{font-size:clamp(26px,3.6vw,32px)}}
+@media(max-width:1100px){
+  .home img{width:calc(100% + 2*var(--space-24));margin:0 calc(var(--space-24)*-1) calc(var(--space-24)*-1)}
+  .card{margin-bottom:calc(var(--space-24)*-1)}
+}
+@media(max-width:760px){
+  .look{grid-template-columns:minmax(0,1fr)}
+  .look>*,.look>:nth-child(-n+2){grid-column:auto;min-height:0}
+  .home img{height:208px}
+}

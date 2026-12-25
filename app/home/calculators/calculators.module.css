@@ -1,11 +1,12 @@
 /* Calculator.jsx */
 .card{--pad:var(--space-48);display:grid;margin-top:var(--head-gap);border-radius:var(--radius-block);background:var(--color-raised);box-shadow:var(--shadow-border)}
-/* The panels lie in one place and fade over one another, as in polished/calculator.module.css */
+/* The panels lie in one place and fade over one another. The one that comes in fades over the one that goes, whose words go first,
+   in 80ms, so two texts are never read on top of each other. With the arrow keys the change is at once. */
 .panel{grid-area:1/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:inherit;background:var(--color-raised);visibility:hidden;opacity:0;transition:opacity 0s 200ms,visibility 0s 200ms}
 .panel[data-on]{z-index:1;visibility:visible;opacity:1;transition:opacity 200ms ease}
 .panel:not([data-on]) :is(.ask *,.action){color:transparent;transition:color 80ms linear}
 .panel:not([data-on]) :is(.answer,.facts,.note,.limits,.swap){opacity:0;transition:opacity 80ms linear}
-:has(>[role=tablist][data-keys])>.card :is(.panel,.panel:not([data-on]) *){transition:none}
+:has(>[role=tablist][data-keys],>*>[role=tablist][data-keys])>.card :is(.panel,.panel:not([data-on]) *){transition:none}
 
 /* ── The questions ── */
 .ask{display:grid;align-content:start;gap:var(--space-32);min-width:0;padding:var(--pad) var(--space-32) var(--pad) var(--pad)}
@@ -35,9 +36,14 @@
 .facts>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:var(--space-4)}
 .facts dt{position:relative;color:var(--color-text-secondary)}
 .facts dd{position:relative;margin:0;font:var(--type-strong);line-height:var(--type-text-line);letter-spacing:var(--type-strong-track);color:var(--color-text);white-space:nowrap}
-.facts dd[data-tone=up]{color:var(--color-up)}
+.facts>[data-tone=up] dd{color:var(--color-up)}
+/* names, not a number: a row of its own, and two lines if they need them */
+.facts>[data-tone=words]{grid-column:1/-1}
+.facts>[data-tone=words] dd{white-space:normal;text-wrap:pretty}
+.facts:has(+.action){margin-bottom:var(--space-24)}
 .note{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-8);margin:var(--space-24) 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
 .action{width:100%;margin-top:auto}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media(hover:hover) and (pointer:fine){.swap:hover{background:var(--fill-secondary-hover)}}
 @media(max-width:1300px){.product>:first-child{display:flex}.product>:last-child{display:none}}

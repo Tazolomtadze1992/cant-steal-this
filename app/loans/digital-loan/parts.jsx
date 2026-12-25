@@ -28,8 +28,9 @@ export const photoProps = (photo, wide) => ({ src: photo.src(wide), srcSet: [0.5
 export const Photo = ({ photo, wide, sizes, eager, className = '' }) => <img {...photoProps(photo, wide)} sizes={sizes} className={`${p.photo} ${className}`}
   loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding={eager ? 'sync' : 'async'} />;
 
-export function Faq({ first }) {
-  const list = first ? [first, ...faq] : faq;
+// `items`: another page's questions (/emigrants)
+export function Faq({ first, items = faq }) {
+  const list = first ? [first, ...items] : items;
   const [open, setOpen] = useState([]), id = useId();
   const toggle = i => setOpen(o => (o.includes(i) ? o.filter(x => x !== i) : [...o, i]));
   return <div className={p.faq}>{list.map((x, i) => <div key={x.q} data-open={open.includes(i) || undefined}>

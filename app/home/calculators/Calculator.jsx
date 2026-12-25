@@ -1,18 +1,19 @@
 'use client';
 
-// The homepage's calculator (25 Dec 2026), after a comparison with BOG's: questions on the left, the answer on the right and the
+// The calculator of the homepage and of /emigrants (25 Dec 2026), after a comparison with BOG's: questions on the left, the answer on the right and the
 // biggest thing in the card. The few choices are in view instead of in menus, and the limits are said before you break them.
-// The menus, switches and sums are the ones of /emigrants (polished/); the loans' terms are the homepage's own (loan-terms.mjs).
+// The homepage has three tabs and the loans' terms for everyone (loan-terms.mjs); /emigrants has three of its own, on its own terms
+// (../../emigrants/calculators/CalculatorSection.jsx). The sums are in ../../emigrants/calculators/use-calculator.js.
 import { useState } from 'react';
 import Button from '../../../components/Button';
 import { Info, Swap } from '../../../components/icons';
-import { Choice, codes, Menu, symbols } from '../../emigrants/calculators/polished/Calculator';
-import Roll, { Fade } from '../../emigrants/calculators/polished/Roll';
-import { LOANS, TABS, useCurrency, useDeposit, useLoan } from '../../emigrants/calculators/polished/use-calculator';
-import { Amount } from '../../emigrants/sections/Calculators';
+import Roll, { Fade } from '../../emigrants/calculators/Roll';
+import { LOANS, TABS, useCurrency, useDeposit, useLoan } from '../../emigrants/calculators/use-calculator';
+import Amount from '../../emigrants/sections/Amount';
 import TabFrame from '../../emigrants/sections/TabFrame';
 import { loanTerms } from '../loan-terms.mjs';
 import Kinds, { KindIcon } from './Kinds';
+import { Choice, codes, Menu, symbols } from './parts';
 import s from './calculators.module.css';
 
 const NOTE = 'განაკვეთები მინიმალურია. ზუსტ პირობებს განაცხადის დამტკიცების შემდეგ გაიგებ.';
@@ -22,6 +23,7 @@ const kinds = list => list.map(p => ({ ...p, label: p.label.replace(/ (სეს
 // On a wide screen all the kinds stand in a switch; where they don't fit they are a menu
 function Product({ calc }) {
   const all = { label: calc.productLabel, value: calc.product, onChange: calc.setProduct };
+  if (calc.flags) return <Menu {...all} flags options={calc.products} />; // countries are always too many
   return <div className={s.product}><Menu {...all} options={calc.products} icon={id => <KindIcon id={id} />} /><Kinds {...all} options={kinds(calc.products)} /></div>;
 }
 
@@ -39,7 +41,7 @@ function Answer({ calc, still }) {
   const facts = calc.lines ?? [['წლიური საპროცენტო განაკვეთი', `${calc.rates.rate}-დან`], ['ეფექტური საპროცენტო განაკვეთი', `${calc.rates.effective}-დან`]];
   return <div className={s.result}>
     <div className={s.answer} data-off={calc.wrong || undefined}><span>{label}</span><output aria-live="polite"><Roll value={value} symbol={calc.wrong ? '' : symbol} still={still} /></output></div>
-    <dl className={s.facts}>{facts.map(([name, text, tone], i) => <div key={i}><dt><Fade text={name} still={still} /></dt><dd data-tone={tone}><Fade text={text} still={still} /></dd></div>)}</dl>
+    <dl className={s.facts}>{facts.map(([name, text, tone], i) => <div key={i} data-tone={tone}><dt><Fade text={name} still={still} /></dt><dd><Fade text={text} still={still} /></dd></div>)}</dl>
     {calc.rates && <p className={s.note}><Info />{NOTE}</p>}
     <Button className={s.action} href={calc.action.href} target={calc.action.target} rel={calc.action.rel}>{calc.action.label}</Button>
   </div>;
@@ -61,10 +63,17 @@ function Panel({ id, tab, on, use, loan }) {
       </div>
       {/* loans have too many lengths for a switch (Tazo, 25 Dec 2026); deposits have four, all in view */}
       {calc.lengths ? <Menu label="ვადა" options={calc.lengths} value={calc.term} onChange={calc.setTerm} />
-        : calc.terms ? <Choice label="ვადა" options={calc.terms} value={calc.term} onChange={calc.setTerm} /> : <Exchange calc={calc} />}
+        : calc.terms ? <Choice label="ვადა" options={calc.terms} value={calc.term} onChange={calc.setTerm} /> : calc.from && <Exchange calc={calc} />}
     </form>
     <Answer calc={calc} still={still} />
   </div>;
+}
+
+// `tabs`: [{ id, label }], and `use`: what each one counts with, by its id. `loan`: the one it starts with
+export function Tabbed({ id, tabs, use, loan, tab, onTab }) {
+  return <TabFrame tabs={tabs} long={tabs.length > 4} value={tab} onChange={onTab} id={id} label="კალკულატორი" className={s.card}>
+    {tabs.map(t => <Panel key={t.id} id={id} tab={t.id} on={t.id === tab} use={use[t.id]} loan={loan} />)}
+  </TabFrame>;
 }
 
 // the same three loans, on the terms for everyone
@@ -72,8 +81,4 @@ const loans = LOANS.map(p => { const { apply, limits, ...sum } = loanTerms[p.id]
 const useHomeLoan = first => useLoan(first, undefined, loans);
 const USE = { loan: useHomeLoan, deposit: useDeposit, currency: useCurrency };
 
-export default function Calculator({ id, loan, tab, onTab }) {
-  return <TabFrame tabs={TABS} value={tab} onChange={onTab} id={id} label="კალკულატორი" className={s.card}>
-    {TABS.map(t => <Panel key={t.id} id={id} tab={t.id} on={t.id === tab} use={USE[t.id]} loan={loan} />)}
-  </TabFrame>;
-}
+export default function Calculator(props) { return <Tabbed tabs={TABS} use={USE} {...props} />; }

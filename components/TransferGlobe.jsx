@@ -5,9 +5,8 @@ import dynamic from 'next/dynamic';
 
 const GlobeDialKit = dynamic(() => import('./GlobeDialKit'), { ssr: false });
 
-/* network: 'georgia' keeps every route to or from Georgia (the emigrants page); 'georgia-close' does too, for its
-   big version; the homepage shows the whole world. */
-export default function TransferGlobe({ network, theme = 'blue' }) {
+/* network: 'georgia' keeps every route to or from Georgia (the emigrants page); the homepage shows the whole world. */
+export default function TransferGlobe({ network }) {
   const rootRef = useRef(null), canvasRef = useRef(null), labelRefs = useRef([]), engineRef = useRef(null);
   const [controlsEnabled, setControlsEnabled] = useState(false);
   const framingRef = useRef(null);
@@ -17,9 +16,6 @@ export default function TransferGlobe({ network, theme = 'blue' }) {
   }, []);
   useEffect(() => {
     let disposed = false;
-    // DialKit on the emigrants page changed the big globe's size
-    const reframe = () => engineRef.current?.setFraming(framingRef.current);
-    window.addEventListener('globe-framing', reframe);
     setControlsEnabled(new URLSearchParams(window.location.search).get('globeControls') === '1');
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     // Development-only preview for checking the same reduced-motion branch.
@@ -29,13 +25,13 @@ export default function TransferGlobe({ network, theme = 'blue' }) {
       engineRef.current?.setReduced(reduce);
     };
     readPreference(); preference.addEventListener('change', readPreference);
-    Promise.all([import('../lib/create-transfer-globe.mjs'), import('../lib/globe-motion.mjs'), import('../lib/globe-colors.mjs')]).then(([{ createTransferGlobe }, { GEORGIA_NETWORK, GEORGIA_CLOSE }, { GLOBE_PALETTES }]) => {
+    Promise.all([import('../lib/create-transfer-globe.mjs'), import('../lib/globe-motion.mjs')]).then(([{ createTransferGlobe }, { GEORGIA_NETWORK }]) => {
       if (disposed) return;
-      engineRef.current = createTransferGlobe({ root: rootRef.current, canvas: canvasRef.current, labels: labelRefs.current, reduced: preference.matches || forceReduced, network: { georgia: GEORGIA_NETWORK, 'georgia-close': GEORGIA_CLOSE }[network] ?? null, tones: GLOBE_PALETTES[theme] });
+      engineRef.current = createTransferGlobe({ root: rootRef.current, canvas: canvasRef.current, labels: labelRefs.current, reduced: preference.matches || forceReduced, network: network === 'georgia' ? GEORGIA_NETWORK : null });
       if (framingRef.current) engineRef.current.setFraming(framingRef.current);
     });
-    return () => { disposed = true; window.removeEventListener('globe-framing', reframe); preference.removeEventListener('change', readPreference); engineRef.current?.dispose(); engineRef.current = null; };
-  }, [network, theme]);
+    return () => { disposed = true; preference.removeEventListener('change', readPreference); engineRef.current?.dispose(); engineRef.current = null; };
+  }, [network]);
   return <><div className="transfer-globe" id="transfer-globe" ref={rootRef} data-globe-state="loading">
     <canvas className="transfer-globe-canvas" ref={canvasRef} aria-hidden="true" />
     <div className="transfer-globe-labels" aria-hidden="true">

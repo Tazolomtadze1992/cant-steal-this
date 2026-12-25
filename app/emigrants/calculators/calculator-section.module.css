@@ -1,0 +1,3 @@
+/* As on the homepage: the title and the tabs over the middle of the card. */
+.centred.centred h2{margin-inline:auto;text-align:center}
+.centred [role=tablist]{grid-column:1/-1;justify-self:center;margin-inline:auto}

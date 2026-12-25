@@ -1,4 +1,4 @@
-// What the calculators share (the currency one in RateCalculator.jsx, loans and deposits in ../sections/Calculators.jsx): the question.
+// The question under the currency calculator (RateCalculator.jsx).
 // The answer is in components/LoanAnswer.jsx; the big one and its lines here are only for the English converter on /expats-en.
 import c from './calculator.module.css';
 

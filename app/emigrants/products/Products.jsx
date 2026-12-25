@@ -1,10 +1,9 @@
 'use client';
 
-// Products and services: the one section that keeps the grid with plus marks, two rows of four.
+// A product as a cell of the grid with plus marks. /emigrants has its products another way now (../range); /design-system keeps this one.
 import LiveIcon from '../../../components/LiveIcon';
 import { Arrow } from '../../../components/icons';
-import { products } from '../emigrants-data.mjs';
-import SwissGrid, { Corners } from '../grid/SwissGrid';
+import { Corners } from '../grid/SwissGrid';
 import g from '../grid/swiss-grid.module.css';
 
 const external = { target: '_blank', rel: 'noreferrer' };
@@ -18,9 +17,3 @@ export const ProductCell = ({ product: item }) => <a className={`${g.product} ${
   <span className={g.go}><Arrow size={20} /></span>
   <Corners />
 </a>;
-
-export default function Products({ items = products }) {
-  return <div className={g.products} data-line-ends><SwissGrid className={g.productsGrid}>
-    {items.map(item => <li key={item.id}><ProductCell product={item} /></li>)}
-  </SwissGrid></div>;
-}

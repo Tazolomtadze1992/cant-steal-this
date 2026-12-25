@@ -1,28 +1,23 @@
+import AppShowcase from '../../components/AppShowcase';
+import Button from '../../components/Button';
 import MoreLink from '../../components/MoreLink';
 import Header from './grid/Header';
 import SiteFooter, { HeadScanCredit } from '../../components/SiteFooter';
 import SectionHeading from '../../components/SectionHeading';
+import TransferGlobe from '../../components/TransferGlobe';
 import Booking from './booking/Booking';
-import HeroGlobe from './globe/HeroGlobe';
 import Versions from './grid/Versions';
-import Products from './products/Products';
-import Range, { WithoutRange } from './range/Range';
+import Range from './range/Range';
 import Rcheuli from './rcheuli/Rcheuli';
 import BookCall from './sections/BookCall';
 import CalculatorSection from './calculators/CalculatorSection';
-import CalculatorWindow from './sections/Calculators';
 import Community from './sections/Community';
-import HeroRequest from './sections/HeroRequest';
-import LoansDeposits from './sections/LoansDeposits';
-import Mycredo from './sections/Mycredo';
+import Questions from './sections/Questions';
 import Transfers from './sections/Transfers';
-import WithTransfers from './sections/WithTransfers';
 import Offers from './sections/Offers';
 import Steps from './steps/Steps';
-import StepsLink from './steps/StepsLink';
-import { ALL_OFFERS, ALL_SERVICES_URL, FACEBOOK_URL, heroCampaign } from './emigrants-data.mjs';
+import { ALL_OFFERS, FACEBOOK_URL, heroCampaign } from './emigrants-data.mjs';
 import styles from './emigrants.module.css';
-import '../theme-orange.css';
 
 export const metadata = {
   title: 'ემიგრანტებისთვის · კრედო ბანკი',
@@ -36,24 +31,23 @@ export default function EmigrantsPage() {
     <main id="emigrants-main" className={styles.main}>
       <section className={styles.hero} aria-labelledby="emigrants-title">
         <div className={styles.heroCopy}>
-          {/* The campaign copy comes from one CMS slot (heroCampaign); the button stays. */}
+          {/* The campaign copy comes from one CMS slot (heroCampaign); the buttons stay. */}
           <h1 id="emigrants-title">{heroCampaign.title}</h1>
           <p className={styles.lede}>{heroCampaign.text}</p>
-          <div className={styles.heroActions} data-hero-button="semibold" data-hero-button-size="big">
+          <div className={styles.heroActions}>
             <BookCall />
-            <HeroRequest />
+            <Button variant="secondary" href="#booking">მოითხოვე ვიდეოზარი</Button>
           </div>
         </div>
-        <HeroGlobe className={styles.globeStage} />
+        <div className={styles.globeStage}><TransferGlobe network="georgia" /></div>
       </section>
 
       <div className={styles.content}>
-        {/* The brief's order, after the bank's review: hero · three steps · offers · transfers, rates and the currency calculator in tabs
-            · loans and deposits (calculator in a dialog) · Mycredo, the colourful pause between the text sections · products · რჩეული · banker and booking.
-            Taken off: the Mastercard block, community, FAQ and the contact list. */}
+        {/* The order the bank asked for (22 Dec 2026): hero · three steps · offers · transfers and rates (off, DialKit turns them on) · loans, deposits
+            and the other products as one section · calculator · Mycredo, the colourful pause · რჩეული · booking · the Facebook group · questions. */}
 
         <section className={styles.section} id="steps" aria-labelledby="steps-heading">
-          <Steps heading={<SectionHeading id="steps-heading" title="როგორ ხდები მომხმარებელი"><StepsLink /></SectionHeading>} />
+          <Steps heading={<SectionHeading id="steps-heading" title="როგორ ხდები მომხმარებელი" />} />
         </section>
 
         <section className={styles.section} id="offers" aria-labelledby="offers-heading">
@@ -61,31 +55,19 @@ export default function EmigrantsPage() {
           <Offers />
         </section>
 
-        <WithTransfers><section className={styles.section} id="transfers" aria-labelledby="transfers-heading">
-          <SectionHeading id="transfers-heading" title="გზავნილები და ვალუტის კურსები" />
-          <Transfers />
-        </section></WithTransfers>
-
-        {/* In Variant 3 loans, deposits and products are one section, here (range/) */}
-        <Range className={styles.section}><section className={styles.section} id="loans" aria-labelledby="loans-heading">
-          <SectionHeading id="loans-heading" title="სესხები და ანაბრები" />
-          <LoansDeposits />
-          <CalculatorWindow />
-        </section></Range>
+        <Transfers className={styles.section} />
+        <Range className={styles.section} />
         <CalculatorSection className={styles.section} />
 
-        <Mycredo className={styles.appBanner} />
-
-        <WithoutRange><section className={styles.section} id="products" aria-labelledby="products-heading">
-          <SectionHeading id="products-heading" title="პროდუქტები და სერვისები"><MoreLink href={ALL_SERVICES_URL}>ყველა სერვისი</MoreLink></SectionHeading>
-          <Products />
-        </section></WithoutRange>
+        <AppShowcase id="mycredo" className={styles.appBanner} title="მართე ფინანსები Mycredo-თი" switchable={false} />
 
         <Rcheuli className={styles.rcheuliBlock} />
 
         <Booking />
 
         <Community className={styles.section} />
+
+        <Questions />
       </div>
     </main>
     <SiteFooter room facebook={FACEBOOK_URL}><HeadScanCredit /></SiteFooter>

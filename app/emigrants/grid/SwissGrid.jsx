@@ -2,12 +2,11 @@
 // link or button cell gets a light tint and four corner marks on hover. Four columns, two on a tablet, plain rows on a phone.
 import g from './swiss-grid.module.css';
 
-// `wide`: the last cell's place is the rest of its row.
-export default function SwissGrid({ wide, className = '', children }) {
+export default function SwissGrid({ className = '', children }) {
   return <div className={g.frame}>
     <div className={g.stubs} data-side="top" aria-hidden="true"><i /><i /><i /><i /></div>
     <ul className={`${className} ${g.grid}`}>{children}</ul>
-    <div className={g.stubs} data-side="bottom" data-wide={wide || undefined} aria-hidden="true">{wide ? <><i /><i /></> : <><i /><i /><i /><i /></>}</div>
+    <div className={g.stubs} data-side="bottom" aria-hidden="true"><i /><i /><i /><i /></div>
   </div>;
 }
 

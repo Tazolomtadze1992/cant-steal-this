@@ -7,7 +7,7 @@ import Button from '../../../components/Button';
 import Field from '../../../components/Field';
 import LoanAnswer from '../../../components/LoanAnswer';
 import Select from '../../../components/Select';
-import { Amount } from '../../emigrants/sections/Calculators';
+import Amount from '../../emigrants/sections/Amount';
 import Bar from './Bar';
 import { APPLY, applyLabel } from './digital-data.mjs';
 import { AMOUNTS, MONTHS, lari } from './use-loan';

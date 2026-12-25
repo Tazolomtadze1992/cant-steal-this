@@ -2,10 +2,12 @@
 
 // Money transfers and currency rates (spec #4, #5) in tabs: send, receive, rates. Each country is a cell
 // with its systems, currencies and fee for the picked direction. Systems and fees are placeholders.
-import { useId, useState } from 'react';
+import { useContext, useId, useState } from 'react';
 import Flag from '../../../components/Flag';
 import MoreLink from '../../../components/MoreLink';
+import SectionHeading from '../../../components/SectionHeading';
 import { TRANSFERS_URL, transferCountries, transferTabs } from '../emigrants-data.mjs';
+import { TransfersShown } from '../grid/looks';
 import Rates from '../rates/Rates';
 import { RATES_URL } from '../rates/rates-data.mjs';
 import Grid, { ActionCell, Cell } from './grid';
@@ -38,16 +40,16 @@ function Countries({ tab }) {
   const countries = all ? SORTED : SORTED.slice(0, TOP);
   // a fee that is the same everywhere is left to the tariffs link, not repeated in every cell
   const sameFee = transferCountries.every(c => c.fee[tab] === transferCountries[0].fee[tab]);
-  return <Grid wide={all}>
+  return <Grid>
     {countries.map(c => <li key={c.id} data-more={!c.top || undefined} onAnimationEnd={e => { e.currentTarget.style.animation = 'none'; }}><CountryCell country={c} fee={!sameFee && c.fee[tab]} /></li>)}
-    <ActionCell key="all" kind="globe" stays={all} wide={all} aria-expanded={all} onClick={() => setAll(!all)}
+    <ActionCell key="all" kind="globe" stays={all} aria-expanded={all} onClick={() => setAll(!all)}
       title={all ? 'ნაკლების ნახვა' : 'ყველა ქვეყანა'}
       text={all ? 'დატოვე მხოლოდ ხშირად გამოყენებული ქვეყნები.' : `კიდევ ${SORTED.length - TOP} ქვეყანა, მათ შორის ესპანეთი და გერმანია.`}
       action={all ? 'დახურვა' : 'ნახვა'} />
   </Grid>;
 }
 
-export default function Transfers() {
+function Tabs() {
   const id = useId();
   const [tab, setTab] = useState('send');
   // The direction stays put behind the rates tab; both panels stay mounted, so an opened country list survives a switch.
@@ -62,4 +64,12 @@ export default function Transfers() {
     <div id={`${id}-transfers-panel`} role="tabpanel" aria-labelledby={`${id}-${direction}`} hidden={rates}><Countries tab={direction} /></div>
     <div id={`${id}-rates-panel`} role="tabpanel" aria-labelledby={`${id}-rates`} hidden={!rates}><Rates /></div>
   </TabFrame>;
+}
+
+// Off the page unless DialKit turns it on (Section 3)
+export default function Transfers({ className }) {
+  return useContext(TransfersShown) && <section className={className} id="transfers" aria-labelledby="transfers-heading">
+    <SectionHeading id="transfers-heading" title="გზავნილები და ვალუტის კურსები" />
+    <Tabs />
+  </section>;
 }

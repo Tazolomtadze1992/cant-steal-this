@@ -52,7 +52,7 @@
 
 /* ── The Swiss grid: every cell draws its own sides, 12px past its corners, and a plus on each corner. Where two cells meet they
    draw the same line, so any number of cells and rows comes out right and nothing frames an empty place. ── */
-/* the lines' run-out has its own room, so the page's distances start where the lines end, as on /emigrants (--swiss-room) */
+/* the lines' run-out has its own room, so the page's distances start where the lines end */
 [data-design=swiss] .cells{gap:0;padding-block:12px}
 [data-design=swiss] .cells>*{padding:var(--cell-pad)}
 [data-design=swiss] :is(.cells>*,.framed)::before,[data-design=swiss] :is(.cells>*,.framed)::after{content:'';position:absolute;pointer-events:none;border:0 solid var(--color-line)}

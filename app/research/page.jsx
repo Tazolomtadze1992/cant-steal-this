@@ -1,37 +1,12 @@
 // How the banks we are compared with build their homepage, next to ours. Shown before our designs on 31 December 2026. One question on
 // each screen, big pictures, few words. Everything on it was recorded on 24 December 2026 with real visits; nothing comes from memory.
 // BOG is shown as a returning visitor sees it: a clean browser gets one more block above the banner, on its first visit only.
-// Not linked from the site, and kept out of search.
+// The research of the other pages: research-pages.mjs.
 import Goal from './Goal';
-import Keys from './Keys';
-import TypeDial from './TypeDial';
+import { BOG, CREDO, Have, Head, Lengths, Phone, Shot, TBC } from './parts';
 import s from './research.module.css';
 
-export const metadata = { title: 'მთავარი გვერდი · კვლევა', robots: { index: false, follow: false } };
-
-const BOG = 'საქართველოს ბანკი', TBC = 'თიბისი', CREDO = 'კრედო';
-
-// `size` is the picture's own width and height, so nothing jumps while it loads
-function Shot({ name, from = 'homepage', file, alt, size, eager, className }) {
-  return <figure className={[s.shot, className].filter(Boolean).join(' ')}>
-    <img src={`/research/${from}/${file}.webp`} alt={alt} width={size[0]} height={size[1]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-    {name && <figcaption>{name}</figcaption>}
-  </figure>;
-}
-
-// A whole phone view in a phone's shell, the proportions of the one in app/prototypes/mobile-menu. `bar` is the page's own colour at its top.
-// The pictures are 393 × 798, what a phone shows of a page; BOG's chat button is hidden, its site draws it broken at that width.
-function Phone({ file, alt, bar }) {
-  return <figure className={s.phone}>
-    <div className={s.shell}><div className={s.display} style={{ background: bar }}>
-      <img src={`/research/homepage/${file}.webp`} alt={alt} width={786} height={1596} loading="lazy" decoding="async" />
-    </div></div>
-  </figure>;
-}
-
-function Head({ id, title }) {
-  return <div className={s.head}><h2 id={id}>{title}</h2></div>;
-}
+export const metadata = { title: 'მთავარი გვერდი · კვლევა' };
 
 // whole pages at one scale, the longest first (in screens of 1440 × 900: 13, 8 and 6, on 25 December 2026)
 const PAGES = [
@@ -52,14 +27,8 @@ const HAVE = [
   ['გზავნილის კალკულატორი', 1, 0, 0],
 ];
 
-function Mark({ yes }) {
-  return <svg viewBox="0 0 24 24" role="img" aria-label={yes ? 'აქვს' : 'არ აქვს'} data-yes={!!yes}><path d={yes ? 'M4.5 12.5 10 18 19.5 7' : 'm7 7 10 10M17 7 7 17'} /></svg>;
-}
-
 export default function Research() {
-  return <main className={s.page}>
-    <Keys />
-    <TypeDial />
+  return <>
     <section className={s.screen} data-look="goal" aria-labelledby="goal">
       <Goal />
     </section>
@@ -107,18 +76,12 @@ export default function Research() {
 
     <section className={s.screen} data-look="length" aria-labelledby="length">
       <Head id="length" title="ჰოუმფეიჯის სიგრძე" />
-      <ul>{PAGES.map(([name, file, size]) => <li key={file}>
-        <Shot file={file} size={size} alt={`${name}, მთელი გვერდი`} />
-        <p>{name}</p>
-      </li>)}</ul>
+      <Lengths pages={PAGES} />
     </section>
 
     <section className={s.screen} data-look="have" aria-labelledby="have">
       <Head id="have" title="რა არის მთავარ გვერდზე?" />
-      <table>
-        <thead><tr><td />{[BOG, TBC, CREDO].map(bank => <th key={bank} scope="col">{bank}</th>)}</tr></thead>
-        <tbody>{HAVE.map(([what, ...banks]) => <tr key={what}><th scope="row">{what}</th>{banks.map((yes, i) => <td key={i}><Mark yes={yes} /></td>)}</tr>)}</tbody>
-      </table>
+      <Have rows={HAVE} />
     </section>
-  </main>;
+  </>;
 }

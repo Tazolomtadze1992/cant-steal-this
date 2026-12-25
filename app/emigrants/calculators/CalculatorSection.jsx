@@ -1,21 +1,18 @@
 'use client';
 
-// Section 5, only in Variant 3 (22 Dec 2026). Of the eight calculators we had made he kept two, the homepage's (4) and the second
-// website design's (7). Both stand here as they were, and polished (polished/Calculator.jsx); switched in DialKit. Once one is picked, the others go away.
+// The homepage's calculator with the emigrants' three tabs and their own rates (use-calculator.js)
+import { useState } from 'react';
 import SectionHeading from '../../../components/SectionHeading';
-import { useCalculatorLook } from '../grid/lines';
-import Homepage from './Homepage';
-import { Big, EMIGRANT_TABS, Fine } from './polished/Calculator';
-import SecondDesign from './SecondDesign';
-import s from './calculators.module.css';
+import { Tabbed } from '../../home/calculators/Calculator';
+import { EMIGRANT_TABS, useDeposit, useLoan, useTransfer } from './use-calculator';
+import s from './calculator-section.module.css';
 
-const OLD = { home: () => <div className={s.home}><Homepage /></div>, second: SecondDesign }; // with their own headings
-const POLISHED = { fine: Fine, big: Big };
+const USE = { loan: useLoan, deposit: useDeposit, transfer: useTransfer };
 
 export default function CalculatorSection({ className }) {
-  const look = useCalculatorLook(), Old = OLD[look], Polished = POLISHED[look] ?? Big;
-  if (!look) return null;
-  return <section className={className} id="calculators" aria-labelledby={Old ? undefined : 'calculators-heading'} aria-label={Old ? 'კალკულატორი' : undefined}>
-    {Old ? <Old key={look} /> : <><SectionHeading id="calculators-heading" title="გამოთვალე მარტივად" /><Polished key={look} tabs={EMIGRANT_TABS} /></>}
+  const [tab, setTab] = useState(EMIGRANT_TABS[0].id);
+  return <section className={`${className} ${s.centred}`} id="calculators" aria-labelledby="calculators-heading">
+    <SectionHeading id="calculators-heading" title="გამოთვალე მარტივად" />
+    <Tabbed id="emigrants-calculator" tabs={EMIGRANT_TABS} use={USE} tab={tab} onTab={setTab} />
   </section>;
 }

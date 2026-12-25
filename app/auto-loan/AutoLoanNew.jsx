@@ -10,7 +10,7 @@ import LoanAnswer from '../../components/LoanAnswer';
 import MoreLink from '../../components/MoreLink';
 import SectionTabs from '../../components/SectionTabs';
 import Select from '../../components/Select';
-import { Amount } from '../emigrants/sections/Calculators';
+import Amount from '../emigrants/sections/Amount';
 import { ka } from '../emigrants/sections/loans-data.mjs';
 import { Cells, Marks, Section } from '../loans/digital-loan/parts';
 import c from '../loans/digital-loan/calculator.module.css';

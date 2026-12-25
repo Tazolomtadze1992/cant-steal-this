@@ -87,7 +87,8 @@ export const DECIDED = [
     { rule: 'There are three cards: the bank’s offer, the და-ყა-ვი offer and the partner. Every page uses these, with the days left written the same way.', why: 'Two pages had their own copy of the offer card, and the clock, the hover and the dates had drifted apart.', date: '17 Dec 2026' },
     { rule: 'Under the name, every card has 8 (--text-gap), whatever stands there.', why: 'The offer cards had 12 and the shops’ cards 8, in the same place.', date: '23 Dec 2026' },
     { rule: 'A window looks like the card that opens it.', why: 'When only the card was new, opening it felt like another product.', date: '16 Dec 2026' },
-    { rule: 'A calculator’s answer is plain rows, not a box: names in Text, numbers in Strong, all at 14.', why: 'In a box it looked like one more field to fill, and big numbers were too loud beside the fields.', date: '23 Dec 2026' },
+    { rule: 'In a calculator section the questions are on the left and one big answer on the right, 32, on white. The rates under it are 14.', why: 'At 14 the answer was smaller than the amount typed beside it. It is one calculator now: three tabs on the homepage, six for emigrants with their own rates.', date: '25 Dec 2026' },
+    { rule: 'In a narrow calculator, on a loan’s own page, the answer is plain rows: names in Text, numbers in Strong, all at 14.', why: 'In a box it looked like one more field to fill.', date: '23 Dec 2026' },
   ] },
   { group: 'Behaviour', items: [
     { rule: 'A decoration appears once and stays. Only the visitor’s own click changes it.', why: 'A logo that left by itself every 20 seconds looked broken beside a form.', date: '16 Dec 2026' },

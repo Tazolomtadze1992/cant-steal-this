@@ -55,7 +55,7 @@ export default function Goal() {
     }, { threshold: [0, .55] });
     view.observe(stage.current);
     document.addEventListener('visibilitychange', update);
-    const size = new ResizeObserver(() => setBox(measure(stage.current)));
+    const size = new ResizeObserver(() => { if (stage.current) setBox(measure(stage.current)); });
     size.observe(stage.current);
     size.observe(stage.current.querySelector('[data-goal]')); // its font may come late
     return () => { view.disconnect(); size.disconnect(); document.removeEventListener('visibilitychange', update); };

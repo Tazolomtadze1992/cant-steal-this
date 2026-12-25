@@ -5,17 +5,15 @@
 import { useState } from 'react';
 import Button from '../../../components/Button';
 import { CheckFilled, Play } from '../../../components/icons';
-import MoreLink from '../../../components/MoreLink';
 import Window from '../../../components/Window';
 import { documents, videoGuides } from '../emigrants-data.mjs';
 import b from './book-call.module.css';
 
-// `link`: the quiet blue link beside a heading instead of the button.
-export default function BookCall({ link = false }) {
+export default function BookCall() {
   const [open, setOpen] = useState(false);
   const opener = { href: '#booking', 'aria-haspopup': 'dialog', onClick: e => { e.preventDefault(); setOpen(true); } };
   return <>
-    {link ? <MoreLink {...opener}>დაჯავშნე ვიდეოზარი</MoreLink> : <Button {...opener}>დაჯავშნე ვიდეოზარი</Button>}
+    <Button {...opener}>დაჯავშნე ვიდეოზარი</Button>
     <Window wide open={open} onClose={() => setOpen(false)} title="დაჯავშნე ვიდეოზარი" foot={leave => <Button onClick={() => leave('booking')}>გააგრძელე დაჯავშნა</Button>}>
       <h3 className={b.label}>ვიდეოინსტრუქციები</h3>
       <VideoGuides />

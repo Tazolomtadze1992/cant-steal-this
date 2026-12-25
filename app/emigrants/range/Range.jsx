@@ -1,30 +1,24 @@
 'use client';
 
-// Loans, deposits and the other products as one section, only in Variant 3 (22 Dec 2026), in six looks switched in DialKit (Section 4): "Rows that open"
-// (Open.jsx), the polished bento (polished/Bentos.jsx), and two live cards over closed rows in four takes (polished/Live.jsx and LiveMore.jsx). The other looks were removed on 23 Dec 2026. Once one is picked, the others' files go away.
+// Loans, deposits and the other products as one section. Bentos.jsx draws it: five cards, 7C "One object" is the page's own.
+// The rest are still in DialKit, Section 4: its two other looks, "In the app" (InTheApp.jsx, also with transfers as a third
+// card), "Five by name" (Five.jsx) and "Rows that open" (Open.jsx), which the homepage has too.
+import { useContext } from 'react';
 import MoreLink from '../../../components/MoreLink';
 import SectionHeading from '../../../components/SectionHeading';
 import { ALL_SERVICES_URL } from '../emigrants-data.mjs';
-import { useRangeLook } from '../grid/lines';
-import CalculatorWindow from '../sections/Calculators';
+import { RangeLook } from '../grid/looks';
+import Bentos from './Bentos';
+import Five from './Five';
+import InTheApp from './InTheApp';
 import Open from './Open';
-import Calm from './polished/Bentos';
-import Live from './polished/Live';
-import { DownAndUp, InTheApp, MonthByMonth } from './polished/LiveMore';
 
-const LOOKS = { open: Open, calm: Calm, live: Live, months: MonthByMonth, downUp: DownAndUp, app: InTheApp };
-const TITLE = 'პროდუქტები და სერვისები';
+const OLDER = ['app', 'transfers'];
 
-// Stands where the loans stood; the children are the old loans section
-export default function Range({ className, children }) {
-  const look = useRangeLook(), Look = LOOKS[look] ?? InTheApp;
-  if (!look) return children;
+export default function Range({ className }) {
+  const look = useContext(RangeLook);
   return <section className={className} id="products" aria-labelledby="products-heading">
-    <SectionHeading id="products-heading" title={TITLE}><MoreLink href={ALL_SERVICES_URL}>ყველა სერვისი</MoreLink></SectionHeading>
-    <Look key={look} />
-    <CalculatorWindow />
+    <SectionHeading id="products-heading" title="პროდუქტები და სერვისები"><MoreLink href={ALL_SERVICES_URL}>ყველა სერვისი</MoreLink></SectionHeading>
+    {look === 'open' ? <Open /> : look === 'five' ? <Five /> : OLDER.includes(look) ? <InTheApp transfers={look === 'transfers'} /> : <Bentos look={look} />}
   </section>;
 }
-
-// The old products section, gone while one of the looks is on
-export function WithoutRange({ children }) { return useRangeLook() ? null : children; }

@@ -7,8 +7,6 @@ import Field, { FieldBox, FieldError } from '../../../components/Field';
 import Flag from '../../../components/Flag';
 import Select from '../../../components/Select';
 import { RadioSwitch } from '../../../components/Switch';
-import { useTabsLook } from '../grid/lines';
-import { RadioLooks } from '../sections/TabLooks';
 import TickBox from '../../../components/TickBox';
 import { Caret } from '../../../components/icons';
 import { PRIVACY_URL, countries, phoneCodes, topics } from '../emigrants-data.mjs';
@@ -78,11 +76,10 @@ export function Phone({ b }) {
 }
 export const Topic = ({ b }) => <Field label="საკითხი" error="საკითხი ჯერ არ აგირჩევია">{described => <Select {...described} name="topic" required value={b.topic} onChange={b.setTopic} placeholder="აირჩიე საკითხი" options={same(topics)} />}
 </Field>;
-// In the Swiss grid design it looks as the tabs over the sections do
-export const Channel = ({ b }) => { const look = useTabsLook(), Answers = look ? RadioLooks : RadioSwitch; return <Choice label="როგორ დაგიკავშირდეთ?">
-  <Answers key={look} look={look} options={CHANNELS} name="channel" value={b.channel} onChange={b.setChannel} />
+export const Channel = ({ b }) => <Choice label="როგორ დაგიკავშირდეთ?">
+  <RadioSwitch options={CHANNELS} name="channel" value={b.channel} onChange={b.setChannel} />
   <Extra b={b} />
-</Choice>; };
+</Choice>;
 // Telegram finds you by a username, so it asks for one; WhatsApp and a call use the phone below. It opens right under the
 // answers, so what you pressed stays where it is.
 function Extra({ b }) {
