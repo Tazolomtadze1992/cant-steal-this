@@ -1,0 +1,59 @@
+/* Calculator.jsx */
+.card{--pad:var(--space-48);display:grid;margin-top:var(--head-gap);border-radius:var(--radius-block);background:var(--color-raised);box-shadow:var(--shadow-border)}
+/* The panels lie in one place and fade over one another, as in polished/calculator.module.css */
+.panel{grid-area:1/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:inherit;background:var(--color-raised);visibility:hidden;opacity:0;transition:opacity 0s 200ms,visibility 0s 200ms}
+.panel[data-on]{z-index:1;visibility:visible;opacity:1;transition:opacity 200ms ease}
+.panel:not([data-on]) :is(.ask *,.action){color:transparent;transition:color 80ms linear}
+.panel:not([data-on]) :is(.answer,.facts,.note,.limits,.swap){opacity:0;transition:opacity 80ms linear}
+:has(>[role=tablist][data-keys])>.card :is(.panel,.panel:not([data-on]) *){transition:none}
+
+/* ── The questions ── */
+.ask{display:grid;align-content:start;gap:var(--space-32);min-width:0;padding:var(--pad) var(--space-32) var(--pad) var(--pad)}
+/* a switch as tall as the fields it stands with, 52 */
+.ask [role=radiogroup] label{min-height:44px}
+.amount{position:relative}
+.money{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:var(--space-12)}
+.limits,.amount label>span[data-on]{position:absolute;top:0;right:0;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
+.limits{color:var(--color-text-secondary);pointer-events:none}
+.amount span:has(>input[aria-invalid=true]){--edge:1.5px;--edge-color:var(--color-error)}
+.product>:first-child{display:none}
+.pair{position:relative;display:grid;gap:inherit}
+/* half way between the two, at the end of the second one's name; 44 for a finger */
+.swap{position:absolute;z-index:1;right:0;top:calc(50% - 6px);display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--fill-secondary);color:var(--color-secondary-text);cursor:pointer;transition:background-color 150ms ease,scale 150ms var(--ease-out)}
+.swap::before{content:'';position:absolute;inset:-4px}
+.swap span{display:grid;transition:rotate 420ms var(--ease-out)}
+.swap:active{scale:.97}
+.swap:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+
+/* ── The answer: the biggest thing in the card. Every fact stands under its own name ── */
+.result{display:flex;flex-direction:column;min-width:0;padding:var(--pad) var(--pad) var(--pad) var(--space-32)}
+.answer{display:grid;gap:var(--space-8);padding-bottom:var(--space-24);border-bottom:1px solid var(--color-line);color:var(--color-text-secondary);font:var(--type-text);letter-spacing:var(--type-text-track)}
+.answer output{position:relative;display:flex;align-items:baseline;gap:.2em;font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text);transition:color 150ms ease}
+.answer small{font:inherit;letter-spacing:inherit}
+.answer[data-off] output{color:var(--color-disabled)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20) var(--space-12);margin:var(--space-24) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track)}
+.facts>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:var(--space-4)}
+.facts dt{position:relative;color:var(--color-text-secondary)}
+.facts dd{position:relative;margin:0;font:var(--type-strong);line-height:var(--type-text-line);letter-spacing:var(--type-strong-track);color:var(--color-text);white-space:nowrap}
+.facts dd[data-tone=up]{color:var(--color-up)}
+.note{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-8);margin:var(--space-24) 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
+.action{width:100%;margin-top:auto}
+
+@media(hover:hover) and (pointer:fine){.swap:hover{background:var(--fill-secondary-hover)}}
+@media(max-width:1300px){.product>:first-child{display:flex}.product>:last-child{display:none}}
+@media(max-width:1100px){.card{--pad:var(--space-32)}.ask{padding-right:var(--space-20)}.result{padding-left:var(--space-20)}}
+@media(max-width:860px){
+  .panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .ask{padding:var(--pad)}
+  .result{padding:0 var(--pad) var(--pad)}
+}
+@media(max-width:640px){
+  .card{--pad:var(--space-20)}
+  .ask{gap:var(--space-24)}
+  .money{grid-template-columns:minmax(0,1fr) 132px}
+  /* the names are long: every fact stands under its own */
+  .facts{grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
+}
+/* the narrowest phones: the currency goes under the amount, and the limits have no room: the error says them */
+@media(max-width:359px){.limits{display:none}.money{grid-template-columns:minmax(0,1fr);gap:var(--space-24)}}
+@media(prefers-reduced-motion:reduce){.swap,.swap span{transition:none}}

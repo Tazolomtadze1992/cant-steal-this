@@ -1,6 +1,10 @@
-// The products of /emigrants, for everyone: without the emigrants filter in the links, and ბინოთეკა in words that fit all.
-import { products } from '../emigrants/emigrants-data.mjs';
+// The rows of "პროდუქტები და სერვისები" (25 Dec 2026): the four groups of /emigrants (../emigrants/range/range-data.mjs), for everyone.
+// The loans have the homepage's own pages and rates (loan-terms.mjs); the deposits are the same for all. A loan's rate is never shown
+// without its effective one.
+import { sets } from '../emigrants/range/range-data.mjs';
+import { loanTerms } from './loan-terms.mjs';
 
-const TEXT = { binoteka: 'იპოვე და შეიძინე უძრავი ქონება.' };
 export const ALL_SERVICES = 'https://credobank.ge/services';
-export const homeProducts = products.map(p => ({ ...p, href: p.href.split('?')[0], description: TEXT[p.id] ?? p.description }));
+const percent = v => `${String(v).replace('.', ',')}%`;
+const forAll = ({ href, rate, effective }) => ({ href, number: percent(rate), note: `ლარში, ეფექტური ${percent(effective)}-დან` });
+export const productGroups = sets.map(g => ({ ...g, items: g.items.map(p => ({ ...p, href: p.href.split('?')[0], ...(loanTerms[p.id] && forAll(loanTerms[p.id])) })) }));

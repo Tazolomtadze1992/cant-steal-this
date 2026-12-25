@@ -24,23 +24,28 @@ const names = list => list.map(p => ({ id: p.id, label: p.name }));
 const usd = currencies.find(c => c.code === 'USD').official;
 const LIMITS = { mortgage: [Math.ceil(10000 / usd / 100) * 100, Math.floor(500000 / usd / 100) * 100], consumer: [500, 150000], credit: [500, 40000] };
 
-const LOANS = byKind('loan', ['mortgage', 'consumer', 'credit']).map(p => ({ ...p, sum: calcLoans.find(l => l.id === p.calc) }));
+export const LOANS = byKind('loan', ['mortgage', 'consumer', 'credit']).map(p => ({ ...p, sum: calcLoans.find(l => l.id === p.calc), limits: LIMITS[p.id] }));
 
-// Every loan remembers its own amount and length. `only`: the ones to choose from; with a single one there is nothing to choose
-export function useLoan(first = LOANS[0].id, only) {
+// Every loan remembers its own amount and length. `only`: the ones to choose from; with a single one there is nothing to choose.
+// `loans`: the emigrants' own; the homepage gives its own terms (app/home/loan-terms.mjs)
+export function useLoan(first = LOANS[0].id, only, loans = LOANS) {
   const [id, setId] = useState(first);
-  const [asked, setAsked] = useState(() => Object.fromEntries(LOANS.map(p => [p.id, { amount: p.sum.amount, months: p.sum.months }])));
-  const product = LOANS.find(p => p.id === id), { sum } = product, { amount, months } = asked[id];
-  const symbol = sum.symbol ?? '₾', m = sum.rate / 1200, [min, max] = LIMITS[id];
+  const [asked, setAsked] = useState(() => Object.fromEntries(loans.map(p => [p.id, { amount: p.sum.amount, months: p.sum.months }])));
+  const product = loans.find(p => p.id === id), { sum } = product, { amount, months } = asked[id];
+  const symbol = sum.symbol ?? '₾', m = sum.rate / 1200, [min, max] = product.limits;
   const set = change => setAsked(all => ({ ...all, [id]: { ...all[id], ...change } }));
   // The bank does not lend this much or this little, so there is no sum to show
   const wrong = amount < min || amount > max;
   const payment = amount * m / (1 - (1 + m) ** -months);
   return {
-    products: only?.length === 1 ? null : names(LOANS.filter(p => !only || only.includes(p.id))), productLabel: 'სესხი', product: id, setProduct: setId,
+    products: only?.length === 1 ? null : names(loans.filter(p => !only || only.includes(p.id))), productLabel: 'სესხი', product: id, setProduct: setId,
     amountLabel: 'სესხის თანხა', amount, setAmount: v => set({ amount: v }), symbol,
+    limits: `მინ. ${ka(min)}, მაქს. ${ka(max)} ${symbol}`,
     error: amount > max ? `მაქსიმუმ ${ka(max)} ${symbol}` : `მინიმუმ ${ka(min)} ${symbol}`, wrong, over: amount > max,
-    terms: sum.terms.map(t => ({ id: t, label: length(t, sum.terms) })), term: months, setTerm: v => set({ months: v }),
+    terms: sum.terms.map(t => ({ id: t, label: length(t, sum.terms) })), term: months,
+    // every length, for a menu
+    lengths: [...sum.years, ...sum.pledged ?? []].map(y => ({ id: y * 12, label: `${y} წელი`, note: sum.pledged?.includes(y) ? 'გირავნობით' : undefined })),
+    setTerm: v => set({ months: v }),
     payment: wrong ? '–' : ka(payment, 2),
     rates: { rate: percent(sum.rate), effective: percent(sum.effective) },
     action: { label: 'შეავსე განაცხადი', href: product.apply, target: '_blank', rel: 'noreferrer' },

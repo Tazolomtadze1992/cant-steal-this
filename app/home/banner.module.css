@@ -1,0 +1,67 @@
+/* The banner (Banner.jsx). --pad: the block's inner space. --shape: the photo's. */
+.banner.banner{--pad:var(--space-48);--shape:1.405;margin-top:var(--space-48)}
+.block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-24) var(--grid-gap);width:min(var(--page-width),calc(100% - var(--gutter)*2));margin-inline:auto;padding:var(--pad);border-radius:var(--radius-block);background:var(--color-surface)}
+
+/* The words stand on the button, which stays where it is whatever the length of the title */
+.words{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;touch-action:pan-y}
+.texts{display:grid;align-items:end}
+.text{grid-area:1/1}
+.text :is(h1,h2){margin:0;font:var(--type-display);letter-spacing:var(--type-display-track);text-wrap:balance}
+.text p{max-width:474px;margin-top:var(--space-20);font:var(--type-lead);letter-spacing:var(--type-lead-track);color:var(--color-text-secondary);text-wrap:pretty}
+.banner .words .action{min-height:52px;margin-top:var(--space-40);padding-inline:28px;font-size:16px}
+/* How they change is in use-words.js */
+.text:not([data-on])>*{opacity:0;visibility:hidden}
+
+.picture{grid-area:1/2;min-width:0}
+.frame{position:relative;overflow:hidden;border-radius:var(--radius-tile);isolation:isolate}
+.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:none}
+.row::-webkit-scrollbar{display:none}
+.photo{flex:0 0 100%;width:100%;min-width:0;height:auto;aspect-ratio:var(--shape);object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
+.photo[data-leaving]{position:absolute;inset:0;pointer-events:none}
+
+/* ── Two squares under the photo ── */
+.pair{grid-row:2;grid-column:2;justify-self:end;display:flex;gap:var(--space-8)}
+.pair button{display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--color-text);touch-action:manipulation;transition:background-color 120ms ease}
+.pair button{border-radius:var(--radius-control);background:var(--page)}
+.banner button:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.pair button:hover{background:var(--color-surface-hover)}}
+
+/* ── The pile (BannerPile.jsx): the photos behind look out on the left, on a phone below ── */
+.pile{position:relative;aspect-ratio:var(--shape);touch-action:pan-y}
+.pile .photo{position:absolute;inset:0;height:100%;border-radius:var(--radius-tile);box-shadow:0 0 0 1px var(--color-surface),0 1px 4px oklch(0 0 0/.16);user-select:none}
+
+/* ── Dots, the one in view a bar with a timer: under the words, as BOG has it; in the pile under the photo, beside the squares ── */
+.dots{grid-row:2;grid-column:1;justify-self:start;display:flex;margin-left:-8px}
+.banner[data-look=pile] .dots{grid-column:2}
+.dots button{display:grid;place-items:center;width:24px;height:44px;padding:0;background:none;touch-action:manipulation;transition:width 280ms var(--ease-out)}
+.dots button[aria-current]{width:56px}
+.dots span{display:block;width:calc(100% - 16px);height:8px;overflow:hidden;border-radius:4px;background:var(--color-disabled);transition:background-color 120ms ease}
+.dots i{display:block;height:100%;border-radius:inherit;background:var(--color-accent)}
+.block[data-instant] .dots button{transition:none}
+@media(hover:hover) and (pointer:fine){.dots button:not([aria-current]):hover span{background:var(--color-mark)}}
+
+.said{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(max-width:1100px){.banner.banner{--pad:var(--space-32)}}
+/* One under another */
+@media(max-width:760px){
+  .banner.banner.banner{--pad:var(--space-20);--shape:1.4;margin-top:var(--space-16)}
+  .block{grid-template-columns:minmax(0,1fr);gap:var(--space-20)}
+  .words,.picture{grid-area:auto}
+  .banner .words{justify-content:flex-start}
+  .pile{margin-bottom:var(--space-16)}
+  .texts{flex:1;align-items:start}
+  .text p{margin-top:var(--space-12)}
+  .banner .words .action{margin-top:var(--space-24)}
+  .pair,.banner .dots.dots{grid-column:1;grid-row:3;justify-self:center;margin-left:0}
+  /* No squares where there are dots: a finger swipes, as at BOG */
+  .banner:not([data-look=before]) .pair{display:none}
+}
+@media(max-width:640px){
+  .banner .words .action{width:100%}
+  /* The new phone version: the photo first, then the words and the button */
+  :global(html[data-phone=new]) .picture{order:-1}
+  /* The titles run from two words to six: at this size they take one to three lines */
+  :global(html[data-phone=new]) .text :is(h1,h2){font:var(--type-title);letter-spacing:var(--type-title-track)}
+}
+@media(prefers-reduced-motion:reduce){.dots button{transition:none}}

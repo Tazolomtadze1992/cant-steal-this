@@ -18,19 +18,19 @@ import { EMIGRANT_TABS, SYMBOL, TABS, useCurrency, useDeposit, useGoal, useLoan,
 import s from './calculator.module.css';
 
 const flag = id => <Flag id={id} />;
-const Menu = ({ label, options, value, onChange, flags }) => <Field label={label}>
-  <Select before={flags ? flag : undefined} value={String(value)} options={options.filter(o => !o.off).map(o => [String(o.id), o.label])} onChange={v => onChange(options.find(o => String(o.id) === v).id)} />
+export const Menu = ({ label, options, value, onChange, flags, icon }) => <Field label={label}>
+  <Select before={flags ? flag : icon} value={String(value)} options={options.filter(o => !o.off).map(o => [String(o.id), o.label, o.note])} onChange={v => onChange(options.find(o => String(o.id) === v).id)} />
 </Field>;
 
-function Choice({ label, options, value, onChange }) {
+export function Choice({ label, options, value, onChange }) {
   const id = useId();
   return <Field as="div" role="radiogroup" labelId={id} aria-labelledby={id} label={label}>
     <RadioSwitch wide name={useId()} options={options} value={value} onChange={onChange} />
   </Field>;
 }
 
-const codes = list => list.map(c => ({ id: c, label: `${SYMBOL[c]} ${c}` }));
-const symbols = list => list.map(c => ({ id: c, label: <><span aria-hidden="true">{SYMBOL[c]}</span><span className={s.said}>{c}</span></> }));
+export const codes = list => list.map(c => ({ id: c, label: `${SYMBOL[c]} ${c}` }));
+export const symbols = list => list.map(c => ({ id: c, label: <><span aria-hidden="true">{SYMBOL[c]}</span><span className={s.said}>{c}</span></> }));
 
 function Exchange({ calc, Pick }) {
   const [turns, setTurns] = useState(0);

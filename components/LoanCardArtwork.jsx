@@ -28,6 +28,6 @@ export function CredoPhoneVideo() {
     return () => { observer.disconnect(); video.pause(); };
   }, []);
   return <div className="loan-phone-video">
-    <video ref={videoRef} src="https://tazolomtadze.com/videos/credo/thumbnail.mp4" width="234" height="512" muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" />
+    <video ref={videoRef} src="/assets/home/phone.mp4" width="234" height="512" muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" />
   </div>;
 }

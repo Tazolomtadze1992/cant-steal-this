@@ -4,9 +4,9 @@
 .menu[data-open]{opacity:1;visibility:visible;transform:none;transition:opacity 150ms ease,transform 150ms var(--ease-out),visibility 0s}
 .menu[data-keys]{transition:none}
 .row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--space-20);min-height:40px;padding:0 var(--menu-row-pad,12px);border-radius:10px;color:var(--color-text);white-space:nowrap;cursor:pointer;transition:background-color 120ms ease}
-.row svg{flex-shrink:0;color:var(--color-link);visibility:hidden}
+.row>svg{flex-shrink:0;color:var(--color-link);visibility:hidden}
 .row[data-on]{font-weight:var(--type-strong-weight)}
-.menu[data-open] .row[data-on] svg{visibility:visible}
+.menu[data-open] .row[data-on]>svg{visibility:visible}
 @media(hover:hover) and (pointer:fine){.row:hover{background:var(--color-surface)}}
 .row .pair{display:flex;align-items:center;gap:var(--space-12)}
 .row .note{margin-left:auto;color:var(--color-text-secondary)}

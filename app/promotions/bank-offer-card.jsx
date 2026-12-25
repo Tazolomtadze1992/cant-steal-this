@@ -8,13 +8,13 @@ export const P = Object.fromEntries(D.products.map(([k, , v]) => [k, v]));
 
 // Stand-in photos (Unsplash, and the site's own car and health shots) until marketing sends the campaign images.
 export const COVER = {
-  b0: U('1563013544-824ae1b704d3'),  // card at a laptop
-  b1: U('1556742049-0cfed4f6a45d'),  // paying at a counter
+  b0: '/assets/offers/card-laptop.webp',  // unsplash.com 1563013544-824ae1b704d3, card at a laptop
+  b1: '/assets/offers/counter.webp',  // unsplash.com 1556742049-0cfed4f6a45d, paying at a counter
   b2: U('1512941937669-90a1b58e7e9c'),  // phone
   b3: U('1556740758-90de374c12ad'),  // shop
   b4: U('1601597111158-2fceff292cdc'),  // card terminal
   b5: U('1549317661-bd32c8ce0db2'),  // car on a street
-  b6: U('1503376780353-7e6692767b70'),  // new car
+  b6: '/assets/offers/new-car.webp',  // unsplash.com 1503376780353-7e6692767b70, new car
   b7: U('1560518883-ce09059eeffa'),  // house and keys
   b8: U('1579621970563-ebec7560ff3e'),  // coins and a sprout
   b9: U('1436491865332-7a61a109cc05'),  // plane wing

@@ -32,7 +32,8 @@ export function useSlidingMark(rail, value) {
     if (pill.style.width) place(); else jump();
     let first = true;
     const observer = new ResizeObserver(() => { if (first) first = false; else jump(); });
-    observer.observe(el);
+    // and its parts: a font that comes late makes the words wider, not always the rail
+    for (const x of [el, ...el.querySelectorAll('[role=tab],label')]) observer.observe(x);
     return () => observer.disconnect();
   }, [value, rail]);
 }

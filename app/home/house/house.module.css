@@ -1,0 +1,12 @@
+.art{position:absolute;inset:0;pointer-events:none;user-select:none}
+
+@media(max-width:760px){:global(.product-grid>.product-card.product-mortgage):has(.art){aspect-ratio:auto;min-height:440px}}
+
+/* A sky in the light blue of the ribbons on the cards beside it, almost white behind the title and deepest around the roof. The house leaves the card on the left, its garden runs to the card's edges. */
+:global(.product-mortgage):has(.villa) :global(.bento-background){display:none}
+:global(.product-mortgage):has(.villa) :global(.product-card-surface){background:linear-gradient(oklch(.975 .01 233) 4%,oklch(.955 .018 233) 16%,oklch(.872 .045 233) 46%)}
+:global(.product-mortgage):has(.villa) :global(.product-heading .expand)::after{background:#fff}
+.villa{position:absolute;right:-5%;bottom:0;width:167.5%;aspect-ratio:1600/1244;transform:translateY(8.4%)}
+.villa svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.villa .room{inset:auto;overflow:hidden;will-change:opacity}
+.glass{mix-blend-mode:multiply;opacity:.88}

@@ -1,0 +1,127 @@
+/* The research page: every section is one screen of a presentation. Bigger words than on the site, since it is read from across a room. */
+/* Two type styles, a title (questions and the big numbers) and a text (all the rest); dark or gray does the rest. Sizes are numbers, in px;
+   the title's is for a window of 1440 and follows its width below that. */
+.page{--title:40;--title-weight:610;--title-line:1.21;--title-track:-.04em;--text:18;--text-weight:450;--text-line:1.4;--name-weight:var(--text-weight);--caption:calc(12px + var(--text)*var(--text-line)*1px);
+  --gap:24px;--edge:48px;--device:#0b0b0c;background:var(--page);color:var(--color-text);font:var(--text-weight) calc(var(--text)*1px)/var(--text-line) var(--font-ui)}
+/* One width for every screen, so all titles start on one line and all rows end on one line. It is as wide as the window's height lets the
+   pictures of the opening and the products be in one screen; a low window does not make it narrower than 1100. */
+.screen{--width:min(100vw - 2*var(--edge),max(1100px,(100svh - 2*var(--edge) - var(--gap) - 2*var(--caption))*1.87 + var(--gap)));
+  --frame:calc(var(--width)*.0054);box-sizing:content-box;width:var(--width);max-width:calc(100% - 2*var(--edge));min-height:calc(100svh - 2*var(--edge));margin-inline:auto;padding:var(--edge);display:grid;gap:var(--gap);align-content:start}
+.page h1,.page h2,.page strong{font:var(--title-weight) clamp(32px,var(--title)*1vw/14.4,var(--title)*1px)/var(--title-line) var(--font-ui);letter-spacing:var(--title-track);text-wrap:balance}
+/* Every title starts at the same height, the screen's top edge, by the tops of its letters (Georgian ones are .406em above the middle of their
+   line), so it stays in place from screen to screen and level with a picture beside it. The empty space goes to the bottom. */
+.page h1,.page h2{margin-top:calc(.406em - var(--title-line)*.5em)}
+.page ul{list-style:none;margin:0;padding:0}
+
+.shot{margin:0;min-width:0}
+.shot img{display:block;box-sizing:border-box;width:100%;height:auto;border:var(--frame) solid var(--device);border-radius:calc(var(--frame)*2)}
+.shot figcaption{margin-top:var(--space-12);font-weight:var(--name-weight)}
+
+/* The two devices. Every picture of a computer's screen has a thin black frame, --frame thick, the same on all screens; the opening's three
+   end just above the banks' chat buttons. A phone has a shell with the camera cut-out, measured in its own width (cqw). */
+.phone{margin:0;min-width:0;container-type:inline-size}
+.desktop img{aspect-ratio:1.8;object-fit:cover;object-position:top}
+.shell{position:relative;aspect-ratio:417/876;padding:2.88cqw;border-radius:16cqw;background:var(--device)}
+.shell::after{content:'';position:absolute;top:5.5cqw;left:50%;width:30cqw;height:8.8cqw;border-radius:5cqw;background:var(--device);translate:-50%}
+.display{height:100%;padding-top:13cqw;border-radius:13.1cqw;overflow:hidden}
+.display img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* 0. the opening: eight people around one goal. Each stands at its own --x and --y of the stage (goal-people.mjs) by the middle of the face;
+   --face is one face. The order of things is told in Goal.jsx. */
+.screen[data-look=goal]{position:relative;overflow:clip}
+.goal{--stage:calc(100svh - 2*var(--edge));--face:clamp(72px,var(--stage)*.18,168px);--soft:cubic-bezier(.4,0,.2,1);--out:cubic-bezier(.16,1,.3,1);
+  position:relative;height:max(420px,var(--stage));isolation:isolate}
+.goal li{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:var(--face);height:var(--face);translate:-50% -50%}
+.goal li>div{height:100%;border-radius:50%;background:var(--page);box-shadow:0 0 0 1px oklch(0 0 0 / .06),0 20px 40px -12px oklch(0 0 0 / .18)}
+.goal img{width:100%;height:100%;border:calc(var(--face)*.03) solid var(--color-raised);border-radius:50%;transition:opacity .7s var(--soft)}
+.goal li p{position:absolute;z-index:1;left:50%;bottom:-12px;padding:var(--space-4) var(--space-12);border-radius:99px;background:var(--color-raised);box-shadow:0 0 0 1px oklch(0 0 0 / .06),0 8px 20px -6px oklch(0 0 0 / .16);white-space:nowrap;translate:-50% 0}
+.wires{position:absolute;inset:0;width:100%;height:100%}
+.wires path{fill:none;stroke:var(--gray-400);stroke-width:1.5;stroke-dasharray:5 6}
+.wires mask path{stroke:#fff;stroke-width:6;stroke-dasharray:1}
+.rings{position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--stage)*2);aspect-ratio:1;translate:-50% -50%;mask:radial-gradient(closest-side,#000 48%,transparent 74%)}
+.rings i{position:absolute;left:50%;top:50%;width:calc(var(--stage)*(.62 + var(--i)*.42));aspect-ratio:1;border:1.5px solid var(--gray-500);border-radius:50%;opacity:calc(.3 - var(--i)*.05);translate:-50% -50%}
+.middle{position:absolute;left:50%;top:50%;translate:-50% -50%;isolation:isolate}
+.page .middle strong{display:block;margin:0;padding:var(--space-24) var(--space-40);border-radius:40px;background:var(--color-raised);box-shadow:0 0 0 1px oklch(0 0 0 / .06),0 2px 4px oklch(0 0 0 / .04),0 24px 48px -12px oklch(0 0 0 / .14);text-align:center;white-space:nowrap}
+.middle span{display:block}
+.middle i{position:absolute;z-index:-1;inset:0;border-radius:40px;opacity:0;filter:blur(4px);box-shadow:0 0 0 1px oklch(0 0 0 / .06),0 2px 18px 2px oklch(0 0 0 / .2)}
+.middle i+i{inset:50% 6% -20px;box-shadow:none;border-radius:50%;background:linear-gradient(to right in oklab,var(--coral-500),oklch(.72 .13 320) 45%,oklch(.76 .13 232));filter:blur(24px);opacity:.3}
+@media(prefers-reduced-motion:no-preference){
+  .goal[data-playing=false] :is(li,svg,.rings i,.middle){visibility:hidden}
+  .goal li[data-lit=false] img{opacity:.45}
+  .goal li p{opacity:0;scale:.9;transform-origin:50% 0;transition:opacity .25s var(--soft),scale .25s var(--soft)}
+  .goal li[data-says=true] p{opacity:1;scale:1;transition:opacity .3s var(--soft),scale .5s var(--out)}
+  .goal[data-playing=true] .rings i{animation:spread 1.4s var(--out) calc(var(--i)*90ms) backwards,breathe 3s cubic-bezier(.87,0,.13,1) calc(1.5s + var(--i)*.2s) infinite}
+  .goal[data-playing=true] .middle{animation:come .7s var(--out) 100ms backwards}
+  .goal[data-playing=true] li{animation:come .7s var(--out) calc(400ms + var(--i)*70ms) backwards}
+  .goal[data-playing=true] .wires mask path{animation:draw .7s cubic-bezier(.65,0,.35,1) 1s backwards}
+}
+@keyframes come{from{opacity:0;scale:.8}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes spread{from{opacity:0;scale:.7}}
+@keyframes breathe{50%{scale:1.06}}
+
+/* 1. the first screen: four equal cells, the question stands in the first. No names: each picture has its bank's logo. The offers screen
+   has the same cells, with names. */
+.screen[data-look=quad]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.screen[data-look=quad] .head,.screen[data-look=phones] .head{align-self:start;padding-right:var(--space-32)}
+
+/* 2. phones: the question on the left, three phones on the right, no names: each has its bank's logo at the top */
+.screen[data-look=phones]{grid-template-columns:minmax(0,1fr) repeat(3,min(calc((100svh - 2*var(--edge))*417/876),calc((var(--width) - 3*var(--gap) - 360px)/3)));align-items:start}
+
+/* 3. products: one big, two beside it, all 8 by 5; the column is counted so that the two end level with the big one. No names. */
+.screen[data-look=lead]{grid-template-columns:minmax(0,1fr) calc((100% - 2.6*var(--gap) - 1.2*var(--frame))/3)}
+.screen[data-look=lead] .head{grid-column:1/-1;margin-bottom:var(--space-8)}
+.screen[data-look=lead] .shot:nth-of-type(1){grid-row:2/4}
+
+/* two pictures side by side: BOG's calculator and ours (TBC has none on its homepage) */
+.screen[data-look=pair]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.screen[data-look=pair] .head{grid-column:1/-1;margin-bottom:var(--space-8)}
+
+/* 5. whole pages at one scale */
+.screen[data-look=length]{gap:var(--space-48)}
+.screen[data-look=length] ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.screen[data-look=length] li{display:flex;gap:var(--space-24);align-items:flex-start}
+.screen[data-look=length] .shot{--frame:3px;flex:none;width:calc((100svh - 300px)/8.165)}
+.screen[data-look=length] li p{font-weight:var(--name-weight)}
+
+/* 7. what each homepage has: a tick or a cross. The rows share the window's height, so the table always fits one screen. */
+.screen[data-look=have]{gap:var(--space-32)}
+.page table{width:100%;border-collapse:collapse;table-layout:fixed}
+.page th,.page td{padding:0;height:clamp(44px,(100svh - 2*var(--edge) - 96px)/9,76px);font:inherit;text-align:center;vertical-align:middle}
+.page tr>:first-child{width:37%;text-align:left}
+.page tbody tr>*{border-top:1px solid var(--color-line)}
+.page td svg{display:block;width:32px;height:32px;margin-inline:auto;fill:none;stroke:var(--gray-400);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.page td svg[data-yes=true]{stroke:var(--color-accent);stroke-width:2.75}
+
+@media(max-width:900px){
+  .page{--edge:24px;font-size:16px}
+  .screen.screen{--frame:calc(var(--width)*.011);min-height:0;grid-template-columns:minmax(0,1fr);padding-block:var(--space-48)}
+  .screen .head.head{padding-right:0;margin-bottom:0}
+  .screen.screen .shot:nth-of-type(n){grid-row:auto}
+  .screen[data-look=length] ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12)}
+  .screen[data-look=length] li{flex-direction:column;gap:var(--space-16)}
+  .screen[data-look=length] .shot{width:56px}
+  .screen[data-look=phones].screen{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-32) var(--space-8)}
+  .screen[data-look=phones] .head{grid-column:1/-1}
+  .screen[data-look=goal].screen{padding-bottom:144px}
+  .goal{--stage:560px;--face:72px;height:var(--stage)}
+  .goal li{left:calc((.16 + (var(--x) - .08)*.81)*100%)}
+  .goal li:is(:nth-child(3),:nth-child(8)){top:29%}
+  .goal li[data-side=left] p{left:0;translate:0;transform-origin:0 0}
+  .goal li[data-side=right] p{left:auto;right:0;translate:0;transform-origin:100% 0}
+  .page .middle strong{padding:var(--space-16) var(--space-20);font-size:24px}
+}
+/* a phone: the opening's faces keep their order around the goal, further from it */
+@media(max-width:600px){
+  .page tr>:first-child{width:auto}
+  .page tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+  .page tr>*{height:auto;padding-bottom:var(--space-12)}
+  .page tbody tr>:first-child{grid-column:1/-1;padding-block:var(--space-12) var(--space-8)}
+  .page tbody tr>*+*{border-top:0}
+  .page thead td{display:none}
+  .goal{--face:64px}
+  .goal li:nth-child(-n+2){top:8%}
+  .goal li:is(:nth-child(3),:nth-child(8)){top:27%}
+  .goal li:is(:nth-child(4),:nth-child(7)){top:72%}
+  .goal li:is(:nth-child(5),:nth-child(6)){top:91%}
+}

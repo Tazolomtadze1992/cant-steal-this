@@ -406,6 +406,8 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
   const panel = (id, body) => nav.presented && <NavigationMenu.Content forceMount ref={nav.registerPanel} className="site-nav-content" data-panel={id} data-visible={id === nav.visualValue} data-side={PANEL_IDS.indexOf(id) < visualIndex ? 'start' : 'end'} inert={id !== nav.value ? true : undefined} aria-hidden={id !== nav.value} onInteractOutside={keepOpen}>{body}</NavigationMenu.Content>;
   const trigger = (id, label) => <NavigationMenu.Trigger className="site-nav-link" data-nav-trigger={id}>{label}<Chevron /></NavigationMenu.Trigger>;
 
+  // Below 1200 the internet bank button has no room: a short word in its place, as in BOG's and TBC's phone headers
+  const login = <Destination className="site-action site-action-secondary nvj-login" href={bankHref} aria-label="შესვლა ინტერნეტბანკში">შესვლა</Destination>;
   const mobileMenu = <span className="nvx-mobile-only"><MobileMenu sections={mobileSections(seg, vert)} onOpen={nav.close} mode={mobileMode} startOpen={openOnLoad} className="nvj-drawer"
       toolbar={switchable && !embedded && <nav className="proto-picker nvj-mode-picker" aria-label="მობილური მენიუს ვარიანტი">
         {MOBILE_MODES.map(m => <button key={m.id} type="button" className="proto-picker-item" data-active={m.id === mobileMode ? '' : undefined} aria-pressed={m.id === mobileMode} onClick={() => chooseMode(m.id)}>{m.label}</button>)}
@@ -439,6 +441,7 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
         <div className="nvx-row-actions">
           <Destination className="site-action site-action-secondary nvx-desktop-only" href={videoHref}>ვიდეო ბანკი</Destination>
           <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>
+          {login}
           <Search onOpen={nav.close} />
           <Destination href={englishHref} className="site-language nvx-desktop-only" lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
           {mobileMenu}
@@ -464,6 +467,7 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
         <Brand onClick={nav.close} />
         {sectionFrame}
         <div className="nvx-row-actions">
+          {login}
           <Search onOpen={nav.close} />
           <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>
           {mobileMenu}
@@ -481,6 +485,7 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
         <Brand onClick={nav.close} />
         {!pills && <div className="nvj-segwrap nvx-desktop-only" {...segmentProps}><Segments seg={seg} vert={vert} home={home} onPick={pick} /></div>}
         <div className="nvx-row-actions">
+          {login}
           <Search onOpen={nav.close} />
           <Destination href={englishHref} className="site-language nvx-desktop-only" lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
           <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>

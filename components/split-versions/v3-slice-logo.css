@@ -1,0 +1,2 @@
+.dayavi-slice-logo { position:absolute;left:50%;top:calc(50% + 30px);translate:-50% -50%;width:72%;max-width:440px;height:auto;pointer-events:none; }
+.dayavi-slice-art[data-slice=ready] .dayavi-slice-logo { visibility:hidden; }

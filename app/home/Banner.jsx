@@ -1,0 +1,74 @@
+'use client';
+
+// The homepage's banner: several promotions, one at a time. It turns by itself, and waits for whoever is reading (useAuto).
+// Three ways to turn it, switched in DialKit until one is picked (24 Dec 2026). In all of them the block, the button and the controls
+// stand still, and the words and the photo change in place: `before` has two arrows, `bog` and `pile` also dots with a timer, and
+// in `pile` the photo changes in its own way.
+import { useMemo } from 'react';
+import Button from '../../components/Button';
+import { Caret } from '../../components/icons';
+import D from '../promotions/promo-bank.json';
+import { endText, timing, useNow } from '../promotions/promo-card';
+import { SLIDES } from './banner-slides.mjs';
+import Pile, { usePile } from './BannerPile';
+import { useAuto, useSwipe, useTurn } from './use-turn';
+import { useWords } from './use-words';
+import b from './banner.module.css';
+
+// A percent and the hyphen after it stay on one line
+const joined = title => title.replaceAll('%-', '%\u2011');
+
+function useSlides() {
+  const now = useNow();
+  return useMemo(() => SLIDES.flatMap(slide => {
+    if (!slide.offer) return [slide];
+    const offer = D.offers.find(o => o.id === slide.offer), t = offer && timing(offer, now);
+    return !offer || t.state === 'done' ? [] : [{ ...slide, title: joined(offer.title), text: slide.text ?? endText(offer, t), href: `/promotions#offer-${offer.id}` }];
+  }), [now]);
+}
+
+const Photo = ({ photo, first }) => <img className={b.photo} src={photo.src} alt={photo.alt} style={photo.at && { objectPosition: photo.at }} fetchPriority={first ? 'high' : 'low'} draggable={false} />;
+const Words = ({ slide, first }) => { const Title = first ? 'h1' : 'h2'; return <><Title>{slide.title}</Title><p>{slide.text}</p></>; };
+// All the texts lie on one place, so it is as high as the longest and the button under it never moves
+function Texts({ slides, turn, look }) {
+  const box = useWords(turn, look);
+  return <div ref={box} className={b.texts}>{slides.map((slide, i) => <div key={slide.id} className={b.text} data-on={i === turn.active || undefined} aria-hidden={i !== turn.active}><Words slide={slide} first={!i} /></div>)}</div>;
+}
+const More = ({ slide }) => <Button className={b.action} href={slide.href} aria-label={`გაიგე მეტი: ${slide.title}`}>გაიგე მეტი</Button>;
+
+const Pair = ({ turn }) => <div className={b.pair}>
+  <button type="button" aria-label="წინა" onClick={e => turn.go(turn.at.current - 1, e.detail === 0)}><Caret back /></button>
+  <button type="button" aria-label="შემდეგი" onClick={e => turn.go(turn.at.current + 1, e.detail === 0)}><Caret /></button>
+</div>;
+// The dot of the promotion in view is a bar that fills up until the next one (useAuto)
+const Dots = ({ slides, turn }) => <div className={b.dots}>{slides.map((slide, i) => <button type="button" key={slide.id} aria-label={`${i + 1}: ${slide.title}`} aria-current={i === turn.active || undefined} onClick={e => turn.go(i, e.detail === 0)}><span>{i === turn.active && <i data-fill="" />}</span></button>)}</div>;
+
+// The block around the photo, the same in every look
+const Block = ({ slides, turn, look, swipe, box, children }) => <>
+  <div ref={box} className={b.block} data-instant={turn.instant || undefined}>
+    <div className={b.words} {...swipe}><Texts {...{ slides, turn, look }} /><More slide={slides[turn.active]} /></div>
+    <div className={b.picture}>{children}</div>
+    {look !== 'before' && <Dots slides={slides} turn={turn} />}
+    <Pair turn={turn} />
+  </div>
+  <p className={b.said} aria-live="polite">{turn.turned && `${turn.active + 1} / ${slides.length}: ${slides[turn.active].title}`}</p>
+</>;
+
+function InPlace({ slides, look }) {
+  const turn = useTurn(slides.length), swipe = useSwipe(step => turn.go(turn.at.current + step));
+  const box = useAuto(turn, slides.length, look);
+  return <Block {...{ slides, look, swipe, box }} turn={{ ...turn, active: Math.min(turn.active, slides.length - 1) }}>
+    <div className={b.frame}><div className={b.row} ref={turn.row} tabIndex={-1}>{slides.map((slide, i) => <Photo key={slide.id} photo={slide.photo} first={!i} />)}</div></div>
+  </Block>;
+}
+
+function InPile({ slides, look }) {
+  const turn = usePile(slides), swipe = useSwipe(step => turn.go(turn.at.current + step));
+  const box = useAuto(turn, slides.length, look);
+  return <Block {...{ slides, look, turn, swipe, box }}><Pile slides={slides} turn={turn} {...swipe} /></Block>;
+}
+
+export default function Banner({ look }) {
+  const slides = useSlides(), Look = look === 'pile' ? InPile : InPlace;
+  return <section className={b.banner} data-look={look} aria-roledescription="კარუსელი" aria-label="შეთავაზებები და პროდუქტები"><Look slides={slides} look={look} /></section>;
+}

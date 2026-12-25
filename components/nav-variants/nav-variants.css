@@ -424,3 +424,14 @@ html[data-embed] .nvx-mobile-dialog{--safe-bottom:34px}
 .nvj-header .site-icon-button:active{transform:scale(.97)}
 /* Narrow desktops (bar layout): segments and sections tighten so both rows still fit */
 @media(min-width:1200px) and (max-width:1339px){.nvj-bar-header .nvj-top{gap:24px}.nvj-bar-header .nvj-segments{gap:14px}.nvj-bar-header .nvj-segments .nvx-segment{font-size:13px}.nvj-bar-header .site-nav-list{gap:22px}}
+/* Login in the header below 1200, where the internet bank button has no room: our secondary button. On phones only in the
+   new phone version. At 350 and narrower it does not fit beside the logo; there it is in the menu. */
+.nvj-header .site-action.nvj-login{display:none}
+@media(max-width:1199px){
+ html:not([data-phone=now]) .nvj-header .site-action.nvj-login{display:inline-flex;height:40px;min-height:40px;padding-inline:16px;border-color:transparent;background:var(--fill-secondary);color:var(--color-secondary-text);position:relative;white-space:nowrap}
+ .nvj-header .nvj-login::after{content:"";position:absolute;inset:-2px 0}
+ html:not([data-phone=now]) .nvj-header .nvj-top{gap:12px}
+ html:not([data-phone=now]) .nvj-header .nvx-row-actions{gap:8px}
+}
+@media(max-width:350px){html:not([data-phone=now]) .nvj-header .site-action.nvj-login{display:none}}
+@media(hover:hover) and (max-width:1199px){html:not([data-phone=now]) .nvj-header .site-action.nvj-login:hover{background:var(--fill-secondary-hover);color:var(--color-secondary-text-hover)}}

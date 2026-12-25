@@ -4,8 +4,9 @@
 | --- | --- | --- |
 | V1 | `/?dayavi=original#products` | Frozen original eight-payment panels |
 | V2 | `/?dayavi=particles#products` | Dithered supplied mark; local cubic cursor repulsion and damped reassembly |
+| V3 | `/?dayavi=slice#products` | The designer's vector logo; the cursor cuts it, the halves part and close again |
 
-The homepage defaults to V2. `?dayaviRenderer=static` in development shows its exact SVG fallback. No new route is required. The saved shared-background comparison retains V1 artwork.
+The homepage defaults to V3 (`lib/dayavi-slice.mjs`, geometry in `lib/dayavi-slice-model.mjs`). `?dayaviRenderer=static` in development shows its exact SVG fallback. No new route is required. The saved shared-background comparison retains V1 artwork.
 
 `/?dayaviControls=1#products` loads an optional DialKit editor for logo zoom, dot weight, cursor radius, push and opacity. Its built-in versions are saved locally in this browser. The editor and saved overrides apply only when this query is present; the normal homepage stays at the code defaults. Reset logo restores the baseline. If globe controls are also enabled, their existing root displays both panels.
 

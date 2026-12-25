@@ -1,0 +1,12 @@
+/* Kinds.jsx: components/Switch.module.css, 52 high, with an icon and parts of their own width */
+.rail{position:relative;isolation:isolate;display:flex;padding:4px;border-radius:var(--radius-pill);background:var(--color-surface)}
+.part{position:relative;flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 var(--space-12);border-radius:var(--radius-pill);font:var(--type-strong);letter-spacing:var(--type-strong-track);white-space:nowrap;color:var(--color-text-secondary);cursor:pointer;transition:color 150ms ease}
+.icon{flex:none}
+.part input{position:absolute;z-index:1;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
+.part:has(:focus-visible){outline:var(--focus-ring);outline-offset:2px}
+.words .part{color:var(--color-text)}
+.words{position:absolute;inset:0;display:flex;padding:inherit;background:var(--color-raised);pointer-events:none;clip-path:inset(50%);transition:clip-path var(--glide-ms) var(--glide)}
+.pill{position:absolute;z-index:-1;left:0;top:4px;bottom:4px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:var(--shadow-border);pointer-events:none;transition:translate var(--glide-ms) var(--glide),width var(--glide-ms) var(--glide)}
+@media(hover:hover) and (pointer:fine){.part:hover{color:var(--color-text)}}
+@media(forced-colors:active){.pill,.words{display:none}.part:has(:checked){text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){.pill,.words,.part{transition:none}}

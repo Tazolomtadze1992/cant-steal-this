@@ -101,10 +101,12 @@ export const DEPOSITS_URL = filtered('products/deposits');
 
 // Calculator (spec #8). Each loan counts with the bank's "from" rate and its effective rate (credobank.ge, checked 2026-12-16);
 // the mortgage is in dollars. `terms`, in months, are the lengths offered as chips, within the bank's limits.
+// `years`: every full year the bank lends for, for a menu; `pledged`: only with a pledge (its pages, 25 Dec 2026: without one up to
+// 10 000 ₾ and 48 months, with one 7 to 10 years).
 export const calcLoans = [
-  { id: 'mortgage', label: 'იპოთეკური', rate: 8.5, effective: 10.76, months: 120, terms: [36, 60, 84, 120], amount: 60000, symbol: '$' },
-  { id: 'consumer', label: 'სამომხმარებლო', rate: 10.9, effective: 18.9, months: 48, terms: [12, 24, 36, 48], amount: 10000 },
-  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, effective: 30.15, months: 24, terms: [12, 24, 36, 60], amount: 5000 },
+  { id: 'mortgage', label: 'იპოთეკური', rate: 8.5, effective: 10.76, months: 120, terms: [36, 60, 84, 120], years: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], amount: 60000, symbol: '$' },
+  { id: 'consumer', label: 'სამომხმარებლო', rate: 10.9, effective: 18.9, months: 48, terms: [12, 24, 36, 48], years: [1, 2, 3, 4], pledged: [7, 8, 9, 10], amount: 10000 },
+  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, effective: 30.15, months: 24, terms: [12, 24, 36, 60], years: [1, 2, 3, 4, 5], amount: 5000 },
 ];
 
 // ── Step 2 placeholders ─────────────────────────────────────────────────────────────────────────────────────────

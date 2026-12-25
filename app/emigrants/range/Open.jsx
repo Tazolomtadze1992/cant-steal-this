@@ -7,7 +7,7 @@ import { PHOTOS, sets } from './range-data.mjs';
 import Rows from './Rows';
 import s from './open.module.css';
 
-// `groups` and `first`, the rows open at the start: under the two big cards (polished/Live.jsx) only the other two groups, closed
+// `groups` and `first`, the rows open at the start: under the two big cards (polished/Live.jsx) only the other two groups, closed. The homepage has all four with everyone's rates (app/home/products-data.mjs)
 export default function Open({ groups = sets, first = [0] }) {
   const [open, setOpen] = useState(first);
   const toggle = i => setOpen(o => o.includes(i) ? o.filter(x => x !== i) : [...o, i]);

@@ -24,7 +24,7 @@ export default function SharedBentoBackground({ version = latestSharedVersion })
       const stacked = rects[1].y>rects[0].y+20;
       const windows = rects.map((r,i) => {
         const gy = desktop.matches && hovered[i] ? (i===0?4:6) : 0;
-        const gx = r.width/r.height*gy;
+        const gx = r.height ? r.width/r.height*gy : 0; // 0 high: not laid out yet
         return { x:r.x+1-gx, y:r.y+1-gy, width:r.width-2+gx*2, height:r.height-2+gy*2 };
       });
       geometry = {width,height,rects,stacked};
