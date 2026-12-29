@@ -25,6 +25,8 @@ export const FIVE = {
 // src: a name in public/assets without .webp, or a whole address
 // Mortgage photo, Tazo's pick (D) on 26 Dec 2026: https://unsplash.com/photos/sSKIp0sv4_w (free Unsplash licence)
 export const ROOM = 'https://images.unsplash.com/photo-1721045028597-a8e2ebd3a457?w=1600&q=80&auto=format&fit=max';
+// Unsplash, unsplash.com/photos/bqUZEAeWuok. Mirrored: the hand comes from the right and the name stands on the light wall.
+export const KEYS = 'https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?w=1400&q=78&auto=format&fit=crop';
 export const Photo = ({ src, at, className = '' }) => <img className={`${s.photo} ${className}`} src={/^https?:/.test(src) ? src : `/assets/${src}.webp`} style={{ objectPosition: at }} alt="" loading="lazy" decoding="async" />;
 export const Phone = ({ className = '' }) => <span className={`${s.phone} ${className}`} data-phone><img src="/assets/mycredo/app-banner/mycredo-home-v2.webp" alt="" loading="lazy" decoding="async" /></span>;
 export const Globe = () => <span className={s.globe} data-globe><TransferGlobe /></span>;

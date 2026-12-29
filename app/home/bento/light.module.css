@@ -5,14 +5,28 @@
 .light [data-art]:has(.shot)::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in oklch,var(--veil) 78%,transparent),color-mix(in oklch,var(--veil) 45%,transparent) 20%,transparent 42%)}
 .logo{position:absolute;left:var(--pad);bottom:var(--pad);display:block;width:124px}
 /* 16: her head reaches the top of the photo, so she stands right of the name and the light stays on the wall, off her face */
-.quiet{--her:20%}
+.quiet{--her:20%;--red:50%;--houses:34%}
 @media(min-width:761px) and (max-width:1100px){.quiet{--her:38%}}
 .quiet [data-card=loan] [data-art]:has(.shot)::after{background:radial-gradient(75% 70% at 0 0,color-mix(in oklch,var(--veil) 85%,transparent) 35%,transparent)}
-/* 1C is shot on white, and white on the white page has no edge: its ground becomes the card's own gray */
+/* the houses are full of colour: a dark corner and a white name */
+.quiet [data-card=loan]:has(.night){--on-card:#fff}
+.quiet [data-card=loan] [data-art]:has(.night)::after{background:radial-gradient(64% 46% at 0 0,oklch(.2 0 0/.72) 30%,transparent)}
+/* 16, options 1 to 3: the loan stands in the narrow card top left, the photos slide so the phone stays whole and the name off the face */
+.lead{--red:68%;--her:42%;--houses:36%;--keys:100%}
+.keys{transform:scaleX(-1) scale(1.06)}
+.rate [data-sum] b{font-size:56px;line-height:1;letter-spacing:-.04em}
+.rate [data-sum] small{margin-left:var(--space-4);font:var(--type-lead);letter-spacing:0}
+.lead [data-card=loan]:not(:has(.cut)) h3{width:min-content}
+@media(max-width:1100px){.lead{--keys:70%}}
+@media(min-width:761px) and (max-width:1100px){
+  .rate [data-sum] b{font-size:36px}
+  .lead [data-card=loan] .cut{position:absolute;bottom:0;height:80%} /* she is wider than this card: smaller, so the phone stays in it */
+}
+/* 1C and H are shot on white, and white on the white page has no edge: its ground becomes the card's own gray */
 .quiet [data-art]:has(.cut){background:var(--ground)}
-.quiet [data-art]:has(.cut)::after{content:none}
+.quiet [data-card] [data-art]:has(.cut)::after{content:none}
 .cut{mix-blend-mode:multiply}
-@media(max-width:760px){.logo{width:100px}.quiet{--her:52%}.quiet [data-card=loan] h3{width:min-content}.quiet [data-card=dayavi] h3{max-width:150px}}
+@media(max-width:760px){.logo{width:100px}.quiet{--her:52%;--red:70%}.quiet [data-card=loan] h3{width:min-content}.quiet [data-card=dayavi] h3{max-width:150px}}
 .light [data-phone]{box-shadow:0 32px 50px -26px oklch(.35 .05 232/.55)}
 .light [data-bank]{box-shadow:0 28px 42px -22px oklch(.35 .05 50/.55)}
 
@@ -32,3 +46,14 @@
 .over>:nth-child(-n+3){grid-column:span 2;min-height:var(--low)}
 .over>:nth-child(n+4){grid-column:span 3;min-height:var(--high)}
 @media(max-width:760px){.over>:nth-child(n){grid-column:auto;min-height:var(--low)}}
+
+/* option 1 + money, option 1 + globe ball: the transfers card stands on the same gray as the others, without the outline */
+.even [data-card=transfer]{--ground:oklch(.955 .003 232)}
+.even [data-card=transfer]::after{content:none}
+.ball [data-globe] :global(.transfer-globe){--globe-frame-zoom:.74;--globe-frame-y:.13}
+.money{position:absolute;inset:auto var(--pad) var(--pad);display:grid;gap:var(--space-8)}
+.money>span{position:relative;display:flex;align-items:center;gap:var(--space-12);height:88px;padding-inline:var(--space-24);border-radius:var(--radius-tile);background:var(--color-raised)}
+.money img{flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px oklch(0 0 0/.08)}
+.money b{font:var(--type-title);font-size:28px;letter-spacing:var(--type-title-track);font-variant-numeric:tabular-nums;white-space:nowrap}
+.money small{margin-left:.25em;font:inherit}
+@media(min-width:761px) and (max-width:1100px){.money>span{height:68px;padding-inline:var(--space-16)}.money img{width:24px;height:24px}.money b{font-size:22px}}

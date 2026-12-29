@@ -32,7 +32,7 @@ import { PRODUCTS_FIRST } from './home/products-first.mjs';
 import { BANNER_FIRST } from './home/banner-first.mjs';
 import MortgageCard from './home/house/MortgageCard';
 import Bento from './home/bento/Bento';
-import { FIRST } from './home/bento/looks.mjs';
+import { FIRST, LOAN_FIRST } from './home/bento/looks.mjs';
 import ground from './emigrants/calculators/calculator-section.module.css';
 import h from './home/home.module.css';
 
@@ -48,6 +48,7 @@ export default function Home() {
   const [pick, setPick] = useState(BANNER_FIRST);
   const [video, setVideo] = useState(HERO_FIRST);
   const [bento, setBento] = useState(FIRST);
+  const [loanPhoto, setLoanPhoto] = useState(LOAN_FIRST);
   const [products, setProducts] = useState(PRODUCTS_FIRST);
   const [calculator, setCalculator] = useState('white');
   const [icons, setIcons] = useState('tiles');
@@ -63,7 +64,7 @@ export default function Home() {
     <main id="top" className={h.main}>
       {video ? <HeroVideo inside={video === 'inside'} /> : <Banner look={pick.look} />}
 
-      <section className={h.section} id="products" aria-labelledby="products-title"><SectionHeading id="products-title" title="იპოვე შენთვის საჭირო პროდუქტი" />{bento !== 'now' ? <Bento look={bento} onLoan={toCalculator} /> : <div className="product-grid">
+      <section className={h.section} id="products" aria-labelledby="products-title"><SectionHeading id="products-title" title="იპოვე შენთვის საჭირო პროდუქტი" />{bento !== 'now' ? <Bento look={bento} loan={loanPhoto} onLoan={toCalculator} /> : <div className="product-grid">
         <ProductCard kind="loan" title="მიიღე სესხი სახლიდან გაუსვლელად" background={<LoanRibbonBackground />} onExplore={toCalculator}><ArtStage width={733} height={698}><CredoPhoneVideo /></ArtStage></ProductCard>
         <ProductCard kind="split" title="და-ყა-ვი შენს ტემპში" onExplore={() => window.location.assign('/prototypes/dayavi')}><SplitPayment /></ProductCard>
         <MortgageCard />
@@ -97,7 +98,7 @@ export default function Home() {
       </section>
     </main>
     <HeroPanel onPick={setVideo} />
-    <BentoPanel onPick={setBento} />
+    <BentoPanel onPick={setBento} onLoan={setLoanPhoto} />
     <CornersPanel />
     <BannerDial onPick={setPick} />
     <GroundPanel onPick={setCalculator} />
