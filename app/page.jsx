@@ -28,6 +28,7 @@ import Banner from './home/Banner';
 import BannerDial from './home/BannerDial';
 import HeroVideo from './home/HeroVideo';
 import { HERO_FIRST } from './home/hero-first.mjs';
+import { PRODUCTS_FIRST } from './home/products-first.mjs';
 import { BANNER_FIRST } from './home/banner-first.mjs';
 import MortgageCard from './home/house/MortgageCard';
 import Bento from './home/bento/Bento';
@@ -47,7 +48,7 @@ export default function Home() {
   const [pick, setPick] = useState(BANNER_FIRST);
   const [video, setVideo] = useState(HERO_FIRST);
   const [bento, setBento] = useState(FIRST);
-  const [products, setProducts] = useState('one');
+  const [products, setProducts] = useState(PRODUCTS_FIRST);
   const [calculator, setCalculator] = useState('white');
   const [icons, setIcons] = useState('tiles');
   // The bento's loan card leads down to the calculator
