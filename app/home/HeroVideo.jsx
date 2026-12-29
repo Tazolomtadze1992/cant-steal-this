@@ -1,6 +1,6 @@
 'use client';
 
-// A test for the bosses (Tazo, 25 Dec 2026): a video in the hero, as Hash Bank, Monzo and Lunar have it. Since 26 Dec it fills the first screen, edge to edge under the menu. Off by default,
+// A test for the bosses (Tazo, 25 Dec 2026): a video in the hero, as Hash Bank, Monzo and Lunar have it. The page opens with it inside the page's width since 29 Dec 2026; edge to edge and without it are
 // switched in DialKit (HeroPanel.jsx). While it is on, the banner with the promotions stands in the offers section.
 // The words are the bank's own, from the description of credobank.ge, until marketing writes the message.
 // The film: nine free Pexels clips, hard cuts of about 1.8 seconds, different people and places as Monzo and Hash Bank do it (Tazo, 26 Dec 2026): 13066733 Tbilisi, 7205261 just moved in,

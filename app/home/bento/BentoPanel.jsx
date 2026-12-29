@@ -5,12 +5,12 @@
 import { useDialKit } from 'dialkit';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import DialTips from '../../../components/DialTips';
-import { LOOKS } from './looks.mjs';
+import { FIRST, LOOKS } from './looks.mjs';
 
-const FIRST = 'now', ID = 'home-bento';
+const ID = 'home-bento';
 const TIPS = {
   Bento: 'ხუთი პროდუქტის ბარათი მთავარ გვერდზე, ბანერის ქვემოთ.',
-  'Bento/Look': 'Now: დღევანდელი. 16: ნათელი ვერსია, და-ყა-ვის ორი ფოტოთი, 1B და 1C. 17: ერთი მარჯნისფერი ბარათი. 18: წითელი ბარათი და მარჯნისფერი და-ყა-ვი მოპირდაპირე კუთხეებში, შუაში ღია ფერები.',
+  'Bento/Look': '16: ნათელი ვერსია, და-ყა-ვის ორი ფოტოთი, გვერდი 1C-ით იხსნება. 17: ერთი მარჯნისფერი ბარათი. 18: წითელი ბარათი და მარჯნისფერი და-ყა-ვი მოპირდაპირე კუთხეებში, შუაში ღია ფერები. Before: ძველი ბარათები.',
 };
 const asked = () => { const look = new URLSearchParams(location.search).get('bento'); return LOOKS.some(l => l.value === look) ? look : null; };
 

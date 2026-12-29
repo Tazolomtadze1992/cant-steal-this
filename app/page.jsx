@@ -27,9 +27,11 @@ import { ALL_SERVICES, productCards, productGroups, TRANSFERS } from './home/pro
 import Banner from './home/Banner';
 import BannerDial from './home/BannerDial';
 import HeroVideo from './home/HeroVideo';
+import { HERO_FIRST } from './home/hero-first.mjs';
 import { BANNER_FIRST } from './home/banner-first.mjs';
 import MortgageCard from './home/house/MortgageCard';
 import Bento from './home/bento/Bento';
+import { FIRST } from './home/bento/looks.mjs';
 import ground from './emigrants/calculators/calculator-section.module.css';
 import h from './home/home.module.css';
 
@@ -43,8 +45,8 @@ const ProductsPanel = dynamic(() => import('./home/ProductsPanel'), { ssr: false
 export default function Home() {
   const [dialog, setDialog] = useState('');
   const [pick, setPick] = useState(BANNER_FIRST);
-  const [video, setVideo] = useState('');
-  const [bento, setBento] = useState('now');
+  const [video, setVideo] = useState(HERO_FIRST);
+  const [bento, setBento] = useState(FIRST);
   const [products, setProducts] = useState('one');
   const [calculator, setCalculator] = useState('white');
   const [icons, setIcons] = useState('tiles');
