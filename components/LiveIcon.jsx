@@ -72,16 +72,52 @@ const ICONS = {
 };
 export const KINDS = Object.keys(ICONS);
 
+// The eight products again with round corners and the same small moves, for the homepage's cards (Tazo's picture, 26 Dec 2026)
+const SOFT = {
+  remittance: [m('plane', 'M20.250 3.750 4.200 9.100c-.65.2-.7 1.100-.1 1.400l6.150 3.250 3.250 6.150c.3.600 1.200.550 1.400-.1zM10.250 13.750l3.750-3.750', { x: [0, 2.5, -.8], y: [0, -2.5, .8] })],
+  transfer: [m('top', 'M4.750 8h14.500M15.750 4.500 19.250 8l-3.500 3.500', { x: [0, 2.5, -1] }), m('bottom', 'M19.250 16H4.750M8.250 12.500 4.750 16l3.500 3.500', { x: [0, -2.5, 1] })],
+  // the safe's dial turns
+  deposit: [m('body', 'M6.250 3.750h11.500a2.500 2.500 0 0 1 2.500 2.500v10a2.500 2.500 0 0 1-2.500 2.500H6.250a2.500 2.500 0 0 1-2.500-2.500v-10a2.500 2.500 0 0 1 2.500-2.500zM7.500 18.750v1.500M16.500 18.750v1.500'), m('dial', 'M12 7.750a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM12 7.750v1.750M12 13v1.750', { rotate: [0, 80, -15] })],
+  card: [m('card', 'M5.250 5h13.500a2.500 2.500 0 0 1 2.500 2.500v9a2.500 2.500 0 0 1-2.500 2.500H5.250a2.500 2.500 0 0 1-2.500-2.500v-9A2.500 2.500 0 0 1 5.250 5zM2.750 9.750h18.500M6.500 14.750h3', { rotate: [0, -10, 4] })],
+  home: [m('house', 'M9.500 20.250H5.750a2 2 0 0 1-2-2v-7.300a2 2 0 0 1 .75-1.550l6.250-5.050a2 2 0 0 1 2.500 0l6.250 5.050a2 2 0 0 1 .75 1.550v7.300a2 2 0 0 1-2 2H14.500'), m('door', 'M9.500 20.250v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5', { scaleX: [1, .35, 1.12] }, [0, .5])],
+  // the lari turns over its line
+  loan: [m('lari', 'M5.750 15a6.250 6.250 0 0 1 12.500 0M10.250 4.250v7M13.750 4.250v7', { scaleX: [1, .35, 1.08] }), m('line', 'M6.250 19.250h11.500')],
+  qr: [m('a', 'M5 3.750h4A1.250 1.250 0 0 1 10.250 5v4A1.250 1.250 0 0 1 9 10.250H5A1.250 1.250 0 0 1 3.750 9V5A1.250 1.250 0 0 1 5 3.750z', { x: [0, -1.5, .5], y: [0, -1.5, .5] }), m('b', 'M15 3.750h4A1.250 1.250 0 0 1 20.250 5v4A1.250 1.250 0 0 1 19 10.250h-4A1.250 1.250 0 0 1 13.750 9V5A1.250 1.250 0 0 1 15 3.750z', { x: [0, 1.5, -.5], y: [0, -1.5, .5] }),
+    m('c', 'M5 13.750h4A1.250 1.250 0 0 1 10.250 15v4A1.250 1.250 0 0 1 9 20.250H5A1.250 1.250 0 0 1 3.750 19v-4A1.250 1.250 0 0 1 5 13.750z', { x: [0, -1.5, .5], y: [0, 1.5, -.5] }), m('d', 'M13.750 13.750h2.500v2.500M20.250 13.750v1.500M13.750 19.500v.75M17.250 20.250h3v-1.500', { x: [0, 1.5, -.5], y: [0, 1.5, -.5] })],
+  services: [m('bell', 'M4.750 16.250a7.250 7.250 0 0 1 14.500 0M2.750 16.250h18.500M2.750 19.500h18.500'), m('knob', 'M12 9V6.250M10.250 6.250h3.500', { y: [0, 1.75, -.5] })],
+};
+
+// The eight again as solid shapes, white on a coral tile, after Monzo's (Tazo's picture, 26 Dec 2026). `line` is a thick
+// white line, `hole` shows the tile through; everything else is filled. The same small moves.
+const s = (key, d, move, origin, kind) => ({ ...m(key, d, move, origin), kind });
+const SOLID = {
+  remittance: [s('plane', 'M21.2 4.1c.4-1.2-.7-2.3-1.9-1.9L3.6 7.6c-1.4.5-1.5 2.4-.2 3.1l5.9 2.9 4.6-4.6a.9.9 0 0 1 1.3 1.3l-4.6 4.6 2.9 5.9c.6 1.3 2.6 1.1 3-.2z', { x: [0, 2, -.6], y: [0, -2, .6] })],
+  transfer: [s('top', 'M4 8h15.5M15.5 4l4 4-4 4', { x: [0, 2, -.8] }, null, 'line'), s('bottom', 'M20 16.5H4.5M8.5 12.5l-4 4 4 4', { x: [0, -2, .8] }, null, 'line')],
+  deposit: [s('body', 'M6 3h12a3 3 0 0 1 3 3v10.5a3 3 0 0 1-3 3v.75a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-.75H9v.75a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-.75a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z'), s('ring', 'M12 7.25a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', null, null, 'hole'), s('dial', 'M12 11.25l1.8-1.8', { rotate: [0, 80, -10] }, [0, 1], 'line')],
+  card: [s('card', 'M5.5 4.5h13a3 3 0 0 1 3 3V8.5h-19V7.5a3 3 0 0 1 3-3zM2.5 11h19v5.5a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3zM6.5 14.4a.9.9 0 0 0 0 1.8h3a.9.9 0 0 0 0-1.8z', { rotate: [0, -10, 4] })],
+  home: [s('house', 'M13.6 3.3a2.6 2.6 0 0 0-3.2 0L4 8.4a2.6 2.6 0 0 0-1 2v7.85a2.5 2.5 0 0 0 2.5 2.5h13a2.5 2.5 0 0 0 2.5-2.5V10.4a2.6 2.6 0 0 0-1-2z'), s('door', 'M9.75 20.75v-4.5a1.25 1.25 0 0 1 1.25-1.25h2a1.25 1.25 0 0 1 1.25 1.25v4.5z', { scaleX: [1, .35, 1.12] }, [0, .5], 'hole')],
+  // the lari turns over its line
+  loan: [s('lari', 'M5 14.75a7 7 0 0 1 14 0M9.9 3.5v7M14.1 3.5v7', { scaleX: [1, .35, 1.08] }, null, 'line'), s('line', 'M5 19.75h14', null, null, 'line')],
+  qr: [s('a', 'M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5.5 5.5v3h3v-3z', { x: [0, -1.2, .4], y: [0, -1.2, .4] }), s('b', 'M15 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15.5 5.5v3h3v-3z', { x: [0, 1.2, -.4], y: [0, -1.2, .4] }),
+    s('c', 'M5 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM5.5 15.5v3h3v-3z', { x: [0, -1.2, .4], y: [0, 1.2, -.4] }), s('d', 'M13 13h3.25v3.25H13zM17.75 13H21v3.25h-3.25zM13 17.75h3.25V21H13zM17.75 17.75H21V21h-3.25z', { x: [0, 1.2, -.4], y: [0, 1.2, -.4] })],
+  services: [s('knob', 'M10.25 4.25h3.5a1 1 0 0 1 0 2h-.65V9h-2.2V6.25h-.65a1 1 0 0 1 0-2z', { y: [0, 1.5, -.4] }), s('bell', 'M12 7.5a8.5 8.5 0 0 1 8.5 8.5h-17A8.5 8.5 0 0 1 12 7.5zM3.5 17.75h17a1.25 1.25 0 0 1 0 2.5h-17a1.25 1.25 0 0 1 0-2.5z')],
+};
+const PAINT = {
+  line: { stroke: 'currentColor', strokeWidth: 2.4 }, hole: { fill: 'var(--tile)', stroke: 'none' }, fill: { fill: 'currentColor', fillRule: 'evenodd', stroke: 'none' },
+};
+
 // The empty space left of each drawing, in its 24px box, measured. Where an icon stands over a title, `margin-left:var(--flush)`
 // takes it out, so the icon starts exactly where the letters do (they begin .75px into their own box).
 const EDGE = { remittance: 1.75, transfer: 4, deposit: 2.6, card: 2.3, calendar: 3.3, face: 3.3, home: 2.55, loan: 3.05, qr: 3.3, services: 2.75, globe: 2.3, calc: 4.3, download: 3.3, list: 3.3, form: 4.3, answer: 3.3 };
+const SOFT_EDGE = { remittance: 2.9, transfer: 4, deposit: 3, card: 2, home: 3, loan: 4.75, qr: 3, services: 2 };
 
-export default function LiveIcon({ kind, size = 28 }) {
+// `soft`: the drawing with round corners, `solid`: the filled one for a coloured tile, where there is one
+export default function LiveIcon({ kind, size = 28, soft, solid }) {
   const ref = useRef(null);
   const controls = useCellBeat(ref);
-  return <motion.svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeMiterlimit="10" aria-hidden="true" initial="normal" animate={controls} style={{ overflow: 'visible', '--flush': `${(.75 - EDGE[kind] * size / 24).toFixed(2)}px` }}>
-    {ICONS[kind].map(({ key, d, variants: v, origin }) => v
-      ? <motion.path key={key} d={d} variants={v} style={origin && { originX: origin[0], originY: origin[1] }} />
-      : <path key={key} d={d} />)}
+  return <motion.svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={soft ? 1.5 : 1.4} strokeLinecap={(soft || solid) && 'round'} strokeLinejoin={(soft || solid) && 'round'} strokeMiterlimit="10" aria-hidden="true" initial="normal" animate={controls} style={{ overflow: 'visible', '--flush': `${(.75 - (soft ? SOFT_EDGE : EDGE)[kind] * size / 24).toFixed(2)}px` }}>
+    {(solid ? SOLID : soft ? SOFT : ICONS)[kind].map(({ key, d, variants: v, origin, kind: paint }) => v
+      ? <motion.path key={key} d={d} {...(solid && PAINT[paint ?? 'fill'])} variants={v} style={origin && { originX: origin[0], originY: origin[1] }} />
+      : <path key={key} d={d} {...(solid && PAINT[paint ?? 'fill'])} />)}
   </motion.svg>;
 }

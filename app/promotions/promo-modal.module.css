@@ -50,14 +50,14 @@
 .footer.footer::before{content:'';position:absolute;top:calc(var(--lap) - 56px);left:0;right:0;height:56px;background:linear-gradient(to top,#fff,rgb(255 255 255/.87) 20%,rgb(255 255 255/.6) 42%,rgb(255 255 255/.26) 68%,rgb(255 255 255/.07) 86%,rgb(255 255 255/0));opacity:0;transition:opacity 200ms ease;pointer-events:none}
 .footer.footer[data-over]::before{opacity:1}
 .end{height:1px;margin-top:-1px}
-.footer :global(.action-secondary){min-height:48px;padding-block:0;font-size:15px}
+.footer :global(.action){min-height:48px;padding-block:0;font-size:15px}
 /* From 600px the two buttons share one row, the store first; equal height and width, colour sets the order.
    The limit label stays 15px so it fits half the row on one line. Phones keep them stacked: the labels
    would wrap at half of 335px. */
 @media(min-width:600px){
   .footer[data-pair]{flex-direction:row}
   .footer[data-pair]>*{flex:1 1 0;min-width:0;padding-inline:16px;white-space:nowrap}
-  .footer[data-pair] :global(.action-secondary){min-height:56px}
+  .footer[data-pair] :global(.action){min-height:56px}
 }
 
 @media(max-width:599px){

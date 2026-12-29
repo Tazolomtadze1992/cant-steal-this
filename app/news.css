@@ -45,7 +45,7 @@
 .news-canvas[data-news-ready='true'] { opacity: 1; }
 .news-canvas[data-news-ready='true'] + .news-static-preview { visibility: hidden; }
 .news-static-preview { position: absolute; inset: 0; display: flex; }
-.news-static-card { position: relative; height: 100%; overflow: hidden; flex: none; border-radius: 20px; } /* the canvas draws the same, lib/news-carousel-layout.mjs */
+.news-static-card { position: relative; height: 100%; overflow: hidden; flex: none; border-radius: var(--radius-tile); } /* the canvas reads the same size, lib/create-news-carousel.mjs */
 .news-static-card:nth-child(1) { width: calc(64.36075% + 5.76px); }
 .news-static-card:nth-child(2) { width: calc(20.50938% - 58.56px); margin-left: 16px; }
 .news-static-card:nth-child(3) { width: calc(10.08658% - 28.8px); margin-left: 16px; }

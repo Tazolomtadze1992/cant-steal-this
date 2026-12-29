@@ -9,6 +9,7 @@ import Button from '../../components/Button';
 import { Caret } from '../../components/icons';
 import D from '../promotions/promo-bank.json';
 import { endText, timing, useNow } from '../promotions/promo-card';
+import { BANNER_FIRST } from './banner-first.mjs';
 import { SLIDES } from './banner-slides.mjs';
 import Pile, { usePile } from './BannerPile';
 import { useAuto, useSwipe, useTurn } from './use-turn';
@@ -18,21 +19,21 @@ import b from './banner.module.css';
 // A percent and the hyphen after it stay on one line
 const joined = title => title.replaceAll('%-', '%\u2011');
 
-function useSlides() {
+function useSlides(list) {
   const now = useNow();
-  return useMemo(() => SLIDES.flatMap(slide => {
+  return useMemo(() => list.flatMap(slide => {
     if (!slide.offer) return [slide];
     const offer = D.offers.find(o => o.id === slide.offer), t = offer && timing(offer, now);
-    return !offer || t.state === 'done' ? [] : [{ ...slide, title: joined(offer.title), text: slide.text ?? endText(offer, t), href: `/promotions#offer-${offer.id}` }];
-  }), [now]);
+    return !offer || t.state === 'done' ? [] : [{ ...slide, title: joined(slide.title ?? offer.title), text: slide.text ?? endText(offer, t), href: slide.href ?? `/promotions#offer-${offer.id}` }];
+  }), [list, now]);
 }
 
 const Photo = ({ photo, first }) => <img className={b.photo} src={photo.src} alt={photo.alt} style={photo.at && { objectPosition: photo.at }} fetchPriority={first ? 'high' : 'low'} draggable={false} />;
-const Words = ({ slide, first }) => { const Title = first ? 'h1' : 'h2'; return <><Title>{slide.title}</Title><p>{slide.text}</p></>; };
+const Words = ({ slide, main }) => { const Title = main ? 'h1' : 'h2'; return <><Title>{slide.title}</Title><p>{slide.text}</p></>; };
 // All the texts lie on one place, so it is as high as the longest and the button under it never moves
-function Texts({ slides, turn, look }) {
+function Texts({ slides, turn, look, inside }) {
   const box = useWords(turn, look);
-  return <div ref={box} className={b.texts}>{slides.map((slide, i) => <div key={slide.id} className={b.text} data-on={i === turn.active || undefined} aria-hidden={i !== turn.active}><Words slide={slide} first={!i} /></div>)}</div>;
+  return <div ref={box} className={b.texts}>{slides.map((slide, i) => <div key={slide.id} className={b.text} data-on={i === turn.active || undefined} aria-hidden={i !== turn.active}><Words slide={slide} main={!i && !inside} /></div>)}</div>;
 }
 const More = ({ slide }) => <Button className={b.action} href={slide.href} aria-label={`გაიგე მეტი: ${slide.title}`}>გაიგე მეტი</Button>;
 
@@ -44,9 +45,9 @@ const Pair = ({ turn }) => <div className={b.pair}>
 const Dots = ({ slides, turn }) => <div className={b.dots}>{slides.map((slide, i) => <button type="button" key={slide.id} aria-label={`${i + 1}: ${slide.title}`} aria-current={i === turn.active || undefined} onClick={e => turn.go(i, e.detail === 0)}><span>{i === turn.active && <i data-fill="" />}</span></button>)}</div>;
 
 // The block around the photo, the same in every look
-const Block = ({ slides, turn, look, swipe, box, children }) => <>
+const Block = ({ slides, turn, look, inside, link, swipe, box, children }) => <>
   <div ref={box} className={b.block} data-instant={turn.instant || undefined}>
-    <div className={b.words} {...swipe}><Texts {...{ slides, turn, look }} /><More slide={slides[turn.active]} /></div>
+    <div className={b.words} {...swipe}><Texts {...{ slides, turn, look, inside }} />{link ? <div className={b.actions}><More slide={slides[turn.active]} />{link}</div> : <More slide={slides[turn.active]} />}</div>
     <div className={b.picture}>{children}</div>
     {look !== 'before' && <Dots slides={slides} turn={turn} />}
     <Pair turn={turn} />
@@ -54,21 +55,22 @@ const Block = ({ slides, turn, look, swipe, box, children }) => <>
   <p className={b.said} aria-live="polite">{turn.turned && `${turn.active + 1} / ${slides.length}: ${slides[turn.active].title}`}</p>
 </>;
 
-function InPlace({ slides, look }) {
+function InPlace({ slides, look, ...rest }) {
   const turn = useTurn(slides.length), swipe = useSwipe(step => turn.go(turn.at.current + step));
   const box = useAuto(turn, slides.length, look);
-  return <Block {...{ slides, look, swipe, box }} turn={{ ...turn, active: Math.min(turn.active, slides.length - 1) }}>
+  return <Block {...rest} {...{ slides, look, swipe, box }} turn={{ ...turn, active: Math.min(turn.active, slides.length - 1) }}>
     <div className={b.frame}><div className={b.row} ref={turn.row} tabIndex={-1}>{slides.map((slide, i) => <Photo key={slide.id} photo={slide.photo} first={!i} />)}</div></div>
   </Block>;
 }
 
-function InPile({ slides, look }) {
+function InPile({ slides, look, ...rest }) {
   const turn = usePile(slides), swipe = useSwipe(step => turn.go(turn.at.current + step));
   const box = useAuto(turn, slides.length, look);
-  return <Block {...{ slides, look, turn, swipe, box }}><Pile slides={slides} turn={turn} {...swipe} /></Block>;
+  return <Block {...rest} {...{ slides, look, turn, swipe, box }}><Pile slides={slides} turn={turn} {...swipe} /></Block>;
 }
 
-export default function Banner({ look }) {
-  const slides = useSlides(), Look = look === 'pile' ? InPile : InPlace;
-  return <section className={b.banner} data-look={look} aria-roledescription="კარუსელი" aria-label="შეთავაზებები და პროდუქტები"><Look slides={slides} look={look} /></section>;
+// On another page it is a section among others (`inside`): its titles are h2, and it has no space of its own above. `link` stands beside the button.
+export default function Banner({ look = BANNER_FIRST.look, slides: list = SLIDES, label = 'შეთავაზებები და პროდუქტები', inside, link }) {
+  const slides = useSlides(list), Look = look === 'pile' ? InPile : InPlace;
+  return <section className={b.banner} data-look={look} aria-roledescription="კარუსელი" data-inside={inside || undefined} aria-label={label}><Look {...{ slides, look, inside, link }} /></section>;
 }

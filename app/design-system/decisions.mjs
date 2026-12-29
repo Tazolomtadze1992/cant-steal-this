@@ -3,7 +3,7 @@
 // Open ones are in OPEN, with their options drawn in OpenDecisions.jsx; once picked, move the answer to DECIDED.
 export const DECIDED = [
   { group: 'Type', items: [
-    { rule: 'The words on every button are capitals, in Georgian and Latin. Links, tabs and steps stay in small letters.', why: 'Asked for on 23 Dec 2026. It lives in the Button style, with a font that draws Georgian letters as capitals, so nobody types them by hand.', date: '23 Dec 2026' },
+    { rule: 'The words on every button are capitals, in Georgian and Latin, text buttons too. Tabs, steps and links inside a text or a menu stay in small letters.', why: 'Asked for on 23 Dec 2026. It lives in the Button style, with a font that draws Georgian letters as capitals, so nobody types them by hand.', date: '23 Dec 2026' },
     { rule: 'Eight styles: Display, Lead, Title, Number, Heading, Strong, Button, Text. Colour does the rest.', why: 'Button is Strong in capitals. It came last, when all buttons became uppercase.', date: '23 Dec 2026' },
     { rule: 'Inter for Latin letters, numbers and signs, Noto Sans Georgian for Georgian. Nothing else.', why: 'Inter has no Georgian letters. Both have every weight from 100 to 900, and their letters are almost the same height. Helvetica Neue, used before, skipped weights, so EUR looked bolder than the Georgian beside it.', date: '16 Dec 2026' },
     { rule: 'Text and Lead are 450, Heading, Title and Display 550.', why: 'Tuned by eye in DialKit, once Inter made the weights in between possible.', date: '16 Dec 2026' },
@@ -26,7 +26,7 @@ export const DECIDED = [
     { rule: 'The picked day and hour are Blue 50 with Blue 500 words. Blue 50 is gray with a trace of blue.', why: 'A plain gray pill was crossed out, and so was a light blue one.', date: '16 Dec 2026' },
     { rule: 'The main button is coral, the others are Blue 50 with Blue 500 words. No gray buttons.', why: 'Gray ones with dark words did not look like Credo.', date: '16 Dec 2026' },
     { rule: 'All buttons are one size, 44 high.', why: 'The 56 ones with 16 text were huge beside the rest of the page.', date: '16 Dec 2026' },
-    { rule: 'The main button is a step deeper than the brand coral, only as deep as white words need.', why: 'White words on the brand coral were 3 to 1. Now they are 4.5 or more everywhere.', date: '16 Dec 2026' },
+    { rule: 'The main button and the menu bar share one flat coral, the one on credobank.ge.', why: 'The deeper coral and its gradient looked dead beside it. White words are 3.8 to 1 on it, under the 4.5 norm, so they are bold.', date: '26 Dec 2026' },
     { rule: 'Nothing is filled black. What is ticked is Credo blue.', why: 'Black is not a Credo colour, and coral stays for the main button.', date: '16 Dec 2026' },
     { rule: 'Gray first: text, lines, pills and cells.', why: 'Blue tints were on everything, so nothing stood out.', date: '15 Dec 2026' },
     { rule: 'Blue is for links to another page.', why: 'Then blue always means the same thing.', date: '15 Dec 2026' },

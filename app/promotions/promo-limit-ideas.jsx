@@ -71,7 +71,7 @@ export function AskButton() {
     return () => { window.removeEventListener('keydown', key, true); window.removeEventListener('pointerdown', down, true); };
   }, [open]);
   return <div ref={box} className={s.ask} onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
-    <div ref={trigger}><Button variant="secondary" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>მოითხოვე ლიმიტი</Button></div>
+    <div ref={trigger}><Button aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>მოითხოვე ლიმიტი</Button></div>
     <ul id={id} className={s.menu} data-open={open || undefined} inert={!open}>
       {WAYS.map(({ name, Icon, link }) => <li key={name}><a {...link} onClick={() => setOpen(false)}><Icon /><span>{name}</span></a></li>)}
     </ul>

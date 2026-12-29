@@ -1,0 +1,26 @@
+/* What every look shares: 2 over 3, the name top left, one number bottom left, one thing filling the card. cqi = parts of the section's width. */
+.wrap{container-type:inline-size}
+.grid{--low:400px;--high:460px;--pad:var(--space-32);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--grid-gap)}
+.card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-24);grid-column:span 2;min-height:var(--low);padding:var(--pad);overflow:hidden;border-radius:var(--radius-card);background:var(--ground,var(--blue-900));color:var(--on-card,#fff)}
+.card:nth-child(-n+2){grid-column:span 3;min-height:var(--high)}
+.card:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.grid h3{position:relative;margin:0;font:var(--type-heading);font-size:clamp(18px,2.1cqi,24px);line-height:1.25;letter-spacing:var(--type-title-track);color:inherit;text-wrap:balance}
+.sum{position:relative;display:grid;gap:var(--space-4);font:var(--type-text)}
+.sum b{font:var(--type-title);letter-spacing:var(--type-title-track);font-variant-numeric:tabular-nums;white-space:nowrap}
+.art{position:absolute;inset:0;z-index:-1}
+.photo{display:block;width:100%;height:100%;object-fit:cover;transition:scale 600ms var(--ease-out)}
+.card[data-on] .photo{scale:1.03}
+.phone{position:absolute;top:112px;left:50%;display:block;width:260px;margin-left:-130px;padding:8px;border-radius:43px;background:oklch(.19 .01 232);box-shadow:0 32px 60px -24px oklch(.15 .04 232/.7);transition:translate 420ms var(--ease-out)}
+.phone img{display:block;width:100%;border-radius:35px}
+.card[data-on] .phone{translate:0 -8px}
+.globe{position:absolute;inset:0;display:block}
+.bank{position:absolute;left:11%;top:36%;width:80%;border-radius:4.6%/7.3%;box-shadow:0 28px 48px -20px oklch(.12 .03 232/.7);rotate:-8deg;transition:rotate 420ms var(--ease-out),translate 420ms var(--ease-out)}
+.card[data-on] .bank{rotate:-4deg;translate:0 -6px}
+@media(min-width:761px) and (max-width:1100px){.grid{--pad:var(--space-24);--low:360px;--high:400px}.sum b{font-size:24px}.phone{width:210px;margin-left:-105px;border-radius:36px}.phone img{border-radius:28px}}
+@media(max-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:var(--space-16);--low:380px;--high:400px;--pad:var(--space-24)}
+  .grid .card:nth-child(n){grid-column:auto;min-height:var(--low)}
+  .grid h3{font-size:22px}.sum b{font-size:28px}
+  .phone{width:220px;margin-left:-110px;border-radius:38px}.phone img{border-radius:30px}
+}
+@media(prefers-reduced-motion:reduce){.photo,.phone,.bank{transition:none}}

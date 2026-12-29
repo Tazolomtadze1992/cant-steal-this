@@ -7,7 +7,7 @@
 .copy{display:grid;justify-items:start}
 .look.look .copy h3{margin:0;font:var(--type-heading);font-size:24px;letter-spacing:var(--type-title-track);color:var(--color-text)}
 .look .copy p{max-width:36ch;margin-top:var(--space-8);font:var(--type-text);font-size:16px;color:var(--color-text-secondary);text-wrap:balance}
-.look .more{margin-top:var(--space-16);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link)}
+.look .more{margin-top:var(--space-16);font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase;color:var(--color-link)}
 
 /* The loan: two messages over the card, which runs off the bottom. The second comes in front and the first steps back */
 .stage{position:relative;height:264px;margin-bottom:calc(var(--space-32)*-1)}

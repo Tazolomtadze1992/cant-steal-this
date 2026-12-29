@@ -1,3 +1,13 @@
 /* As on the homepage: the title and the tabs over the middle of the card. */
 .centred.centred h2{margin-inline:auto;text-align:center}
 .centred [role=tablist]{grid-column:1/-1;justify-self:center;margin-inline:auto}
+
+/* In a light gray block, as the offers are (DialKit, Section 6). `card`: the white card stays, 24 inside the block. `flat`: the questions
+   and the answer lie on the gray, 48 inside it, as the offers' words do. On gray the switches are white with a gray pill and the fields are white. */
+.centred[data-ground]{--in:var(--space-24);padding:var(--space-48) var(--in) var(--in);border-radius:var(--radius-block);background:var(--color-surface)}
+.centred[data-ground=flat]{--in:var(--space-48)}
+.centred[data-ground] [role=tablist],.centred[data-ground=flat] [role=radiogroup]{--color-surface:oklch(1 0 0);--color-raised:var(--gray-200)}
+@media(max-width:760px){
+  .centred[data-ground]{--in:var(--space-8);padding-top:var(--space-32)}
+  .centred[data-ground=flat]{--in:var(--space-20)}
+}

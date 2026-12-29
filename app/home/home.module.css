@@ -19,9 +19,13 @@
 .main .banner{border-radius:var(--radius-block)}
 .main .banner h2{font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text)}
 
+/* ── The products on a gray band as wide as the window, under white cards (ProductCards.jsx). A rounded block inside the page's width was
+   tried and taken back (26 Dec 2026) ── */
+.section[data-ground=band]{padding-block:96px;background:var(--color-surface);box-shadow:0 0 0 100vmax var(--color-surface);clip-path:inset(0 -100vmax)}
+
 .window{margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
 
 /* the loan's title takes two lines here: the phone starts under it */
 @media(min-width:761px) and (max-width:1100px){.main :global(.product-loan .art-stage){translate:0 24px;scale:.93;transform-origin:50% 0}}
 @media(max-width:760px){.main{--gutter:16px}}
-@media(max-width:640px){.main{--section-gap:72px}}
+@media(max-width:640px){.main{--section-gap:72px}.section[data-ground=band]{padding-block:var(--space-48)}}

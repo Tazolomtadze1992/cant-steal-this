@@ -1,0 +1,7 @@
+/* Review only (CornersPanel.jsx): Monzo's corners on our homepage. On monzo.com a block as wide as the page has 64, a card, a photo or a window 32; on a phone 32 and 24. */
+:root[data-corners=monzo]{--radius-block:64px;--radius-tile:32px;--radius-window:32px}
+/* The products' photo is a photo inside the page, not a block of its own */
+:root[data-corners=monzo] #services{--radius-block:var(--radius-tile)}
+/* The map's zoom and small print step out of the round corner */
+@media(min-width:761px){:root[data-corners=monzo] #branches .maplibregl-ctrl-bottom-right{right:16px;bottom:12px}}
+@media(max-width:640px){:root[data-corners=monzo]{--radius-block:32px;--radius-tile:24px;--radius-window:24px}}

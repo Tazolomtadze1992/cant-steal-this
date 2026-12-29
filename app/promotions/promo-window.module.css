@@ -31,7 +31,7 @@
 /* behind the photo, and a partner's cover: the card's gray */
 .card .photo{background-color:var(--color-surface)}
 /* the buttons' words in the Strong style; one height for both */
-.card.card.card :global(.action-secondary){min-height:48px;font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase}
+.card.card.card :global(.action){min-height:48px;font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase}
 .shade.shade{background:color-mix(in oklab,var(--gray-900) 48%,transparent)}
 
 /* The photo runs to the window's edges and stays while the rest scrolls under it; a low screen gets a lower photo, so there is

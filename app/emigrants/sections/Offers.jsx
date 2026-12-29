@@ -1,18 +1,21 @@
 'use client';
 
-// Special offers (spec #3): the banking offers tagged for emigrants in the shared offers data, only the running
-// ones (live / ending soon), four at most, in the same cards as on /promotions (components/Cards.jsx).
+// Special offers (spec #3) in the homepage's banner design, one at a time (Tazo, 25 Dec 2026; the four cards before it are in git at ec4a349).
+// Each offer leaves when it ends, and its days left stand under the title. Ria's (b10) was too complicated, so the VISA cashback has its place
+// (Tazo, 25 Dec 2026). The cashback is not tagged for emigrants in the data: the bank has to confirm it, and until then its link has no filter.
 // "ყველა შეთავაზება" opens /promotions with the emigrants filter already on.
-import D from '../../promotions/promo-bank.json';
-import { timing, useNow } from '../../promotions/promo-card';
-import { BankCards } from '../../promotions/promo-cards';
+import MoreLink from '../../../components/MoreLink';
+import Banner from '../../home/Banner';
+import { COVER } from '../../promotions/bank-offer-card';
 import { ALL_OFFERS } from '../emigrants-data.mjs';
 
-// This page already says who the offers are for, so the mortgage's title leaves it out.
-const SHORT = { b7: 'შეღავათიანი იპოთეკური სესხი' };
+// `title`: this page already says who the offers are for, so the mortgage's leaves it out. The photos are the cards' on /promotions.
+const OWN = {
+  b7: { title: 'შეღავათიანი იპოთეკური სესხი' },
+  b2: { href: '/promotions#offer-b2' },
+};
+const SLIDES = ['b7', 'b8', 'b9', 'b2'].map(id => ({ id, offer: id, href: `${ALL_OFFERS}#offer-${id}`, photo: { src: COVER[id], alt: '' }, ...OWN[id] }));
 
 export default function Offers() {
-  const now = useNow();
-  const offers = D.offers.filter(o => o.segs?.includes('emigrants') && o.status !== 'done' && timing(o, now).state !== 'done').slice(0, 4);
-  return <BankCards even offers={offers} title={o => SHORT[o.id] ?? o.title} href={o => `${ALL_OFFERS}#offer-${o.id}`} />;
+  return <Banner inside slides={SLIDES} label="სპეციალური შეთავაზებები" link={<MoreLink plain href={ALL_OFFERS}>ყველა შეთავაზება</MoreLink>} />;
 }

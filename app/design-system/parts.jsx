@@ -83,7 +83,7 @@ export const PARTS = [
   { name: 'Section title', code: 'SectionHeading', rules: ['Alone, without an intro', 'A link may stand on its right'], live: <SectionHeading alone id="ds-heading" title="სპეციალური შეთავაზებები"><MoreLink href="/emigrants#offers">ყველა შეთავაზება</MoreLink></SectionHeading> },
   { name: 'Button', rules: ['Coral for the one main action', 'Light blue for the rest', 'One size, 44 high', 'Capitals, from the style: type the words as usual'], live: <div className={d.row}>
     <Button>მოითხოვე კონსულტაცია</Button><Button variant="secondary">გამოთვალე</Button></div> },
-  { name: 'Link', code: 'MoreLink', rules: ['Goes to another page', 'Blue, ends in an arrow when it stands alone'], live: <div><MoreLink href="/emigrants#transfers">ტარიფები და პირობები</MoreLink></div> },
+  { name: 'Link', code: 'MoreLink', rules: ['Goes to another page', 'Blue, ends in an arrow when it stands alone', 'Capitals, from the style, as on a button'], live: <div><MoreLink href="/emigrants#transfers">ტარიფები და პირობები</MoreLink></div> },
   { name: 'Button and link', code: 'Actions', rules: ['The link is quieter, words only'], live: <Actions><Button variant="secondary">გამოთვალე</Button><MoreLink plain href="/emigrants#loans">გაიგე მეტი</MoreLink></Actions> },
   { name: 'Tabs', code: 'SectionTabs', rules: ['One word in each, as wide as its word', '36 high, smaller than a button', 'The white pill slides, arrow keys jump'], live: <LiveTabs /> },
   { name: 'A few answers', code: 'RadioSwitch', rules: ['The same look in a form, 44 high and equally wide', 'What can’t be picked is pale'], live: <div className={d.narrow}><LiveRadios /></div> },

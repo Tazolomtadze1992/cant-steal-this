@@ -23,7 +23,7 @@ export default function Rcheuli({ className }) {
       <SectionHeading id="rcheuli-heading" title="გახდი რჩეული" alone />
       <ul className={r.details}>{BENEFITS.map(b => <li key={b.title}><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
       <Actions className={r.actions}>
-        <Button variant="secondary" href={RCHEULI_URL} {...external}>შეავსე განაცხადი</Button>
+        <Button href={RCHEULI_URL} {...external}>შეავსე განაცხადი</Button>
         <MoreLink plain href={ABOUT_URL}>გაიგე მეტი</MoreLink>
       </Actions>
     </div>

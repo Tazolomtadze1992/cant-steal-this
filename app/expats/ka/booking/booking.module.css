@@ -15,7 +15,7 @@
 .group:not(:has(:user-invalid,[aria-invalid=true]))>:not(.wide)>:nth-child(2){margin-top:auto}
 
 .end{display:grid;gap:28px;justify-items:start;margin-top:var(--space-16)}
-.back{position:relative;min-height:44px;padding:0;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);cursor:pointer}
+.back{position:relative;min-height:44px;padding:0;background:none;font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase;color:var(--color-link);cursor:pointer}
 .back:focus-visible{outline:var(--focus-ring);outline-offset:3px}
 
 .form.sent{justify-items:start;outline:none}

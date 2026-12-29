@@ -1,4 +1,5 @@
 import './globals.css';
+import '../components/nav-colour/nav-colour.css';
 import './bento-hover.css';
 import './card-ribbon.css';
 import './navigation.css';
@@ -7,7 +8,7 @@ export const metadata = {
   description: 'Credo Bank homepage design prototype.'
 };
 export default function RootLayout({ children }) {
-  return <html lang="ka" data-scroll-behavior="smooth" data-phone="new">
+  return <html lang="ka" data-scroll-behavior="smooth" data-phone="new" data-bar="site" data-main-button="site">
     <head>
       {/* the page is in Georgian, so its letters come first */}
       <link rel="preload" href="/assets/georgian.woff2" as="font" type="font/woff2" crossOrigin="anonymous" fetchPriority="high" />

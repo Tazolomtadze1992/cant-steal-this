@@ -3,7 +3,7 @@
    Doubled classes outweigh the prototype's rules, which stay as they are. */
 .header.header{gap:8px;padding-right:28px}
 .title.title{flex:1;font-weight:700;color:#193746}
-.reset{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;color:#1e6e91;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color 120ms ease}
+.reset{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;color:#1e6e91;font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase;cursor:pointer;transition:background-color 120ms ease}
 .close.close{position:relative;border-radius:50%;background:#f1f6f8;color:#193746}
 /* 44px to tap, the 36px circle to see */
 .close.close::before{content:'';position:absolute;inset:-4px;border-radius:50%}

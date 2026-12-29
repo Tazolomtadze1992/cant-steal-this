@@ -27,11 +27,12 @@ export default function ExpatsPage() {
     <div className={theme.theme}>
       <main>
         <ExpatsHero />
-        <OpenAccount />
         <Offers id="offers" offers={PROMOTIONS} allHref={OFFERS_HREF} />
         <Packages />
         <ProductsServices />
         <LoansDeposits />
+        {/* First what we offer, then how to open an account (Tazo, 25 Dec 2026) */}
+        <OpenAccount />
         <DownloadMycredo />
         <TransfersExchange />
         <Centers />

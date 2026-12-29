@@ -1,0 +1,34 @@
+/* Iphone.jsx, in the phone's own points: 1px here is one point of the real screen. --n: how wide the phone is on the page. */
+.place{--n:350;position:absolute;top:112px;left:50%;display:block;width:calc(var(--n)*1px);height:calc(var(--n)*2.1028px);margin-left:calc(var(--n)*-.5px);border-radius:calc(var(--n)*.19px);box-shadow:0 26px 48px -18px oklch(.3 .02 232/.42),0 8px 18px -8px oklch(.3 .02 232/.28);transition:translate 420ms var(--ease-out)}
+.phone{position:absolute;top:0;left:0;display:block;width:428px;height:900px;transform:scale(calc(var(--n)/428));transform-origin:0 0}
+.body{position:absolute;inset:0;width:100%;height:100%}
+/* A quiet fade of the brand's blue. The desert photo here was crossed out (26 Dec 2026), and the Mycredo ribbon left only an odd corner under the clock */
+.screen{position:absolute;top:13px;left:13px;display:block;width:402px;height:874px;overflow:hidden;background:radial-gradient(130% 34% at 15% 0,#fff,transparent),linear-gradient(var(--blue-50),oklch(.84 .045 232) 460px);font-family:-apple-system,system-ui,var(--font-ui);color:#fff;text-align:center}
+.status{position:absolute;top:21.5px;left:0;width:100%;height:22px;color:var(--lock)}
+.status b{position:absolute;left:0;width:138.5px;font-size:17.67px;font-weight:590;line-height:22px}
+.status svg{position:absolute;top:4px;left:285.25px}.status svg:nth-of-type(2){left:313.6px}.status svg:nth-of-type(3){left:340.9px}
+.island{position:absolute;top:14px;left:50%;width:95px;height:37px;margin-left:-47.5px;border-radius:18.5px;background:#000}
+.screen{--lock:var(--blue-900)}
+.date{position:absolute;top:70px;width:100%;left:0;font-size:21px;font-weight:600;line-height:26px;color:var(--lock);opacity:.85}
+.clock{position:absolute;top:92px;left:0;width:100%;font-size:112px;font-weight:700;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--lock);opacity:.9}
+
+.message{position:absolute;top:218px;left:18px;right:18px;display:flex;align-items:center;gap:13px;padding:14px 17px 14px 14px;border-radius:23px;background:rgb(252 252 253/.82);backdrop-filter:blur(30px) saturate(1.25);box-shadow:0 4px 24px rgb(0 0 0/.08);color:#000;text-align:left;font-size:17px;line-height:21px}
+.app{display:grid;flex:none;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--coral-site)}
+.app i{width:26px;height:26px;background:#fff;mask:url(/assets/expats/icons/footer/logo-mark.svg) center/contain no-repeat,url(/assets/expats/icons/footer/logo-mark.svg) center/contain no-repeat,url(/assets/expats/icons/footer/logo-mark.svg) center/contain no-repeat;mask-composite:add}
+.words{display:grid;flex:1;gap:1px;min-width:0}
+.words>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;white-space:nowrap}
+.words b{font-weight:600}
+.words i{font-size:14px;font-style:normal;color:rgb(60 60 67/.68)}
+.words .sum{color:oklch(.47 .12 155);font-variant-numeric:tabular-nums}
+
+/* It drops in as iOS does; the next one comes over it and the first steps back */
+.first,.second{opacity:0;transform:translateY(-46px) scale(.92);transition:transform 620ms cubic-bezier(.2,.9,.25,1),opacity 220ms ease,translate 480ms var(--ease-out),scale 480ms var(--ease-out)}
+.place[data-arrived] .first{opacity:1;transform:none;transition-delay:450ms,450ms,0ms,0ms}
+[data-on] .place[data-arrived] .first{translate:0 14px;scale:.94}
+[data-on] .place[data-arrived] .second{opacity:1;transform:none}
+
+/* A narrow card: a smaller phone set to iOS's larger text, so the message still reads */
+@media(min-width:761px) and (max-width:1100px){.place{--n:236}.message{gap:10px;padding:13px 14px 13px 12px;left:12px;right:12px;font-size:21px;line-height:26px}.words i{display:none}}
+@media(max-width:760px){.place{--n:322;top:104px}}
+@media(hover:none){[data-on] .place[data-arrived] .first{transition-delay:450ms,450ms,2300ms,2300ms}[data-on] .place[data-arrived] .second{transition-delay:2300ms}}
+@media(prefers-reduced-motion:reduce){.place,.first,.second{transition:none}}

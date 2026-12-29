@@ -15,7 +15,7 @@
 .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 14px;border-radius:999px;background:var(--color-surface);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);transition:background-color 150ms ease,transform 150ms ease}
 .chip svg{color:var(--color-text-secondary)}
 .chip:active{transform:scale(.97)}
-.clear{height:32px;margin-left:-8px;padding:0 8px;border-radius:999px;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link)}
+.clear{height:32px;margin-left:-8px;padding:0 8px;border-radius:999px;background:none;font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase;color:var(--color-link)}
 
 /* The field and the filters button */
 .search{flex:1;display:flex;align-items:center;gap:8px;min-width:120px;height:44px;padding:0 6px 0 16px;border-radius:999px;background:var(--color-surface);color:var(--color-text-secondary);transition:background-color 150ms ease}

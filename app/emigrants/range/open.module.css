@@ -11,6 +11,13 @@
 .item button:focus-visible{outline:var(--focus-ring);outline-offset:-3px;border-radius:12px}
 .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--glide-ms) var(--glide)}
 .item[data-open] .body{grid-template-rows:1fr}
+/* use-glide-rows.js moves the panels itself */
+.look[data-glide] .body{transition:none}
+.look[data-moving] .body{pointer-events:none}
+/* the names leave before the same products arrive in the list, and come back once the photo is gone */
+.look[data-glide] .inside{transition:opacity calc(var(--glide-ms) - 180ms) ease 180ms}
+.look[data-glide] .item[data-open] .inside{transition:opacity 80ms ease}
+.look[data-keys][data-glide] .item .inside,.look[data-keys][data-glide] .item i::after{transition:none}
 .body>div{overflow:hidden;min-height:0;margin-inline:-16px;padding-inline:16px}
 .in{display:grid;gap:var(--space-16);padding-bottom:var(--space-32)}
 .photo{position:relative;aspect-ratio:1.6;overflow:hidden;border-radius:var(--radius-block)}
@@ -30,4 +37,10 @@
 }
 /* the plate of the product rows inside, clear of the dashed lines */
 @media(hover:hover) and (pointer:fine){.item button{isolation:isolate}.item button::before{content:'';position:absolute;z-index:-1;inset:8px -16px;border-radius:16px}.item button:hover::before{background:var(--color-surface)}}
+/* a finger has no hover: the plate shows under it, and lets go softly */
+@media(hover:none){
+  .look[data-glide] .item button{isolation:isolate;-webkit-tap-highlight-color:transparent}
+  .look[data-glide] .item button::before{content:'';position:absolute;z-index:-1;inset:8px -8px;border-radius:16px;transition:background-color 200ms ease}
+  .look[data-glide] .item button:active::before{background:var(--color-surface);transition:none}
+}
 @media(prefers-reduced-motion:reduce){.body,.item i::after{transition:none}}

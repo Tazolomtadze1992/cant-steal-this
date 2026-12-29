@@ -14,12 +14,12 @@ import { readLink } from './share-link.mjs';
 import SpacingView from './SpacingView';
 import VersionPanel from './VersionPanel';
 
-export default function DialPanels({ onNavigation, onTransfers, onRange, onButtons }) {
+export default function DialPanels({ onNavigation, onTransfers, onRange, onSteps, onGround, onButtons }) {
   useState(readLink); // once, before the panels below look for their saved picks
   // loaded in the browser only (Dials.jsx), so the address is there
   const all = new URLSearchParams(location.search).get('dials') === 'all';
   return <>
-    <VersionPanel onNavigation={onNavigation} onTransfers={onTransfers} onRange={onRange} />
+    <VersionPanel onNavigation={onNavigation} onTransfers={onTransfers} onRange={onRange} onSteps={onSteps} onGround={onGround} />
     {all && <><ButtonPanel onButtons={onButtons} /><LayoutPanel /></>}
     <ColumnsView />
     <SpacingView />

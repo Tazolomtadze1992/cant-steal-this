@@ -12,14 +12,14 @@ export const P = Object.fromEntries(D.products.map(([k, , v]) => [k, v]));
 export const COVER = {
   b0: '/assets/offers-draft/visa.webp',  // b94efaba-f57a-4798-a207-08a8d1d807d7, card at a terminal
   b1: '/assets/offers-draft/cartlis.webp',  // 1ae12b02-e3cb-4e91-b45e-d6c43d1ac5c9, vegetables: კარტლისი sells farm and garden goods
-  b2: U('1512941937669-90a1b58e7e9c'),  // phone
+  b2: '/assets/offers-draft/visa-digital.webp',  // 966d3d96-b705-4b0a-aef9-a1e839607031, paying by phone at an orange counter
   b3: U('1556740758-90de374c12ad'),  // shop
   b4: U('1601597111158-2fceff292cdc'),  // card terminal
   b5: U('1549317661-bd32c8ce0db2'),  // car on a street
   b6: '/assets/offers-draft/new-car.webp',  // f5cd56db-8d9d-4337-bb99-b9bb03937ccc, orange SUV, ours needs a plain number plate
-  b7: U('1560518883-ce09059eeffa'),  // house and keys
-  b8: U('1579621970563-ebec7560ff3e'),  // coins and a sprout
-  b9: U('1436491865332-7a61a109cc05'),  // plane wing
+  b7: U('1786100988974-acb9b7770413'),  // new white and coral flats, a real Unsplash photo, Tazo's pick
+  b8: '/assets/offers-draft/deposit.webp',  // f64ffa5d-f0b6-435f-a0d2-dc9fd3bdd95b, orange tree in a blue pot
+  b9: '/assets/offers-draft/swift.webp',  // 3efc923a-0627-440c-9034-15dc58297178, man in an orange jacket with a phone
   b10: U('1580048915913-4f8f5cb481c4'), // euro notes
   b11: '/assets/insurance/health.webp',
   b12: '/assets/news/mobile.webp',

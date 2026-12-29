@@ -67,12 +67,12 @@ function useLast(current) {
 
 const Chevron = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>;
 
-// The same two buttons on both, side by side in the site's secondary style (the bank's review): the store when there
-// is an online one, then the limit.
+// The same two buttons on both, side by side: the store when there is an online one, in the secondary style, then the
+// limit, the window's one primary button (the boss's review, Dec 2026).
 function Actions({ url, over, ask }) {
   return <div className={`${m.actions} ${x.footer}`} data-pair={url ? '' : undefined} data-over={over || undefined}>
     {url && <Button variant="secondary" href={url} target="_blank" rel="noopener">იყიდე ონლაინ</Button>}
-    {ask ? <AskButton /> : <Button variant="secondary" href={LIMIT_URL}>მოითხოვე ლიმიტი</Button>}
+    {ask ? <AskButton /> : <Button href={LIMIT_URL}>მოითხოვე ლიმიტი</Button>}
   </div>;
 }
 

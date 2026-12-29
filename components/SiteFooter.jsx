@@ -6,6 +6,7 @@
 import FooterDial from './FooterDial';
 import FooterGroup from './FooterGroup';
 import PhoneDial from './phone-version/PhoneDial';
+import NavColourDial from './nav-colour/NavColourDial';
 import StoreButtons from './StoreButtons';
 import s from './SiteFooter.module.css';
 
@@ -56,7 +57,7 @@ export default function SiteFooter({ room = false, facebook, dial = false, child
       <div className={s.legal}><span>მომსახურების პირობები</span><a href={`${SITE}/data-protection`} {...away(SITE)}>მონაცემთა დაცვა</a></div>
     </div>
     {children && <p className={s.note}>{children}</p>}
-  </footer><FooterDial own={dial} /><PhoneDial /></>;
+  </footer><FooterDial own={dial} /><PhoneDial /><NavColourDial /></>;
 }
 
 // The licence of the head scan (steps on /emigrants and the expats pages) asks for this line wherever the head is shown.

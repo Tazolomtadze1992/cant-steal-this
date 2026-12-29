@@ -53,3 +53,12 @@
 }
 /* the narrowest phones: the currency goes under the amount, and the limits have no room: the error says them */
 @media(max-width:359px){.limits{display:none}.money{grid-template-columns:minmax(0,1fr);gap:var(--space-24)}}
+
+/* In a light gray block (../../emigrants/calculators/calculator-section.module.css) */
+[data-ground=card] .card{--pad:var(--space-32);border-radius:var(--radius-tile);box-shadow:none}
+[data-ground=card] .facts{column-gap:var(--space-8)}
+[data-ground=flat] :is(.card,.panel){--pad:0px;background:var(--color-surface);box-shadow:none}
+[data-ground=flat] .ask{--field-fill:var(--color-raised)}
+[data-ground=flat] .answer{--color-line:var(--gray-300)}
+@media(max-width:860px){[data-ground=flat] .ask{padding-bottom:var(--space-32)}}
+@media(max-width:640px){[data-ground=card] .ask{padding-bottom:var(--space-32)}[data-ground=card] .card{--pad:var(--space-16);border-radius:calc(var(--radius-block) - var(--space-8))}}

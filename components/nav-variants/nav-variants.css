@@ -220,6 +220,7 @@
 .nvj-sub h3::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:1px;background:var(--nav-line)}
 .nvj-sub ul{list-style:none;display:grid;gap:12px;margin:0;padding:0}
 .nvj-list-footer{grid-column:auto;grid-row:auto}
+.nvj-list-footer .site-footer-link{font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase}
 
 /* Packages panel: four cards, the segment's intro in the compact aside */
 .nvj-packs{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}

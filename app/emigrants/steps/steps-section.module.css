@@ -38,7 +38,7 @@
 [data-held]>.chip{animation-play-state:paused!important}
 @keyframes pop{from{opacity:0;transform:translate(-50%,8px) scale(.94)}}
 
-.pause{position:absolute;z-index:1;top:8px;right:4px;display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;padding:0 var(--space-20);background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);transition:color 150ms ease}
+.pause{position:absolute;z-index:1;top:8px;right:4px;display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;padding:0 var(--space-20);background:none;font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase;color:var(--color-text-secondary);transition:color 150ms ease}
 .pause:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
 
 @media(hover:hover) and (pointer:fine){
@@ -53,3 +53,27 @@
   .pause{top:0;right:-4px}
 }
 @media(prefers-reduced-motion:reduce){.scene,.pause{transition:none}.chip.chip{animation:none}}
+
+/* In a light gray block, as the offers are (DialKit, Section 5). Gray never lies on gray: the picture's plate and the guides' posters turn
+   white, and the scenes play straight on the plate, without a window of their own. */
+.side[data-ground]{padding:var(--space-48);border-radius:var(--radius-block);background:var(--color-surface);--color-line:var(--gray-300)}
+.side[data-ground] .stage{border-radius:var(--radius-tile);background:var(--color-raised)}
+.side[data-ground] .window{border-radius:0;background:none;box-shadow:none}
+/* no window covers the cubes here, so they fade out before they reach the drawing */
+.side[data-ground] .cubes{mask-image:radial-gradient(closest-side,transparent 66%,#000)}
+.side[data-ground] .left{padding-right:0}
+.side[data-ground] .videos{--color-surface:var(--color-raised)}
+.side[data-ground] .ctas{--fill-secondary:var(--color-raised)}
+/* like Monzo: the title over the steps and the picture, and the picked step on a white card. Every step has the card's space, so the words
+   never move; the card's edge stands on the block's line, with the title, the buttons and the guides. */
+.above{margin-bottom:var(--space-48)}
+.above>:first-child{margin-bottom:0}
+.above h2{max-width:none}
+.side[data-ground=monzo] .left>ol{gap:var(--space-8);margin:0}
+.side[data-ground=monzo] .left>ol>li{padding:var(--space-12) var(--space-20);border-radius:var(--radius-tile);transition:background-color 200ms ease}
+.side[data-ground=monzo] .left>ol>li[data-on]{background:var(--color-raised);--color-line:var(--gray-200)}
+@media(min-width:1024px){.above{grid-column:1/-1}.side[data-ground=monzo] :is(.left,.picture){grid-row:2}}
+@media(max-width:1023px){.side[data-ground=monzo] .left>:first-child{order:0;margin-top:var(--space-32)}.above{order:-3;margin-bottom:var(--space-32)}}
+@media(max-width:760px){.side[data-ground]{padding:var(--space-32) var(--space-20) var(--space-20)}}
+@media(max-width:640px){.side[data-ground] .cubes{display:none}}
+@media(prefers-reduced-motion:reduce){.side[data-ground=monzo] .left>ol>li{transition:none}}

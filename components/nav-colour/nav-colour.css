@@ -1,0 +1,59 @@
+/* The menu's bar in Credo's coral (NavColourPanel.jsx). Coral 600 was "a bit dead" (26 Dec 2026): too dark and with a quarter of its colour missing.
+   Coral lives from its lightness: dark enough for white words at 4.5 to 1 it turns brick, or plain red when made vivid. So these stay light and
+   their white words are bolder. White on them, WCAG / APCA (60 is enough for text):
+     site    the bank's own bar on credobank.ge, #ea4c38   3.8 / 69
+     vivid   the same lightness with more colour in it     3.9 / 70
+     warm    lighter, a step towards orange                3.5 / 67
+     glow    vivid on the left, orange on the right        3.8 to 3.2
+     bright  Coral 500, the design system's, dark words    5.46
+     gradient  the main button's old one, coral to plum     4.6 to 4.9
+   A wide-colour screen (every Mac and iPhone) shows a little more of 2, 3 and 4. Only the bar and its marks change: the internet bank button and
+   the links in the panels stay blue. */
+html{--coral-site:oklch(0.635 0.198 30.5);--coral-warm:oklch(0.657 0.214 34.5)}
+html[data-bar=site]{--bar:var(--coral-site);--bar-text:#fff;--bar-weight:600}
+html[data-bar=vivid]{--bar:oklch(0.63 0.222 32);--bar-text:#fff;--bar-weight:600}
+html[data-bar=warm]{--bar:var(--coral-warm);--bar-text:#fff;--bar-weight:600}
+html[data-bar=glow]{--bar:oklch(0.63 0.215 30.5);--bar-end:oklch(0.68 0.2 41);--bar-text:#fff;--bar-weight:600}
+html[data-bar=bright]{--bar:var(--coral-500);--bar-text:var(--coral-950);--bar-weight:500}
+/* --bar is the gradient's colour about where the open segment stands, for the line over the bar */
+html[data-bar=gradient]{--bar:color-mix(in oklab,oklch(0.587 0.19 30) 68%,oklch(0.57 0.1 14));--bar-text:#fff;--bar-weight:500}
+@media(color-gamut:p3){
+  html[data-bar=vivid]{--bar:oklch(0.63 0.235 32)}
+  html{--coral-warm:oklch(0.657 0.228 34.5)}
+  html[data-bar=glow]{--bar:oklch(0.63 0.228 30.5);--bar-end:oklch(0.68 0.215 41)}
+}
+
+html[data-bar]:not([data-bar=blue]){
+  /* the words on the left stand on the first colour, so the line over the bar matches it */
+  .nvj-bar,.nvl-strip-top{background:linear-gradient(90deg in oklch,var(--bar) 45%,var(--bar-end,var(--bar)))}
+  &[data-bar=gradient] :is(.nvj-bar,.nvl-strip-top){background:var(--fill-action)}
+  .nvj-bar :is(.site-nav-link,.nvj-bar-link),.nvj-bar .site-nav-link:is([aria-current=page],[data-state=open]){color:var(--bar-text);font-weight:var(--bar-weight)}
+  .nvj-bar .site-nav-link[aria-current=page]{font-weight:600}
+  .nvj-bar .site-nav-link::after{background:var(--bar-text)}
+  .nvl-plate .nvj-bar .site-nav-link::after{background:color-mix(in oklab,var(--bar-text) 18%,transparent)}
+  .nvj-bar :is(a,button):focus-visible,.nvl-strip-top :is(a,button):focus-visible{outline-color:var(--bar-text)}
+
+  /* the open segment: dark and bold, its line grows out of the bar in the bar's colour */
+  .nvj-bar-header .nvj-segments .nvx-segment[aria-pressed=true]{color:var(--nav-ink)}
+  .nvj-bar-header .nvj-segments .nvx-segment::after,.nvl-strip .site-nav-link::after{background:var(--bar)}
+
+  /* Segments on top: the strip holds the words, the sections under it are on white */
+  .nvl-strip .nvj-segments .nvx-segment,.nvl-strip .nvj-segments .nvx-segment[aria-pressed=true],.nvl-strip-link{color:var(--bar-text)}
+  .nvl-strip .site-nav-link:is([aria-current=page],[data-state=open]){color:var(--nav-ink)}
+
+  @media(hover:hover) and (pointer:fine){
+    /* the words are at full strength already, so the mouse brings a faint line */
+    .nvj-bar .site-nav-link:not([aria-current=page],[data-state=open]):hover::after{transform:scaleX(1);opacity:.5}
+    .nvj-bar-link:hover{color:var(--bar-text);box-shadow:inset 0 -3px color-mix(in oklab,var(--bar-text) 50%,transparent)}
+    .nvj-bar .site-nav-link:hover{color:var(--bar-text)}
+    .nvj-bar-header .nvj-segments .nvx-segment[aria-pressed=true]:hover{color:var(--nav-ink)}
+    .nvl-strip .nvj-segments .nvx-segment:hover,.nvl-strip-link:hover{color:var(--bar-text)}
+    .nvl-plate .nvj-bar .site-nav-link:not([aria-current=page],[data-state=open]):hover::after{transform:none}
+  }
+}
+
+/* The main button in one flat coral, in place of the coral-to-plum gradient. White words: 3.8 to 1 on the bank site's, 3.5 on warm, under the 4.5 norm.
+   Not by --fill-action: the partner card "შენი ლოგო" takes that too, and its colours are its own. */
+html[data-main-button=site]{--main-button:var(--coral-site)}
+html[data-main-button=warm]{--main-button:var(--coral-warm)}
+html:is([data-main-button=site],[data-main-button=warm]) .action:not(.action-secondary,.action-white){background:var(--main-button)}

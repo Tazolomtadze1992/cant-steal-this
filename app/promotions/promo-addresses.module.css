@@ -19,7 +19,7 @@
 .open.open h3{margin:0 0 4px;font:var(--type-strong);letter-spacing:var(--type-strong-track)}
 
 /* B: the rest of a long list */
-.more{min-height:40px;margin-inline:-12px;padding:0 12px;border:0;border-radius:14px;background:none;color:var(--color-link);font:var(--type-strong);letter-spacing:var(--type-strong-track);cursor:pointer;transition:background-color 150ms ease}
+.more{min-height:40px;margin-inline:-12px;padding:0 12px;border:0;border-radius:14px;background:none;color:var(--color-link);font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase;cursor:pointer;transition:background-color 150ms ease}
 @media(hover:hover) and (pointer:fine){.more:hover{background:var(--color-surface)}}
 
 /* C: the picked city changes colour only */

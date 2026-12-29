@@ -6,7 +6,7 @@
 .item:focus-visible{outline:var(--focus-ring);outline-offset:3px}
 .top,.end{position:relative;display:grid;justify-items:start}
 .grid .top h3{margin:0;font:var(--type-heading);font-size:clamp(17px,2.1cqi,24px);letter-spacing:var(--type-title-track);color:inherit}
-.more{display:inline-flex;align-items:center;gap:var(--space-8);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--go)}
+.more{display:inline-flex;align-items:center;gap:var(--space-8);font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase;color:var(--go)}
 .more svg{transition:transform 200ms var(--ease-out)}
 .top .more{margin-top:var(--space-16)}
 .rate{display:grid;gap:var(--space-4);font:var(--type-text);color:var(--quiet)}

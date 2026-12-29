@@ -1,0 +1,34 @@
+/* Looks 16 and 17: one light ground, dark names. A photo gets a light top where its name stands. */
+.light{--on-card:var(--color-text)}
+.plain{--veil:oklch(.98 0 0)}
+.plain [data-card]{--ground:oklch(.955 .003 232)}
+.light [data-art]:has(.shot)::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in oklch,var(--veil) 78%,transparent),color-mix(in oklch,var(--veil) 45%,transparent) 20%,transparent 42%)}
+.logo{position:absolute;left:var(--pad);bottom:var(--pad);display:block;width:124px}
+/* 16: her head reaches the top of the photo, so she stands right of the name and the light stays on the wall, off her face */
+.quiet{--her:20%}
+@media(min-width:761px) and (max-width:1100px){.quiet{--her:38%}}
+.quiet [data-card=loan] [data-art]:has(.shot)::after{background:radial-gradient(75% 70% at 0 0,color-mix(in oklch,var(--veil) 85%,transparent) 35%,transparent)}
+/* 1C is shot on white, and white on the white page has no edge: its ground becomes the card's own gray */
+.quiet [data-art]:has(.cut){background:var(--ground)}
+.quiet [data-art]:has(.cut)::after{content:none}
+.cut{mix-blend-mode:multiply}
+@media(max-width:760px){.logo{width:100px}.quiet{--her:52%}.quiet [data-card=loan] h3{width:min-content}.quiet [data-card=dayavi] h3{max-width:150px}}
+.light [data-phone]{box-shadow:0 32px 50px -26px oklch(.35 .05 232/.55)}
+.light [data-bank]{box-shadow:0 28px 42px -22px oklch(.35 .05 50/.55)}
+
+/* a photo that begins under the name and melts into the ground, so the name never crosses a face */
+.light [data-art]:has(.low){top:92px;mask-image:linear-gradient(transparent,#000 72px)}
+.light [data-art]:has(.low)::after{content:none}
+
+/* credobank.ge's coral, the menu bar's own; a touch deeper under the name so white reads on it */
+.coral [data-card=loan]{--ground:linear-gradient(oklch(.6 .2 30.5),var(--coral-site) 45%);--on-card:#fff}
+.coral [data-card=loan] h3{font-weight:600} /* as the menu's words on the same coral */
+.coral [data-card=loan] [data-phone]{box-shadow:0 32px 60px -20px oklch(.35 .13 29.5/.75)}
+
+/* the globe is mostly air, so on gray it looked dirty: white with a fine outline, drawn above the globe */
+.over [data-card=transfer]{--ground:var(--color-raised)}
+.over [data-card=transfer]::after{content:"";position:absolute;inset:0;border:1px solid var(--color-line);border-radius:inherit;pointer-events:none}
+
+.over>:nth-child(-n+3){grid-column:span 2;min-height:var(--low)}
+.over>:nth-child(n+4){grid-column:span 3;min-height:var(--high)}
+@media(max-width:760px){.over>:nth-child(n){grid-column:auto;min-height:var(--low)}}

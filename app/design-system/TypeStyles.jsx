@@ -10,7 +10,7 @@ const STYLES = [
   { id: 'number', name: 'Number', use: 'The one big number: a rate, a calculator’s answer', sample: '743,91 $' },
   { id: 'heading', name: 'Heading', use: 'A cell’s title, a window’s title, a typed amount', sample: 'საბერძნეთი 3.0450' },
   { id: 'strong', name: 'Strong', use: 'A title right above its text, a value, a tab, a link', sample: 'ტარიფები და პირობები' },
-  { id: 'button', name: 'Button', use: 'The words on a button, always in capitals. Typed as usual', sample: 'მოითხოვე კონსულტაცია' },
+  { id: 'button', name: 'Button', use: 'The words on a button or a text button, always in capitals. Typed as usual', sample: 'მოითხოვე კონსულტაცია' },
   { id: 'text', name: 'Text', use: 'Everything else', sample: 'MoneyGram, Western Union, Ria' },
 ];
 const WEIGHT = { 400: 'Regular', 500: 'Medium', 600: 'Semibold' };

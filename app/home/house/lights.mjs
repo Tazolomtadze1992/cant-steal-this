@@ -42,7 +42,7 @@ export function createLights({ points, home = 0, draw }) {
 
 // Mouse and keyboard light the house while they are on the card. A finger has no hover: there the lights come on once, when the card is in view, and stay.
 export function watchCard(root, lights) {
-  const card = root.closest('.product-card');
+  const card = root.closest('.product-card, [data-bento-card]');
   let over = false, focused = false;
   const enter = e => {
     if (e.pointerType === 'touch') return;

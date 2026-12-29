@@ -1,6 +1,7 @@
 'use client';
 
 // The blue link. With an arrow it is "see all" beside a section's title or tabs; beside a button (`plain`) it is words only.
+// Its words are capitals, like a button's: type them as usual, the style does it.
 // An http address opens in a new tab.
 import { useButtonLook } from './button-look';
 import { Arrow } from './icons';
