@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
 import * as Dialog from '@radix-ui/react-dialog';
 import { GlobeIcon } from '@radix-ui/react-icons';
+import { useLang } from './lang';
 import Search from './SiteSearch';
 import { AnimatePresence, motion } from 'motion/react';
 import { LogoArt } from './DesignArt';
@@ -27,7 +28,8 @@ export function Destination({ href, children, ...props }) {
   return <a href={href} {...(href.startsWith('https:') ? { target: '_blank', rel: 'noreferrer' } : {})} {...props}>{children}</a>;
 }
 export function Brand({ onClick }) {
-  return <a className="site-brand" href="/#site-top" aria-label="კრედო ბანკი" onClick={onClick}><LogoArt /></a>;
+  const { t } = useLang();
+  return <a className="site-brand" href="/#site-top" aria-label={t('კრედო ბანკი', 'Credo Bank')} onClick={onClick}><LogoArt /></a>;
 }
 export function MenuLink({ item, onChoose, desktop = false, showDetail = true }) {
   const link = <Destination className="site-product-link" href={item.href} onClick={onChoose}><span className="site-product-title">{item.label}<Arrow /></span>{showDetail && item.detail && <span className="site-product-detail">{item.detail}</span>}</Destination>;

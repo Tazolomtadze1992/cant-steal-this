@@ -8,6 +8,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { GlobeIcon } from '@radix-ui/react-icons';
 import { AnimatePresence, MotionConfig, cancelFrame, frame, motion, useReducedMotion } from 'motion/react';
 import Search from '../SiteSearch';
+import { useLang } from '../lang';
 import { Arrow, BackMark, Brand, Chevron, Destination, Featured, Group, Hamburger, MenuLink } from '../SiteHeader';
 import { useDesktopNavigationMotion } from '../useDesktopNavigationMotion';
 import { englishHref, navigationSections, videoHref } from '../../data/site-navigation.mjs';
@@ -102,9 +103,10 @@ function Collapse({ open, id, children }) {
   return <AnimatePresence initial={false}>{open && <motion.div key="body" id={id} className="nvx-collapse" {...(reduced ? revealReduced : reveal)}>{children}</motion.div>}</AnimatePresence>;
 }
 function AccordionLinks({ group, onChoose }) {
+  const { t } = useLang();
   return <ul className="nvx-acc-links">
     {group.links.map(item => <li key={item.href}><MenuLink item={item} onChoose={onChoose} showDetail={false} /></li>)}
-    {group.href && <li><Destination className="nvx-acc-all" href={group.href} onClick={onChoose}>ყველას ნახვა<Arrow /></Destination></li>}
+    {group.href && <li><Destination className="nvx-acc-all" href={group.href} onClick={onChoose}>{t('ყველას ნახვა', 'See all')}<Arrow /></Destination></li>}
   </ul>;
 }
 function AccordionSection({ section, open, onToggle, onChoose, buttonRef }) {
@@ -125,6 +127,7 @@ function AccordionSection({ section, open, onToggle, onChoose, buttonRef }) {
 // `mode` is 'slide' (drill-down screens, the default) or 'dropdown' (sections expand in place); `toolbar` floats over the drawer.
 // `startOpen` opens the drawer once mounted (the phone-frame showcase embeds the site with the menu already open).
 export function MobileMenu({ sections, intro, results, onOpen, mode = 'slide', toolbar, startOpen = false, className = '' }) {
+  const { t, data, other } = useLang(), banking = data(BANKING);
   const [open, setOpen] = useState(false);
   // The drawer's button is born as ☰ (matching the header's) and morphs to ✕ a frame later; it morphs back while the drawer closes.
   const [morph, setMorph] = useState(false);
@@ -140,7 +143,7 @@ export function MobileMenu({ sections, intro, results, onOpen, mode = 'slide', t
   const [expanded, setExpanded] = useState('');
   const backRef = useRef(null), firstRef = useRef(null), bankingRef = useRef(null);
   const dropdown = mode === 'dropdown';
-  const all = [...sections, BANKING];
+  const all = [...sections, banking];
   const section = dropdown ? undefined : all.find(s => s.id === sectionId);
   const choose = id => {
     if (!dropdown) { setDirection(id ? 1 : -1); setSectionId(id); return; }
@@ -157,30 +160,30 @@ export function MobileMenu({ sections, intro, results, onOpen, mode = 'slide', t
   }, []);
   useEffect(() => { if (open) (sectionId ? backRef : firstRef).current?.focus({ preventScroll: true }); }, [sectionId, open]);
   return <Dialog.Root open={open} onOpenChange={value => { setOpen(value); if (value) { setSectionId(''); setExpanded(''); onOpen(); } }}>
-    <Dialog.Trigger className="site-mobile-toggle" aria-label="მენიუს გახსნა"><Hamburger /></Dialog.Trigger>
+    <Dialog.Trigger className="site-mobile-toggle" aria-label={t('მენიუს გახსნა', 'Open the menu')}><Hamburger /></Dialog.Trigger>
     <Dialog.Portal><Dialog.Overlay className="site-mobile-overlay nvx-mobile-overlay" /><Dialog.Content className={`site-mobile-dialog nvx-mobile-dialog ${className}`.trim()} aria-describedby={undefined}>
-      <Dialog.Title className="site-sr-only">მთავარი მენიუ</Dialog.Title>
+      <Dialog.Title className="site-sr-only">{t('მთავარი მენიუ', 'Main menu')}</Dialog.Title>
       <MotionConfig reducedMotion="user">
       <div className="site-mobile-heading"><div className="nvx-heading-slot"><AnimatePresence initial={false} custom={direction}>
         <motion.div key={section ? 'back' : 'brand'} className="nvx-heading-item" custom={direction} variants={headingMotion} initial="enter" animate="visible" exit="exit">
-          {section ? <button ref={backRef} className="site-back-button" onClick={() => choose('')}><BackMark />უკან</button> : <Brand onClick={close} />}
+          {section ? <button ref={backRef} className="site-back-button" onClick={() => choose('')}><BackMark />{t('უკან', 'Back')}</button> : <Brand onClick={close} />}
         </motion.div>
-      </AnimatePresence></div><Dialog.Close className="site-mobile-close" aria-label="მენიუს დახურვა"><Hamburger open={morph} /></Dialog.Close></div>
+      </AnimatePresence></div><Dialog.Close className="site-mobile-close" aria-label={t('მენიუს დახურვა', 'Close the menu')}><Hamburger open={morph} /></Dialog.Close></div>
       {/* The open/close fade runs on this wrapper, so pushed screens only do the push. */}
       <div className="nvx-mobile-body"><AnimatePresence initial={false} custom={direction}>
         <motion.div key={sectionId || 'root'} className="site-mobile-stage" custom={direction} variants={mobileMotion} initial="enter" animate="visible" exit="exit" transition={pushTransition}>
-          {section ? <div className="site-mobile-products">{mobileGroups(section).map(g => <Group key={g.id} group={g} onChoose={close} />)}</div> : <nav aria-label="მობილური ნავიგაცია">
+          {section ? <div className="site-mobile-products">{mobileGroups(section).map(g => <Group key={g.id} group={g} onChoose={close} />)}</div> : <nav aria-label={t('მობილური ნავიგაცია', 'Mobile navigation')}>
             {intro && <div className="nvx-mobile-intro">{intro}</div>}
             {results?.(close) ?? <ul className="site-mobile-root-list" data-mode={mode}>
               {sections.map((s, i) => <li key={s.id}>{!s.kind ? <Destination href={s.href} onClick={close}>{s.label}<Arrow /></Destination>
                 : dropdown ? <AccordionSection section={s} open={expanded === s.id} onToggle={() => toggle(s.id)} onChoose={close} buttonRef={i === 0 ? firstRef : undefined} />
                 : <button ref={i === 0 ? firstRef : undefined} onClick={() => choose(s.id)}>{s.label}<Chevron /></button>}</li>)}
-              <li>{dropdown ? <AccordionSection section={BANKING} open={expanded === 'banking'} onToggle={() => toggle('banking')} onChoose={close} buttonRef={bankingRef} /> : <button onClick={() => choose('banking')}>ინტერნეტბანკი<Chevron /></button>}</li>
-              <li><Destination href={englishHref} lang="en" onClick={close}><span className="site-mobile-language"><GlobeIcon />English</span><Arrow /></Destination></li>
+              <li>{dropdown ? <AccordionSection section={banking} open={expanded === 'banking'} onToggle={() => toggle('banking')} onChoose={close} buttonRef={bankingRef} /> : <button onClick={() => choose('banking')}>{t('ინტერნეტბანკი')}<Chevron /></button>}</li>
+              <li><Destination href={other?.href ?? englishHref} lang={other?.lang ?? 'en'} onClick={close}><span className="site-mobile-language"><GlobeIcon />{other?.name ?? 'English'}</span><Arrow /></Destination></li>
             </ul>}</nav>}
         </motion.div>
       </AnimatePresence></div>
-      <div className="site-mobile-footer"><Destination href={videoHref} className="site-action site-action-secondary" onClick={close}>ვიდეო ბანკი</Destination><button className="site-action site-action-primary" onClick={() => choose('banking')}>ინტერნეტბანკი</button></div>
+      <div className="site-mobile-footer"><Destination href={videoHref} className="site-action site-action-secondary" onClick={close}>{t('ვიდეო ბანკი')}</Destination><button className="site-action site-action-primary" onClick={() => choose('banking')}>{t('ინტერნეტბანკი')}</button></div>
       </MotionConfig>
       {toolbar}
     </Dialog.Content></Dialog.Portal>

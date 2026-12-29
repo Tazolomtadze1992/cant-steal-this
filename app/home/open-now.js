@@ -23,10 +23,13 @@ export function useTbilisi() {
   return now;
 }
 
-export function openText(kind, { day, minute }) {
+const DAYS_EN = ['on Sunday', 'on Monday', 'on Tuesday', 'on Wednesday', 'on Thursday', 'on Friday', 'on Saturday'];
+
+// `t`: from useLang
+export function openText(kind, { day, minute }, t = ka => ka) {
   const { days } = HOURS[kind], today = days[day];
-  if (today && minute >= minutes(today[0]) && minute < minutes(today[1])) return { open: true, text: `ახლა ღიაა, ${today[1]}-მდე` };
-  if (today && minute < minutes(today[0])) return { text: `დაკეტილია, გაიხსნება ${today[0]}-ზე` };
+  if (today && minute >= minutes(today[0]) && minute < minutes(today[1])) return { open: true, text: t(`ახლა ღიაა, ${today[1]}-მდე`, `Open now, until ${today[1]}`) };
+  if (today && minute < minutes(today[0])) return { text: t(`დაკეტილია, გაიხსნება ${today[0]}-ზე`, `Closed, opens at ${today[0]}`) };
   const next = [1, 2, 3, 4, 5, 6, 7].find(k => days[(day + k) % 7]), to = (day + next) % 7;
-  return { text: `დაკეტილია, გაიხსნება ${next === 1 ? 'ხვალ' : NAMES[to]} ${days[to][0]}-ზე` };
+  return { text: t(`დაკეტილია, გაიხსნება ${next === 1 ? 'ხვალ' : NAMES[to]} ${days[to][0]}-ზე`, `Closed, opens ${next === 1 ? 'tomorrow' : DAYS_EN[to]} at ${days[to][0]}`) };
 }

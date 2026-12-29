@@ -435,3 +435,6 @@ html[data-embed] .nvx-mobile-dialog{--safe-bottom:34px}
 }
 @media(max-width:350px){html:not([data-phone=now]) .nvj-header .site-action.nvj-login{display:none}}
 @media(hover:hover) and (max-width:1199px){html:not([data-phone=now]) .nvj-header .site-action.nvj-login:hover{background:var(--fill-secondary-hover);color:var(--color-secondary-text-hover)}}
+/* A page in two languages (components/lang.jsx) has its language button on the phone too, without the globe: there is no room for it */
+@media(max-width:1199px){.nvj-header .nvj-language{justify-content:center;min-width:40px;padding:0 8px;margin-inline:0 -4px;font-weight:600}.nvj-header .nvj-language>svg{display:none}}
+@media(max-width:640px){.nvj-header .nvx-row-actions:has(.nvj-language){gap:4px!important}.nvj-header .nvj-language{min-width:36px;padding:0 4px;margin-inline:0}}

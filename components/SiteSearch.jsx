@@ -1,12 +1,16 @@
 'use client';
 
-import { useId, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import * as Dialog from '@radix-ui/react-dialog';
 import { MagnifyingGlassIcon } from '@radix-ui/react-icons';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { SEARCH_STARTS, findSearchResults } from '../data/site-search.mjs';
+import { SEARCH_ITEMS, SEARCH_STARTS, findSearchResults, normaliseSearch } from '../data/site-search.mjs';
+import { useLang } from './lang';
 import styles from './SiteSearch.module.css';
+
+// In English a product is found by either of its names
+const named = (items, t) => items.map(item => { const label = t(item.label); return { ...item, label, labelKey: normaliseSearch(label), aliasKey: `${item.aliasKey} ${item.labelKey}` }; });
 
 function Mark({ kind }) {
   const paths = {
@@ -39,6 +43,7 @@ const overlayMotion = {
 };
 
 export default function SiteSearch({ onOpen }) {
+  const { t, data, lang } = useLang(), all = useMemo(() => lang === 'ka' ? SEARCH_ITEMS : named(SEARCH_ITEMS, t), [lang, t]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState(null);
@@ -52,7 +57,7 @@ export default function SiteSearch({ onOpen }) {
   const reduced = useReducedMotion();
   const motionSettings = { instant, reduced };
   const searching = Boolean(query.trim());
-  const items = searching ? findSearchResults(query) : group ? group.items : SEARCH_STARTS;
+  const items = searching ? findSearchResults(query, all) : group ? group.items : data(SEARCH_STARTS);
 
   function changeOpen(value) {
     openRef.current = value;
@@ -89,7 +94,7 @@ export default function SiteSearch({ onOpen }) {
   }
 
   return <Dialog.Root open={open} onOpenChange={changeOpen}>
-    <Dialog.Trigger className="site-icon-button" aria-label="ძიება" onClick={event => setInstant(event.detail === 0)}><MagnifyingGlassIcon /></Dialog.Trigger>
+    <Dialog.Trigger className="site-icon-button" aria-label={t('ძიება', 'Search')} onClick={event => setInstant(event.detail === 0)}><MagnifyingGlassIcon /></Dialog.Trigger>
     <AnimatePresence custom={motionSettings}>
       {open && <Dialog.Portal forceMount key="site-search">
         <Dialog.Overlay forceMount asChild><motion.div className={styles.overlay} custom={motionSettings} variants={overlayMotion} initial="hidden" animate="visible" exit="exit" /></Dialog.Overlay>
@@ -99,21 +104,21 @@ export default function SiteSearch({ onOpen }) {
           onEscapeKeyDown={() => setInstant(true)} onPointerDownOutside={() => setInstant(false)}
           onKeyDown={event => event.stopPropagation()}>
           <motion.div className={styles.panel} custom={motionSettings} variants={panelMotion} initial="hidden" animate="visible" exit="exit">
-            <Dialog.Title className={styles.srOnly}>ძიება კრედოში</Dialog.Title>
+            <Dialog.Title className={styles.srOnly}>{t('ძიება კრედოში', 'Search Credo')}</Dialog.Title>
             <div className={styles.header}>
               <div className={styles.field}>
                 <MagnifyingGlassIcon className={styles.searchIcon} />
-                <input ref={inputRef} type="text" role="combobox" aria-label="მოძებნე კრედოში" aria-autocomplete="list" aria-expanded="true" aria-controls={listId} aria-activedescendant={active >= 0 && active < items.length ? `${listId}-${active}` : undefined}
-                  placeholder="მოძებნე კრედოში" autoComplete="off" spellCheck={false} value={query} onKeyDown={keys}
+                <input ref={inputRef} type="text" role="combobox" aria-label={t('მოძებნე კრედოში', 'Search Credo')} aria-autocomplete="list" aria-expanded="true" aria-controls={listId} aria-activedescendant={active >= 0 && active < items.length ? `${listId}-${active}` : undefined}
+                  placeholder={t('მოძებნე კრედოში', 'Search Credo')} autoComplete="off" spellCheck={false} value={query} onKeyDown={keys}
                   onChange={event => { setQuery(event.target.value); setGroup(null); setActive(-1); }} />
-                {query && <button type="button" className={styles.clear} aria-label="აკრეფილის გასუფთავება" onClick={reset}><Cross circle /></button>}
+                {query && <button type="button" className={styles.clear} aria-label={t('აკრეფილის გასუფთავება', 'Clear')} onClick={reset}><Cross circle /></button>}
               </div>
-              <Dialog.Close asChild><button type="button" className={styles.close} aria-label="ძიების დახურვა" onClick={event => setInstant(event.detail === 0)}><Cross /></button></Dialog.Close>
+              <Dialog.Close asChild><button type="button" className={styles.close} aria-label={t('ძიების დახურვა', 'Close the search')} onClick={event => setInstant(event.detail === 0)}><Cross /></button></Dialog.Close>
             </div>
-            {group && <div className={styles.context}><button type="button" onClick={reset} aria-label="ყველა კატეგორიაზე დაბრუნება"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m7 3-5 5 5 5M2 8h12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>{group.label}</button></div>}
-            <p className={styles.srOnly} role="status" aria-live="polite">{searching ? `${items.length} შედეგი` : group ? group.label : 'აირჩიე კატეგორია ან ჩაწერე საძიებო სიტყვა'}</p>
+            {group && <div className={styles.context}><button type="button" onClick={reset} aria-label={t('ყველა კატეგორიაზე დაბრუნება', 'Back to all categories')}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m7 3-5 5 5 5M2 8h12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>{group.label}</button></div>}
+            <p className={styles.srOnly} role="status" aria-live="polite">{searching ? `${items.length} ${t('შედეგი', 'results')}` : group ? group.label : t('აირჩიე კატეგორია ან ჩაწერე საძიებო სიტყვა', 'Choose a category or type a word')}</p>
             <div className={styles.body}>
-              <div id={listId} role="listbox" aria-label={searching ? 'ძიების შედეგები' : group ? group.label : 'ძიების კატეგორიები'}>
+              <div id={listId} role="listbox" aria-label={searching ? t('ძიების შედეგები', 'Search results') : group ? group.label : t('ძიების კატეგორიები', 'Search categories')}>
                 {items.map((item, index) => {
                   const props = {
                     id: `${listId}-${index}`, role: 'option', 'aria-selected': active === index,
@@ -127,7 +132,7 @@ export default function SiteSearch({ onOpen }) {
                     : <a key={item.href} {...props} href={item.href} target="_blank" rel="noopener noreferrer" onClick={choose}>{content}</a>;
                 })}
               </div>
-              {!items.length && <div className={styles.empty}><MagnifyingGlassIcon /><p>შედეგი ვერ მოიძებნა</p><span>სცადე სხვა სიტყვა.</span><button type="button" onClick={reset}>ყველა კატეგორია</button></div>}
+              {!items.length && <div className={styles.empty}><MagnifyingGlassIcon /><p>{t('შედეგი ვერ მოიძებნა', 'Nothing found')}</p><span>{t('სცადე სხვა სიტყვა.', 'Try another word.')}</span><button type="button" onClick={reset}>{t('ყველა კატეგორია', 'All categories')}</button></div>}
             </div>
           </motion.div>
         </Dialog.Content>

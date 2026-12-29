@@ -9,6 +9,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Field from '../../../components/Field';
 import { Caret } from '../../../components/icons';
+import { useLang } from '../../../components/lang';
 import Menu from '../../../components/Menu';
 import { BANKER_HOURS, TBILISI_UTC } from '../emigrants-data.mjs';
 import c from './when.module.css';
@@ -26,7 +27,8 @@ const firstOf = n => date(Math.floor(n / 12), n % 12, 1);
 const length = n => date(Math.floor(n / 12), n % 12 + 1, 0).getDate();
 const weeks = n => Math.ceil((col(firstOf(n)) + length(n)) / 7);
 const inCase = word => word.replace(/ი$/, '') + 'ს'; // ხუთშაბათი → ხუთშაბათს, მარტი → მარტს
-const name = d => WEEK[col(d)][1], month = d => MONTHS[d.getMonth()];
+const WEEK_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const name = (d, lang) => lang === 'en' ? WEEK_EN[col(d)] : WEEK[col(d)][1], month = (d, lang) => (lang === 'en' ? MONTHS_EN : MONTHS)[d.getMonth()];
 // The bankers' hours in another zone, 06 to 22 there, never at night. `later`: 1 where that is already the next day in Tbilisi.
 export function hoursIn(utc) {
   const by = TBILISI_UTC - utc, works = h => (h + by + 48) % 24 >= BANKER_HOURS.from && (h + by + 48) % 24 < BANKER_HOURS.to;
@@ -35,14 +37,14 @@ export function hoursIn(utc) {
 }
 const worksOn = (d, later) => col(plus(d, later)) < 5;
 export const fits = (day, time, utc) => { const { hours, later } = hoursIn(utc); return hours.includes(time) && worksOn(day, later); };
-export function inTbilisi(day, time, utc) {
+export function inTbilisi(day, time, utc, lang) {
   const { later } = hoursIn(utc), hour = `${String((Number(time.slice(0, 2)) + TBILISI_UTC - utc + 48) % 24).padStart(2, '0')}:00`;
-  return later ? `${onDay(plus(day, later))}, ${hour}` : hour;
+  return later ? `${onDay(plus(day, later), lang)}, ${hour}` : hour;
 }
-export const onDay = d => `${inCase(name(d))}, ${d.getDate()} ${inCase(month(d))}`;
+export const onDay = (d, lang) => lang === 'en' ? `${name(d, lang)}, ${d.getDate()} ${month(d, lang)}` : `${inCase(name(d))}, ${d.getDate()} ${inCase(month(d))}`;
 
 export default function When({ label, day, time, utc, error, wrong, onChange }) {
-  const id = useId();
+  const { t, lang } = useLang(), id = useId();
   const [open, setOpen] = useState(false);
   const [keys, setKeys] = useState(false); // from the keyboard: no motion, and the focus goes into the calendar
   const [range, setRange] = useState(null); // first and last day, known when it first opens (the server's day may be another)
@@ -133,14 +135,14 @@ export default function When({ label, day, time, utc, error, wrong, onChange }) 
     all[all.indexOf(document.activeElement) + step]?.focus({ preventScroll: true });
   }
 
-  const value = day && time ? `${name(day)}, ${day.getDate()} ${month(day).slice(0, 3)}, ${time}` : '';
+  const value = day && time ? `${name(day, lang)}, ${day.getDate()} ${month(day, lang).slice(0, 3)}, ${time}` : '';
   const first = range && firstOf(shown);
   const rows = range && Math.max(...Array.from({ length: MONTHS_AHEAD }, (_, i) => weeks(nth(range.first) + i))); // the same height in every month
   const days = range && Array.from({ length: length(shown) }, (_, i) => plus(first, i));
 
   return <Field as="div" ref={box} label={label} labelId={id} error={error} wrong={wrong} onKeyDown={e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } }}
     onBlur={e => { if (open && e.relatedTarget && !box.current.contains(e.relatedTarget)) setOpen(false); }}>{described => <>
-    <input {...described} ref={field} className={c.field} name="when" required placeholder="აირჩიე დღე და საათი" value={value} onChange={() => {}} autoComplete="off" inputMode="none"
+    <input {...described} ref={field} className={c.field} name="when" required placeholder={t('აირჩიე დღე და საათი', 'Choose a day and time')} value={value} onChange={() => {}} autoComplete="off" inputMode="none"
       role="combobox" aria-haspopup="dialog" aria-expanded={open} aria-controls={`${id}panel`} aria-labelledby={id}
       onMouseDown={e => { if (e.button !== 0) return; e.preventDefault(); field.current.focus({ preventScroll: true }); if (open) close(false); else show(false); }}
       onKeyDown={e => { if ([' ', 'Enter', 'ArrowDown', 'ArrowUp'].includes(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (open) { move.current = true; setDraft(new Date(draft)); } else show(true); } }} />
@@ -148,18 +150,18 @@ export default function When({ label, day, time, utc, error, wrong, onChange }) 
       onMouseDown={e => e.preventDefault()}>
       <div className={c.calendar}>
         <div className={c.head}>
-          <p id={`${id}month`} aria-live="polite">{month(first)} {first.getFullYear()}</p>
-          <button type="button" aria-label="წინა თვე" disabled={shown <= nth(range.first)} onClick={() => turn(-1)}><Caret back /></button>
-          <button type="button" aria-label="შემდეგი თვე" disabled={shown >= nth(range.last)} onClick={() => turn(1)}><Caret /></button>
+          <p id={`${id}month`} aria-live="polite">{month(first, lang)} {first.getFullYear()}</p>
+          <button type="button" aria-label={t('წინა თვე', 'Previous month')} disabled={shown <= nth(range.first)} onClick={() => turn(-1)}><Caret back /></button>
+          <button type="button" aria-label={t('შემდეგი თვე', 'Next month')} disabled={shown >= nth(range.last)} onClick={() => turn(1)}><Caret /></button>
         </div>
-        <div className={c.week} aria-hidden="true">{WEEK.map(([short]) => <span key={short}>{short}</span>)}</div>
+        <div className={c.week} aria-hidden="true">{WEEK.map(([short], i) => <span key={short}>{t(short, WEEK_EN[i].slice(0, 2))}</span>)}</div>
         <div key={shown} className={c.days} role="group" aria-labelledby={`${id}month`} data-turned={turned || undefined} style={{ '--rows': rows, '--turned': turned }} onKeyDown={onDays}>
           {days.map((d, i) => <button key={i} type="button" data-day="" style={i ? undefined : { gridColumnStart: col(d) + 1 }} disabled={!free(d)} aria-pressed={picked && same(d, draft)}
-            tabIndex={same(d, nth(draft) === shown ? draft : days.find(free)) ? 0 : -1} aria-label={`${name(d)}, ${d.getDate()} ${month(d)}`} onClick={e => { pickDay(d); if (e.detail === 0) move.current = true; }}>{d.getDate()}</button>)}
+            tabIndex={same(d, nth(draft) === shown ? draft : days.find(free)) ? 0 : -1} aria-label={`${name(d, lang)}, ${d.getDate()} ${month(d, lang)}`} onClick={e => { pickDay(d); if (e.detail === 0) move.current = true; }}>{d.getDate()}</button>)}
         </div>
       </div>
-      <div className={c.hours} role="group" aria-label="საათი" onKeyDown={onHours}>
-        {hours.map((t, i) => <button key={t} type="button" data-hour="" disabled={!picked} aria-pressed={t === time} tabIndex={t === time || (!hours.includes(time) && !i) ? 0 : -1} onClick={e => pickTime(t, e.detail === 0)}>{t}</button>)}
+      <div className={c.hours} role="group" aria-label={t('საათი', 'Hour')} onKeyDown={onHours}>
+        {hours.map((hour, i) => <button key={hour} type="button" data-hour="" disabled={!picked} aria-pressed={hour === time} tabIndex={hour === time || (!hours.includes(time) && !i) ? 0 : -1} onClick={e => pickTime(hour, e.detail === 0)}>{hour}</button>)}
       </div>
     </Menu>}
   </>}</Field>;

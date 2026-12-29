@@ -1,0 +1,47 @@
+/* Hero.jsx: the frame, the title and the buttons are /emigrants' (emigrants.module.css) */
+/* The carpet: gray over the whole hero, fading out under the words and at the foot, and in colour inside the lens. The same tiles on the same
+   place, so the pattern runs on from one into the other.
+   A tile's medallion stands in the middle of the lens: --dx and --dy are (the lens's percent - 50%) of the 240 tile, which `background-position` leaves out. */
+.wrap{position:relative;isolation:isolate;overflow:hidden}
+.field{--r:170px;--x:72%;--y:50%;--dx:52.8px;--dy:0px;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.field i{position:absolute;inset:0}
+.base,.colour{background:url(/assets/expats/carpet.svg) calc(var(--x) + var(--dx)) calc(var(--y) + var(--dy))/240px}
+.base{filter:grayscale(1) contrast(1.1);opacity:.1}
+.wash{background:linear-gradient(90deg,#fff calc(50% - 360px),rgb(255 255 255/.75) calc(50% - 120px),transparent calc(50% + 80px)),linear-gradient(0deg,#fff,transparent 18%)}
+.colour{mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 calc(var(--r) - 1.5px),transparent var(--r))}
+/* 2.675 of the lens's radius, as in the logo. Only the arrows turn. */
+.ring{position:absolute;top:var(--y);left:var(--x);width:calc(var(--r)*2.675);aspect-ratio:1;translate:-50% -50%;filter:drop-shadow(0 12px 24px rgb(34 57 70/.25));animation:turn 18s linear infinite}
+@keyframes turn{to{rotate:360deg}}
+
+/* the logo stands over the title, so the words start higher */
+.hero.hero{--hero-top:140px}
+.lockup{display:block;width:auto;height:32px;margin-bottom:var(--space-32)}
+.blue{fill:var(--blue-500)}
+.coral{fill:var(--coral-site)}
+
+.ticket{display:inline-flex;align-items:center;gap:var(--space-16);max-width:100%;margin-top:var(--space-32);padding:var(--space-12) var(--space-20) var(--space-12) var(--space-12);border-radius:var(--radius-tile);background:var(--color-surface);color:var(--color-text);transition:background-color 150ms ease}
+.ticket:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.ticket svg{flex:none;transition:translate 300ms var(--ease-out)}
+.badge{flex:none;padding:var(--space-12);border-radius:12px;background:var(--coral-site);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:#fff}
+.offer{display:grid;gap:2px;min-width:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.offer b{font:var(--type-strong);color:var(--color-text)}
+
+@media(hover:hover) and (pointer:fine){.ticket:hover{background:var(--color-surface-hover)}.ticket:hover svg{translate:4px 0}}
+/* a smaller lens, clear of the ticket */
+@media(max-width:1200px){.field{--r:130px;--x:78%;--dx:67.2px}}
+/* the lens moves under the words, in the middle */
+@media(max-width:960px){
+  .hero.hero{--hero-top:32px;display:block;min-height:0;padding-bottom:440px}
+  .field{--r:130px;--x:50%;--y:calc(100% - var(--r)*1.3375 - 28px);--dx:0px;--dy:120px}
+  .wash{background:linear-gradient(180deg,#fff 48%,rgb(255 255 255/.7) 58%,transparent 70%)}
+}
+@media(max-width:640px){
+  .hero.hero{padding-block:0 340px}
+  .field{--r:100px}
+  .hero.hero>div{display:block}
+  .hero div:has(>a){margin-top:var(--space-32)}
+  .ticket{display:flex;margin-top:var(--space-16)}
+  .ticket svg{margin-left:auto}
+  .lockup{height:28px;margin-bottom:var(--space-24)}
+}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}.ticket,.ticket svg{transition:none}}

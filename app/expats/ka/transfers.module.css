@@ -1,0 +1,23 @@
+/* TransfersExchange.jsx */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
+.card{padding:var(--space-32);border-radius:var(--radius-block);background:var(--color-raised);box-shadow:var(--shadow-border);font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
+.card h3{margin:0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-4) var(--space-16);color:var(--color-text-secondary)}
+.card ul{margin:var(--space-12) 0 0;padding:0;list-style:none}
+.card li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding-block:var(--space-20);color:var(--color-text-secondary)}
+.card li+li{border-top:1px solid var(--color-line)}
+.card li>span{display:grid;gap:var(--space-4)}
+.card :is(strong,b){font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
+.card b{flex:none}
+.card table{width:100%;margin-top:var(--space-20);border-collapse:collapse;color:var(--color-text)}
+.card :is(th,td){padding:var(--space-12) 0;text-align:right;font-weight:inherit}
+.card thead th{padding-top:0;color:var(--color-text-secondary)}
+.card tbody :is(th,td){border-top:1px solid var(--color-line)}
+.card tbody th{font:var(--type-strong)}
+.card tbody th span{display:flex;align-items:center;gap:var(--space-12)}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);margin-top:var(--space-24)}
+.answer{display:grid;gap:var(--space-4);margin:var(--space-24) 0 0;color:var(--color-text-secondary)}
+.answer output{font:var(--type-title);letter-spacing:var(--type-title-track);font-variant-numeric:tabular-nums;color:var(--color-text)}
+@media(max-width:1023px){.cards{grid-template-columns:minmax(0,1fr);gap:var(--space-16)}}
+@media(max-width:640px){.card{padding:var(--space-24) var(--space-20)}}
+@media(max-width:479px){.ask{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,12 @@
+/* What /expats adds to the page frame it shares with /emigrants (../../emigrants/emigrants.module.css) */
+/* the 12 columns of GridOverlays.jsx stand on this */
+.root{--page-inline-padding:calc((100% - var(--em-frame))/2);--font-family:var(--font-ui)}
+
+/* The products lie on a gray band as wide as the window, as on the homepage */
+.band{padding-block:96px;background:var(--color-surface);box-shadow:0 0 0 100vmax var(--color-surface);clip-path:inset(0 -100vmax)}
+@media(max-width:640px){.band{padding-block:var(--space-48)}}
+
+/* a fact people need, right under a section's title */
+.headed{display:grid;gap:var(--space-12);margin-bottom:var(--head-gap)}
+.headed>p{margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.contacts{display:flex;flex-wrap:wrap;column-gap:var(--space-24)}
