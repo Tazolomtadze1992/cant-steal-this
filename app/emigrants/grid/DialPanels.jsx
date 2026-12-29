@@ -23,8 +23,9 @@ export default function DialPanels({ onNavigation, onTransfers, onRange, onSteps
     {all && <><ButtonPanel onButtons={onButtons} /><LayoutPanel /></>}
     <ColumnsView />
     <SpacingView />
-    {/* `productionEnabled` on the pages' DialRoots: the panels show on the live site too (Tazo, 29 Dec 2026) */}
-    <DialRoot productionEnabled position="bottom-right" theme="light" />
+    {/* `productionEnabled` on the pages' DialRoots: the panels show on the live site too (Tazo, 29 Dec 2026).
+        Here they start as the small round button: open, they covered most of a phone. */}
+    <DialRoot productionEnabled position="bottom-right" theme="light" defaultOpen={false} />
     <DialTips tips={TIPS} />
   </>;
 }
