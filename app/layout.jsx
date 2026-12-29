@@ -15,6 +15,7 @@ export default function RootLayout({ children }) {
       <link rel="preload" href="/assets/georgian-caps.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <link rel="preload" href="/assets/inter/InterVariable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
     </head>
-    <body>{children}</body>
+    {/* Extensions such as Grammarly write their own attributes on <body> before React starts. Only this tag's attributes are let off, not what is inside. */}
+    <body suppressHydrationWarning>{children}</body>
   </html>;
 }
