@@ -3,7 +3,7 @@
 // Review only: Credo's coral on the menu's bar, asked for by Tazo's boss, and on the main buttons (26 Dec 2026), and the
 // second buttons and links without blue (29 Dec 2026). On every page, with the footer (SiteFooter.jsx).
 // Each pick is on <html> (data-bar, data-main-button, data-second), nav-colour.css answers to it; it goes along from page to page and into the address
-// (?bar=warm, ?button=gradient, ?second=gray), like the footer's look. Once picked: move the winner's rules into nav-variants.css and Button.module.css, and remove this folder.
+// (?bar=warm, ?button=gradient, ?second=blue), like the footer's look. Once picked: move the winner's rules into nav-variants.css and Button.module.css, and remove this folder.
 import { useDialKit } from 'dialkit';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import DialTips from '../DialTips';
@@ -27,13 +27,13 @@ const BUTTON = {
     'Main button/Look': 'credobank.ge: ახლანდელი ფერი, იგივე რაც მენიუს ზოლზე. Gradient: როგორც აქამდე იყო. Warm: უფრო ღია, ნარინჯისფერისკენ.',
   },
 };
-// Blue is what the tokens say, so it needs no attribute on <html> before the panel starts
+// B is the default for now (Tazo, 29 Dec 2026). Blue is what the tokens say, so it has no rules of its own
 const SECOND = {
-  title: 'Second buttons', id: 'site-second-buttons-2', param: 'second', attribute: 'second', first: 'blue',
+  title: 'Second buttons', id: 'site-second-buttons-3', param: 'second', attribute: 'second', first: 'coral',
   looks: [{ value: 'blue', label: 'Blue' }, { value: 'gray', label: 'A Gray, dark links' }, { value: 'coral', label: 'B Gray, coral words' }, { value: 'light', label: 'C Light coral, coral words' }],
   tips: {
     'Second buttons': 'მეორე ღილაკები, ბმულები და ინტერნეტბანკის ღილაკი, ყველა გვერდზე ერთი და იგივე.',
-    'Second buttons/Look': 'Blue: როგორც ახლაა. A: ნაცრისფერი ღილაკები მუქი სიტყვებით, მუქი ბმულები; ბმულს ისრის გარეშე ხაზი აქვს ქვემოთ. B: ნაცრისფერი ღილაკები და ბმულები Credo-ს მარჯნისფერი სიტყვებით. C: იგივე, ოღონდ ღილაკები ღია მარჯნისფერია.',
+    'Second buttons/Look': 'Blue: როგორც აქამდე იყო. A: ნაცრისფერი ღილაკები მუქი სიტყვებით, მუქი ბმულები; ბმულს ისრის გარეშე ხაზი აქვს ქვემოთ. B: ახლანდელი, ნაცრისფერი ღილაკები და ბმულები Credo-ს მარჯნისფერი სიტყვებით. C: იგივე, ოღონდ ღილაკები ღია მარჯნისფერია.',
   },
 };
 
