@@ -34,11 +34,9 @@
 .extra>div{overflow:hidden}
 .extra :is(input,input+span){margin-top:var(--space-8)}
 
-/* The mark in particles, in the half beside the form (Emblem.jsx) */
-.emblem{display:none}
-/* the burst fades out in a circle: on plain white the canvas's square edge showed */
-.dots{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;mask-image:radial-gradient(circle closest-side,#000 80%,transparent)}
-.dots[hidden]{display:none}
+/* The call, in the half beside the form (Call.jsx) */
+.call{display:none}
+.call :is(img,video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:88% 50%}
 
 @media(hover:hover) and (pointer:fine){
   .code:hover>span{background:var(--color-surface-hover)}
@@ -54,20 +52,21 @@
   /* Under the title, as wide as the text half of the lounge block above */
   .booking{grid-template-columns:repeat(2,minmax(0,1fr))}
   .heading{grid-column:1/-1}
-  /* a fixed square, a little over its half on every side so the mark can be bigger: it stays put when a field opens in the form */
-  .emblem{--out:clamp(24px,6vw - 32px,56px);display:block;position:relative;align-self:start;width:calc(100% + 2*var(--out));margin:calc(-1*var(--out));aspect-ratio:1;touch-action:pan-y}
+  /* from the form's first line to the end of its button: it stays put when a field opens in the form */
+  .call{display:block;position:relative;align-self:start;height:662px;border-radius:var(--radius-block);overflow:hidden;background:var(--color-surface)}
 }
-/* Six of the 12 columns each, so a field is as wide as an offer above. The words and fields lie over the mark's empty edge. */
+/* Six of the 12 columns each, so a field is as wide as an offer above. */
 @media(min-width:1024px){
   .booking,.group{column-gap:var(--grid-gap)}
   .extra{width:calc((100% - var(--grid-gap)) / 2)}
-  .form{position:relative;z-index:1}
-  .emblem{--out:clamp(12px,4.25vw - 26px,36px)}
 }
-/* 3 The mark on the left, the title and the form on the right (grid/LayoutPanel.jsx) */
+/* The last two fields share a row again, so the form is shorter; the consent takes a third line until 1170 */
+@media(min-width:1120px){.call{height:558px}}
+@media(min-width:1170px){.call{height:538px}}
+/* 3 The call on the left, the title and the form on the right (grid/LayoutPanel.jsx) */
 @media(min-width:861px){
   [data-ends=logo-left] .booking>:is(.heading,.form){grid-column:2}
-  [data-ends=logo-left] .booking>.emblem{grid-area:1/1/3/2;margin-top:calc(38px - var(--out))}
+  [data-ends=logo-left] .booking>.call{grid-area:2/1}
 }
 @media(max-width:640px){
   .send{width:100%}

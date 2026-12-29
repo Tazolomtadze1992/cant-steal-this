@@ -57,3 +57,37 @@ html[data-bar]:not([data-bar=blue]){
 html[data-main-button=site]{--main-button:var(--coral-site)}
 html[data-main-button=warm]{--main-button:var(--coral-warm)}
 html:is([data-main-button=site],[data-main-button=warm]) .action:not(.action-secondary,.action-white){background:var(--main-button)}
+
+/* Second buttons, links and the header without blue (Tazo, 29 Dec 2026): coral says "next step", so the rest is quiet. Dark words on the gray: 10.6 to 1.
+     gray    dark words everywhere. Without its colour a link needs another sign: the arrow, or a line under the words (MoreLink, TickBox)
+     coral   Coral 600 words, the lightest that reads on white (4.7); on the gray 3.9, under the 4.5 norm. credobank.ge's coral is 3.8 on white
+     light   light coral buttons (Coral 50, Coral 100 on hover) instead of the gray. Coral 600 is 4.2 on them, so the words are a step darker: 4.6, and 5.1 on white
+   Blue has no rules here, it is what the tokens say. Picked rows, ticks, pictures and the app banner keep their blue. */
+html:is([data-second=gray],[data-second=coral],[data-second=light]){
+  --second:var(--color-text);--second-hover:var(--color-text);
+  --color-link:var(--second);--fill-secondary:var(--gray-200);--fill-secondary-hover:var(--gray-300);--color-secondary-text:var(--second);--color-secondary-text-hover:var(--second-hover);
+  --control-bg:var(--gray-200);--control-hover:var(--gray-300);
+
+  .action-secondary{background:var(--fill-secondary);color:var(--color-secondary-text)}
+  .news-controls img{filter:brightness(0) opacity(.8)} /* a picture with blue in it: this is the text's gray */
+
+  .site-header,.site-mobile-dialog{--nav-blue:var(--gray-900);--nav-ink:var(--gray-900);--nav-muted:var(--gray-600);--nav-line:var(--gray-200);--nav-mist:var(--gray-100);color:var(--nav-ink)}
+  :is(.site-footer-link,.site-featured-cta){color:var(--color-link)} /* the menu's own links are dark in all three looks: 14 coral ones were a red wall */
+  /* the internet bank */
+  :is(.site-header,.site-mobile-dialog) .site-action:is(.site-action-primary,.site-action-secondary){border-color:transparent;background:var(--fill-secondary);color:var(--color-secondary-text)}
+  .site-mobile-dialog :is(.site-back-button,.site-mobile-all,.site-chevron,.site-hover-arrow){color:var(--nav-ink)}
+  .nvj-toggle button[aria-pressed=true],.nvj-toggle button[aria-pressed=true]:not(:disabled):hover{border-color:var(--gray-200);background:var(--gray-200);color:var(--nav-ink)}
+  &[data-bar=blue] .nvj-bar{background:var(--blue-500)}
+
+  @media(hover:hover) and (pointer:fine){
+    :is(.site-header,.site-mobile-dialog) .site-action:is(.site-action-primary,.site-action-secondary):hover{background:var(--fill-secondary-hover);color:var(--color-secondary-text-hover)}
+  }
+}
+html[data-second=coral]{--second:var(--coral-600);--second-hover:var(--coral-700)}
+html[data-second=light]{
+  --second:oklch(.56 .18 29.5);--second-hover:var(--coral-700);
+  --fill-secondary:var(--coral-50);--fill-secondary-hover:var(--coral-100);--control-bg:var(--coral-50);--control-hover:var(--coral-100);
+
+  .news-controls img{filter:none;content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23c83b2d'%3E%3Cpath d='M9.613 2.62 5.107 7.124h9.137v1.75H5.107l4.506 4.506-1.238 1.238-6-6L1.756 8l.619-.62 6-6 1.238 1.24Z'/%3E%3C/svg%3E")}
+  .news-controls button:last-child img{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23c83b2d'%3E%3Cpath d='m6.387 2.62 4.506 4.505H1.756v1.75h9.137l-4.506 4.506 1.238 1.238 6-6L14.245 8l-.618-.62-6-6-1.239 1.24Z'/%3E%3C/svg%3E")}
+}

@@ -223,12 +223,13 @@ export default function Promotions({ initial }) {
   }, [variant, swiss, three, columns, sides, corner, look, lines, marks, limit, where, tab, offerId, partnerId, biz, f, dvKey, pvKey, tabSort, query]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const url = new URL(window.location.href);
-    const footer = url.searchParams.get('footer'), phone = url.searchParams.get('phone'), bar = url.searchParams.get('bar'), button = url.searchParams.get('button'); // written by components/FooterPanel.jsx, phone-version/PhonePanel.jsx and nav-colour/NavColourPanel.jsx
+    const footer = url.searchParams.get('footer'), phone = url.searchParams.get('phone'), bar = url.searchParams.get('bar'), button = url.searchParams.get('button'), second = url.searchParams.get('second'); // written by components/FooterPanel.jsx, phone-version/PhonePanel.jsx and nav-colour/NavColourPanel.jsx
     url.search = qs;
     if (footer) url.searchParams.set('footer', footer);
     if (phone) url.searchParams.set('phone', phone);
     if (bar) url.searchParams.set('bar', bar);
     if (button) url.searchParams.set('button', button);
+    if (second) url.searchParams.set('second', second);
     window.history.replaceState(null, '', url);
   }, [qs]);
 

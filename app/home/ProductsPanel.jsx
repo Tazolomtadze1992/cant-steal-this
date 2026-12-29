@@ -1,14 +1,14 @@
 'use client';
 
 // Review only: the section "პროდუქტები და სერვისები" as rows, with one or with several open (25 Dec 2026), or as eight cards, white on a gray band or
-// gray on white (26 Dec 2026). In the page's DialKit panel, kept in the address too (?rows=several|one|gray). Once it is picked, remove this file, and
+// gray on white (26 Dec 2026). In the page's DialKit panel, kept in the address too (?rows=several|one|white). Once it is picked, remove this file, and
 // with the rows also ProductCards.jsx, with "One open" also `many` in ../emigrants/range/Open.jsx.
 import { useDialKit } from 'dialkit';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import DialTips from '../../components/DialTips';
 import { PRODUCTS_FIRST } from './products-first.mjs';
 
-const FIRST = PRODUCTS_FIRST, ID = 'home-products-2';
+const FIRST = PRODUCTS_FIRST, ID = 'home-products-3';
 const LOOKS = [{ value: 'several', label: '1 Several open' }, { value: 'one', label: '2 One open' }, { value: 'white', label: '3 White cards on gray' }, { value: 'gray', label: '4 Gray cards' }];
 // The cards' icons (26 Dec 2026), after Monzo's two kinds. Only the two card looks have them. In the address: ?icons=line
 const ICONS_FIRST = 'tiles';
@@ -23,7 +23,7 @@ const asked = () => { const look = new URLSearchParams(location.search).get('row
 
 // Before the panel starts: a look in the address goes where DialKit keeps the saved one
 function readLink() {
-  const look = asked(), icons = askedIcons() ?? ICONS_FIRST;
+  const look = asked() ?? (askedIcons() && FIRST), icons = askedIcons() ?? ICONS_FIRST;
   if (look) try { sessionStorage.setItem(`dialkit:${ID}`, JSON.stringify({ version: 1, values: { look, icons }, baseValues: { look, icons }, presets: [], activePresetId: null })); } catch { /* storage is off: the page opens on the default */ }
 }
 

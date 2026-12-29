@@ -8,7 +8,7 @@ import Field from '../../../components/Field';
 import SectionHeading from '../../../components/SectionHeading';
 import styles from '../emigrants.module.css';
 import f from './booking.module.css';
-import Emblem from './Emblem';
+import Call from './Call';
 import { onDay } from './When';
 import { CHANNELS, Channel, Consent, Country, Name, Phone, Send, Surname, Time, Topic, Zone, useBooking } from './parts';
 
@@ -46,6 +46,6 @@ export default function Booking() {
   return <section className={`${styles.section} ${f.booking}`} id="booking" tabIndex={-1} aria-labelledby="booking-heading">
     <div className={f.heading}><SectionHeading id="booking-heading" title="ვიდეოზარი პირად ბანკირთან" /></div>
     <Form />
-    <Emblem />
+    <Call />
   </section>;
 }

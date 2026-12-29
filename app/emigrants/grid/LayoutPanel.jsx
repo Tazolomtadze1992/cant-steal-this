@@ -12,7 +12,7 @@ export default function LayoutPanel() {
     layout: { type: 'select', default: 'card-middle', options: [
       { value: 'card-middle', label: '1 Card in the middle' },
       { value: 'card-left', label: '2 Card on the left' },
-      { value: 'logo-left', label: '3 Logo left, form right' },
+      { value: 'logo-left', label: '3 Video left, form right' },
       { value: 'old', label: 'Old version' },
     ] },
     cardSize: [360, 240, 520, 4],
