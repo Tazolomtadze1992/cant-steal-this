@@ -46,7 +46,7 @@ export default function EmigrantsPage() {
             loans, deposits and the other products as one section · three steps · calculator · Mycredo, the colourful pause · რჩეული · booking ·
             the Facebook group · questions. */}
 
-        <section className={styles.section} id="offers"><Offers /></section>
+        <section className={styles.section} id="offers" aria-labelledby="offers-heading"><Offers /></section>
 
         <Transfers className={styles.section} />
         <Range className={styles.section} />
