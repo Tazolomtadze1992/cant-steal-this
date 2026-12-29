@@ -8,12 +8,13 @@ import { useEffect, useRef, useState } from 'react';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
 import { usePathname } from 'next/navigation';
 import { Cross2Icon, GlobeIcon, MagnifyingGlassIcon } from '@radix-ui/react-icons';
+import { useLang } from '../lang';
 import Search from '../SiteSearch';
 import { Arrow, Brand, Chevron, Destination, Group, MenuLink } from '../SiteHeader';
 import { useDesktopNavigationMotion } from '../useDesktopNavigationMotion';
 import { englishHref, videoHref } from '../../data/site-navigation.mjs';
 import { normaliseSearch } from '../../data/site-search.mjs';
-import J from './menu-j.json';
+import MENU from './menu-j.json';
 import { Frame, MobileMenu } from './VariantHeader';
 import { href } from './data.mjs';
 import './nav-variants.css';
@@ -23,27 +24,38 @@ const PANEL_IDS = ['products', 'packages'];
 const bankHref = 'https://onelink.to/mycredo';
 // "ყველა - …" goes to the existing category page where Menu-v2 has one.
 const CATEGORY_URL = { coins: '/products/loans', percent: '/products/installments', card: '/products/cards', shield: '/products/insurance', piggy: '/products/deposits', swap: '/products/transfers', globe: '/products/remittances', doc: '/products/accounts' };
-const categoryHref = c => href(c.name === 'საკრედიტო ბარათები' ? '/products/cards?type=credit' : CATEGORY_URL[c.icon] ?? '');
+const categoryHref = c => href(['საკრედიტო ბარათები', 'Credit cards'].includes(c.name) ? '/products/cards?type=credit' : CATEGORY_URL[c.icon] ?? '');
 
 function Icon({ name, className }) {
-  return <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: J.icons[name] }} />;
+  return <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: MENU.icons[name] }} />;
 }
 
 /* ---------- The prototype's data rules ---------- */
 // Segments with a page of their own on this site: the menu item opens that page instead of refilling the products panel.
 const SEGMENT_PAGES = { emigrants: '/emigrants', expats: '/expats' };
-const SEGMENTS = J.segments.map(s => ({ key: s.k, label: s.label }));
 /** The segment whose page is open (undefined on the homepage and shared pages such as the offers). */
 const segmentAt = pathname => Object.keys(SEGMENT_PAGES).find(key => SEGMENT_PAGES[key] === pathname);
 /** Where a segment leads. The open page's own segment stays a button, and ფიზიკური პირები leads back to the homepage. */
 const segmentPage = (item, home) => (item.key === home ? undefined : home && item.key === 'personal' ? '/' : SEGMENT_PAGES[item.key]);
-const VERTICALS = J.verticals.map(v => ({ key: `v:${v.k}`, label: v.short, vert: v.k }));
+// The menu in the page's language (`M` below): its data and the lists made from it, built once for each language
+const BUILT = new WeakMap();
+function build(J) {
+  if (!BUILT.has(J)) {
+    const SEGMENTS = J.segments.map(s => ({ key: s.k, label: s.label })), VERTICALS = J.verticals.map(v => ({ key: `v:${v.k}`, label: v.short, vert: v.k }));
+    BUILT.set(J, { J, SEGMENTS, VERTICALS, SEARCHABLE: [...SEGMENTS, ...VERTICALS] });
+  }
+  return BUILT.get(J);
+}
+function useMenu() {
+  const { t, data } = useLang();
+  return { t, M: build(data(MENU)) };
+}
 
 /** Left column: groups with their categories. A vertical replaces both groups with its own cards. */
-function categories(seg, vert) {
-  const v = J.verticals.find(x => x.k === vert);
+function categories(M, seg, vert) {
+  const v = M.J.verticals.find(x => x.k === vert);
   if (v) return [{ label: v.label, n: v.n, cats: v.cards.map(c => ({ name: c.name, n: c.n, icon: c.icon, subs: [{ t: '', items: c.items }] })) }];
-  return J.grouped[seg] ?? [];
+  return M.J.grouped[seg] ?? [];
 }
 /** Right side: typed sub-lists side by side, or one flat list split into 1–3 columns. */
 function layout(cat) {
@@ -86,22 +98,21 @@ function Highlight({ text, query }) {
   }
   return text;
 }
-const SEARCHABLE = [...SEGMENTS, ...VERTICALS];
 /** Where else the query has results, so an empty segment can point to the right one. */
-function elsewhere(seg, vert, query) {
-  return SEARCHABLE.filter(x => (vert ? x.vert !== vert : x.vert || x.key !== seg))
-    .map(x => ({ ...x, found: searchCatalog(categories(x.vert ? 'business' : x.key, x.vert ?? ''), query).reduce((n, g) => n + g.found, 0) }))
+function elsewhere(M, seg, vert, query) {
+  return M.SEARCHABLE.filter(x => (vert ? x.vert !== vert : x.vert || x.key !== seg))
+    .map(x => ({ ...x, found: searchCatalog(categories(M, x.vert ? 'business' : x.key, x.vert ?? ''), query).reduce((n, g) => n + g.found, 0) }))
     .filter(x => x.found > 0);
 }
 
 function SearchField({ query, onQuery, label }) {
-  const inputRef = useRef(null);
+  const inputRef = useRef(null), { t } = useLang();
   return <div className="nvj-search">
     <MagnifyingGlassIcon className="nvj-search-icon" aria-hidden="true" />
-    <input ref={inputRef} type="search" value={query} placeholder="მოძებნე" aria-label={`პროდუქტის ძებნა: ${label}`} autoComplete="off" spellCheck={false}
+    <input ref={inputRef} type="search" value={query} placeholder={t('მოძებნე', 'Search')} aria-label={`${t('პროდუქტის ძებნა', 'Search products')}: ${label}`} autoComplete="off" spellCheck={false}
       onChange={e => onQuery(e.target.value)}
       onKeyDown={e => { if (e.key === 'Escape' && query) onQuery(''); }} />
-    {query && <button type="button" className="nvj-search-clear" aria-label="ძებნის გასუფთავება" onClick={() => { onQuery(''); inputRef.current?.focus({ preventScroll: true }); }}><Cross2Icon /></button>}
+    {query && <button type="button" className="nvj-search-clear" aria-label={t('ძებნის გასუფთავება', 'Clear the search')} onClick={() => { onQuery(''); inputRef.current?.focus({ preventScroll: true }); }}><Cross2Icon /></button>}
   </div>;
 }
 
@@ -145,7 +156,8 @@ function useMenuAim(targetRef, onSelect) {
 /* ---------- Panels ---------- */
 // How many products there are is not said (Tazo's boss, 25 Dec 2026). Only a search counts: how much it found, and where.
 function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
-  const groups = categories(seg, vert);
+  const { t, M } = useMenu();
+  const groups = categories(M, seg, vert);
   const all = groups.flatMap(g => g.cats);
   const [lock, setLock] = useState(0);
   const listRef = useRef(null);
@@ -155,7 +167,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
   const found = searching ? searchCatalog(groups, query) : null;
   const foundCats = found?.flatMap(g => g.cats) ?? [];
   const total = found?.reduce((n, g) => n + g.found, 0) ?? 0;
-  const scope = (SEARCHABLE.find(x => (vert ? x.vert === vert : x.key === seg)) ?? SEGMENTS[0]).label;
+  const scope = (M.SEARCHABLE.find(x => (vert ? x.vert === vert : x.key === seg)) ?? M.SEGMENTS[0]).label;
   const setQuery = value => { onQuery(value); setOnly(-1); };
   const index = lock < all.length ? lock : 0;
   const selected = searching ? only : index;
@@ -166,7 +178,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
   return <div className="nvj-products">
     <div className="nvj-rail">
       <SearchField query={query} onQuery={setQuery} label={scope} />
-      <div className="nvj-cats" role="tablist" aria-orientation="vertical" aria-label="პროდუქტის კატეგორია" onMouseMove={aim.move} onMouseLeave={aim.leave}>
+      <div className="nvj-cats" role="tablist" aria-orientation="vertical" aria-label={t('პროდუქტის კატეგორია', 'Product category')} onMouseMove={aim.move} onMouseLeave={aim.leave}>
         {(found ?? groups).map(g => {
           const from = offset;
           offset += g.cats.length;
@@ -190,7 +202,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
       ? <div className="nvj-list" role="tabpanel" aria-live="polite">
           {total > 0
             ? <div className="nvj-list-body">
-                <p className="nvj-list-head">{total} შედეგი<span>„{query.trim()}“ · {scope}{only >= 0 && <> · <button type="button" className="nvj-link-button" onClick={() => setOnly(-1)}>ყველა კატეგორია</button></>}</span></p>
+                <p className="nvj-list-head">{total} {t('შედეგი', total === 1 ? 'result' : 'results')}<span>{t(`„${query.trim()}“`, `“${query.trim()}”`)} · {scope}{only >= 0 && <> · <button type="button" className="nvj-link-button" onClick={() => setOnly(-1)}>{t('ყველა კატეგორია', 'All categories')}</button></>}</span></p>
                 <div className="nvj-results">
                   {shown.map(c => <section key={c.name} className="nvj-sub">
                     <h3>{c.name} <span>{c.found}</span></h3>
@@ -198,7 +210,7 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
                   </section>)}
                 </div>
               </div>
-            : <NoResults query={query.trim()} scope={scope} others={elsewhere(seg, vert, query)} onPick={onPick} onClear={() => setQuery('')} />}
+            : <NoResults query={query.trim()} scope={scope} others={elsewhere(M, seg, vert, query)} onPick={onPick} onClear={() => setQuery('')} />}
         </div>
       : <div ref={listRef} className="nvj-list" role="tabpanel">
           <div key={cur.name} className="nvj-list-body nvj-list-swap">
@@ -210,19 +222,20 @@ function ProductsPanel({ seg, vert, query, onQuery, onPick, onChoose }) {
               </section>)}
             </div>
           </div>
-          <div className="site-menu-footer nvj-list-footer"><NavigationMenu.Link asChild><Destination className="site-footer-link" href={categoryHref(cur)} onClick={onChoose}>ყველა - {cur.name}<Arrow /></Destination></NavigationMenu.Link></div>
+          <div className="site-menu-footer nvj-list-footer"><NavigationMenu.Link asChild><Destination className="site-footer-link" href={categoryHref(cur)} onClick={onChoose}>{t('ყველა', 'All')} - {cur.name}<Arrow /></Destination></NavigationMenu.Link></div>
         </div>}
   </div>;
 }
 
 /** Mobile drawer: the same scoped search, results as the drawer's own product groups. */
 function MobileResults({ seg, vert, query, onQuery, onPick, onChoose }) {
-  const found = searchCatalog(categories(seg, vert), query).flatMap(g => g.cats).filter(c => c.found);
+  const { t, M } = useMenu();
+  const found = searchCatalog(categories(M, seg, vert), query).flatMap(g => g.cats).filter(c => c.found);
   const total = found.reduce((n, c) => n + c.found, 0);
-  const scope = (SEARCHABLE.find(x => (vert ? x.vert === vert : x.key === seg)) ?? SEGMENTS[0]).label;
-  if (!total) return <div className="nvj-mobile-results" aria-live="polite"><NoResults query={query.trim()} scope={scope} others={elsewhere(seg, vert, query)} onPick={onPick} onClear={() => onQuery('')} /></div>;
+  const scope = (M.SEARCHABLE.find(x => (vert ? x.vert === vert : x.key === seg)) ?? M.SEGMENTS[0]).label;
+  if (!total) return <div className="nvj-mobile-results" aria-live="polite"><NoResults query={query.trim()} scope={scope} others={elsewhere(M, seg, vert, query)} onPick={onPick} onClear={() => onQuery('')} /></div>;
   return <div className="nvj-mobile-results" aria-live="polite">
-    <p className="nvj-list-head">{total} შედეგი<span>{scope}</span></p>
+    <p className="nvj-list-head">{total} {t('შედეგი', total === 1 ? 'result' : 'results')}<span>{scope}</span></p>
     <div className="site-mobile-products">
       {found.map((c, i) => <Group key={c.name} group={{ id: `m-search-${i}`, label: `${c.name} (${c.found})`, links: unique(c.items.map(x => ({ label: <Highlight text={x.name} query={query} />, href: href(x.url) }))) }} onChoose={onChoose} />)}
     </div>
@@ -230,20 +243,22 @@ function MobileResults({ seg, vert, query, onQuery, onPick, onChoose }) {
 }
 
 function NoResults({ query, scope, others, onPick, onClear }) {
+  const { t } = useLang();
   return <div className="nvj-list-body nvj-empty">
-    <p className="nvj-list-head">„{query}“<span>{scope} — ვერ მოიძებნა</span></p>
+    <p className="nvj-list-head">{t(`„${query}“`, `“${query}”`)}<span>{scope} — {t('ვერ მოიძებნა', 'nothing found')}</span></p>
     {others.length > 0
-      ? <><p className="nvj-empty-text">ეს პროდუქტი სხვა სეგმენტებშია:</p>
+      ? <><p className="nvj-empty-text">{t('ეს პროდუქტი სხვა სეგმენტებშია:', 'This product is in other segments:')}</p>
           <ul className="nvj-empty-list">{others.map(x => <li key={x.key}><button type="button" className="site-footer-link" onClick={() => onPick(x)}>{x.label} <span>({x.found})</span><Arrow /></button></li>)}</ul></>
-      : <p className="nvj-empty-text">სცადე სხვა სიტყვა ან დაგვიკავშირდი ვიდეო ბანკით.</p>}
+      : <p className="nvj-empty-text">{t('სცადე სხვა სიტყვა ან დაგვიკავშირდი ვიდეო ბანკით.', 'Try another word or contact us by video banking.')}</p>}
     <div className="nvj-empty-actions">
-      <button type="button" className="site-action site-action-secondary" onClick={onClear}>ძებნის გასუფთავება</button>
-      <Destination className="site-action site-action-secondary" href={videoHref}>ვიდეო ბანკი<Arrow /></Destination>
+      <button type="button" className="site-action site-action-secondary" onClick={onClear}>{t('ძებნის გასუფთავება', 'Clear the search')}</button>
+      <Destination className="site-action site-action-secondary" href={videoHref}>{t('ვიდეო ბანკი')}<Arrow /></Destination>
     </div>
   </div>;
 }
 
 function PackagesPanel({ seg, onChoose }) {
+  const { t, M: { J } } = useMenu();
   const intro = J.intro[seg] ?? J.intro.personal;
   return <div className="site-compact-panel nvj-packs">
     <div className="nvj-pack-grid">
@@ -259,13 +274,20 @@ function PackagesPanel({ seg, onChoose }) {
     </div>
     <aside className="site-compact-aside">
       <span className="nvj-kick">{intro.kick}</span>
-      <p>შეადარე პირობები და აირჩიე შენზე მორგებული პაკეტი.</p>
-      <MenuLink item={{ label: 'პაკეტების შედარება', href: href('/packages') }} desktop onChoose={onChoose} showDetail={false} />
+      <p>{t('შეადარე პირობები და აირჩიე შენზე მორგებული პაკეტი.', 'Compare the terms and choose the package that suits you.')}</p>
+      <MenuLink item={{ label: t('პაკეტების შედარება', 'Compare packages'), href: href('/packages') }} desktop onChoose={onChoose} showDetail={false} />
     </aside>
   </div>;
 }
 
 /* ---------- Header ---------- */
+/** The other language. A page that has both leads to itself, on a phone too; from the rest it is the bank's English site. */
+function Language({ className }) {
+  const { other } = useLang();
+  if (!other) return <Destination href={englishHref} className={className ?? 'site-language nvx-desktop-only'} lang="en" aria-label="English website"><GlobeIcon />EN</Destination>;
+  return <a href={other.href} hrefLang={other.lang} lang={other.lang} className={className ?? 'site-language nvj-language'} aria-label={other.name}><GlobeIcon />{other.short}</a>;
+}
+
 function SegmentLabel({ label }) {
   return <span className="nvj-seg-label" data-label={label} data-latin={/^[A-Za-z]/.test(label) || undefined}>{label}</span>;
 }
@@ -281,6 +303,7 @@ function SegmentItem({ item, home, on, onPick, className, children }) {
 // The six segments sit beside the logo; the four business verticals open from "მეტი" (BOG's "···"), which takes the
 // chosen vertical's name while one is active.
 function Segments({ seg, vert, home, onPick }) {
+  const { t, M: { SEGMENTS, VERTICALS } } = useMenu();
   const [more, setMore] = useState(false);
   const moreRef = useRef(null);
   useEffect(() => {
@@ -292,11 +315,11 @@ function Segments({ seg, vert, home, onPick }) {
     return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
   }, [more]);
   const active = VERTICALS.find(v => seg === 'business' && vert === v.vert);
-  return <nav className="nvx-segments nvj-segments" aria-label="სეგმენტი" data-nvj-keep-open="">
+  return <nav className="nvx-segments nvj-segments" aria-label={t('სეგმენტი', 'Segment')} data-nvj-keep-open="">
     {SEGMENTS.map(item => <SegmentItem key={item.key} item={item} home={home} on={item.key === seg && !vert} onPick={onPick} className="nvx-segment"><SegmentLabel label={item.label} /></SegmentItem>)}
     <div className="nvj-more" ref={moreRef}>
       <button type="button" className="nvx-segment nvj-more-trigger" aria-pressed={Boolean(active)} aria-expanded={more} aria-haspopup="true" onClick={() => setMore(m => !m)}>
-        <SegmentLabel label={active?.label ?? 'მეტი'} /><Chevron />
+        <SegmentLabel label={active?.label ?? t('მეტი', 'More')} /><Chevron />
       </button>
       {more && <ul className="nvj-more-menu">
         {VERTICALS.map(v => <li key={v.key}><button type="button" aria-pressed={v === active} onClick={() => { setMore(false); onPick(v); }}>{v.label}</button></li>)}
@@ -307,21 +330,22 @@ function Segments({ seg, vert, home, onPick }) {
 
 // Yesterday's row: all ten segments in a line, the business verticals after a divider.
 function ClassicSegments({ seg, vert, home, onPick }) {
+  const { t, M: { SEGMENTS, VERTICALS } } = useMenu();
   const tab = item => {
     const on = item.vert ? seg === 'business' && vert === item.vert : item.key === seg && !vert;
     return <SegmentItem key={item.key} item={item} home={home} on={on} onPick={onPick} className="nvx-segment">{item.label}</SegmentItem>;
   };
-  return <nav className="nvx-segments nvj-segments" aria-label="სეგმენტი" data-nvj-keep-open="">
+  return <nav className="nvx-segments nvj-segments" aria-label={t('სეგმენტი', 'Segment')} data-nvj-keep-open="">
     {SEGMENTS.map(tab)}
     <span className="nvj-segment-divider" aria-hidden="true" />
     {VERTICALS.map(tab)}
   </nav>;
 }
 
-function mobileSections(seg, vert) {
-  const products = { id: 'products', label: 'პროდუქტები', kind: 'compact', groups: categories(seg, vert).flatMap(g => g.cats).map((c, i) => ({ id: `m-${i}`, label: c.name, href: categoryHref(c) === '#' ? undefined : categoryHref(c), links: unique(c.subs.flatMap(sb => sb.items).map(x => ({ label: x.name, href: href(x.url) }))) })) };
-  const packages = { id: 'packages', label: 'პაკეტები', kind: 'compact', groups: [{ id: 'm-packs', label: 'პაკეტები', href: href('/packages'), links: J.packs.map(p => ({ label: p.name, href: href(p.url) })) }] };
-  const rest = (J.sections[seg] ?? []).filter(s => s.key !== 'packages').map(s => ({ id: s.key, label: s.title, href: href(s.url) }));
+function mobileSections(M, seg, vert, t) {
+  const products = { id: 'products', label: t('პროდუქტები'), kind: 'compact', groups: categories(M, seg, vert).flatMap(g => g.cats).map((c, i) => ({ id: `m-${i}`, label: c.name, href: categoryHref(c) === '#' ? undefined : categoryHref(c), links: unique(c.subs.flatMap(sb => sb.items).map(x => ({ label: x.name, href: href(x.url) }))) })) };
+  const packages = { id: 'packages', label: t('პაკეტები'), kind: 'compact', groups: [{ id: 'm-packs', label: t('პაკეტები'), href: href('/packages'), links: M.J.packs.map(p => ({ label: p.name, href: href(p.url) })) }] };
+  const rest = (M.J.sections[seg] ?? []).filter(s => s.key !== 'packages').map(s => ({ id: s.key, label: s.title, href: href(s.url) }));
   return [products, packages, ...rest];
 }
 
@@ -336,10 +360,11 @@ const showCurrentChip = row => {
 const MOBILE_MODES = [{ id: 'dropdown', label: 'Dropdown' }, { id: 'slide', label: 'Slide-in' }];
 
 // From the bank's prototype: all ten in a row with their icons, the chosen one a filled pill. Every item has the pill's room, so nothing moves.
-const SEGMENT_ICONS = Object.fromEntries([...J.segments.map(s => [s.k, s.icon]), ...J.verticals.map(v => [`v:${v.k}`, v.icon])]);
+const SEGMENT_ICONS = Object.fromEntries([...MENU.segments.map(s => [s.k, s.icon]), ...MENU.verticals.map(v => [`v:${v.k}`, v.icon])]);
 function PillSegments({ seg, vert, home, onPick }) {
-  return <nav className="nvp-segments" aria-label="სეგმენტი" data-nvj-keep-open="">
-    {[...SEGMENTS, ...VERTICALS].map(item => <SegmentItem key={item.key} item={item} home={home} on={item.vert ? seg === 'business' && vert === item.vert : item.key === seg && !vert} onPick={onPick} className="nvp-segment">
+  const { t, M: { SEARCHABLE } } = useMenu();
+  return <nav className="nvp-segments" aria-label={t('სეგმენტი', 'Segment')} data-nvj-keep-open="">
+    {SEARCHABLE.map(item => <SegmentItem key={item.key} item={item} home={home} on={item.vert ? seg === 'business' && vert === item.vert : item.key === seg && !vert} onPick={onPick} className="nvp-segment">
       <Icon name={SEGMENT_ICONS[item.key]} className="nvp-segment-icon" />{item.label}
     </SegmentItem>)}
   </nav>;
@@ -377,6 +402,7 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
     url.searchParams.set('menu', id);
     window.history.replaceState(null, '', url);
   };
+  const { t, M } = useMenu(), { J, SEGMENTS, SEARCHABLE } = M;
   const pathname = usePathname();
   const home = segmentAt(pathname);
   const [seg, setSeg] = useState(home ?? 'personal');
@@ -385,7 +411,7 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
   const nav = useDesktopNavigationMotion({ openMs: 320, switchMs: 600, closeMs: 260 });
   const sections = J.sections[seg] ?? [];
   const visualIndex = PANEL_IDS.indexOf(nav.visualValue);
-  const current = [...SEGMENTS, ...VERTICALS].find(x => (vert ? x.vert === vert : x.key === seg));
+  const current = SEARCHABLE.find(x => (vert ? x.vert === vert : x.key === seg));
   // Picking a segment shows its products, as in the prototype (desktop only; mobile uses the drawer).
   const pick = item => {
     setSeg(item.vert ? 'business' : item.key);
@@ -408,21 +434,21 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
   const trigger = (id, label) => <NavigationMenu.Trigger className="site-nav-link" data-nav-trigger={id}>{label}<Chevron /></NavigationMenu.Trigger>;
 
   // Below 1200 the internet bank button has no room: a short word in its place, as in BOG's and TBC's phone headers
-  const login = <Destination className="site-action site-action-secondary nvj-login" href={bankHref} aria-label="შესვლა ინტერნეტბანკში">შესვლა</Destination>;
-  const mobileMenu = <span className="nvx-mobile-only"><MobileMenu sections={mobileSections(seg, vert)} onOpen={nav.close} mode={mobileMode} startOpen={openOnLoad} className="nvj-drawer"
+  const login = <Destination className="site-action site-action-secondary nvj-login" href={bankHref} aria-label={t('შესვლა ინტერნეტბანკში', 'Log in to the internet bank')}>{t('შესვლა', 'Log in')}</Destination>;
+  const mobileMenu = <span className="nvx-mobile-only"><MobileMenu sections={mobileSections(M, seg, vert, t)} onOpen={nav.close} mode={mobileMode} startOpen={openOnLoad} className="nvj-drawer"
       toolbar={switchable && !embedded && <nav className="proto-picker nvj-mode-picker" aria-label="მობილური მენიუს ვარიანტი">
         {MOBILE_MODES.map(m => <button key={m.id} type="button" className="proto-picker-item" data-active={m.id === mobileMode ? '' : undefined} aria-pressed={m.id === mobileMode} onClick={() => chooseMode(m.id)}>{m.label}</button>)}
       </nav>}
       intro={<div className="nvj-mobile-intro">
         <SearchField query={query} onQuery={setQuery} label={current?.label ?? SEGMENTS[0].label} />
-        <div ref={showCurrentChip} className="nvx-toggle nvj-toggle" role="group" aria-label="სეგმენტი">
-          {[...SEGMENTS, ...VERTICALS].map(item => <SegmentItem key={item.key} item={item} home={home} on={item === current} onPick={pick} className="nvj-chip">{item.label}</SegmentItem>)}
+        <div ref={showCurrentChip} className="nvx-toggle nvj-toggle" role="group" aria-label={t('სეგმენტი', 'Segment')}>
+          {SEARCHABLE.map(item => <SegmentItem key={item.key} item={item} home={home} on={item === current} onPick={pick} className="nvj-chip">{item.label}</SegmentItem>)}
         </div>
       </div>}
       results={close => (query.trim() ? <MobileResults seg={seg} vert={vert} query={query} onQuery={setQuery} onPick={pick} onChoose={close} /> : null)} /></span>;
-  const sectionFrame = <Frame nav={frameNav} label="მთავარი ნავიგაცია">
+  const sectionFrame = <Frame nav={frameNav} label={t('მთავარი ნავიგაცია', 'Main navigation')}>
     <NavigationMenu.Item value="products" className="site-desktop-item">
-      {trigger('products', 'პროდუქტები')}
+      {trigger('products', t('პროდუქტები'))}
       {panel('products', <ProductsPanel key={`${seg}-${vert}`} seg={seg} vert={vert} query={query} onQuery={setQuery} onPick={pick} onChoose={nav.close} />)}
     </NavigationMenu.Item>
     {sections.map(s => s.key === 'packages'
@@ -440,11 +466,11 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
       <div className="nvj-top">
         <Brand onClick={nav.close} />
         <div className="nvx-row-actions">
-          <Destination className="site-action site-action-secondary nvx-desktop-only" href={videoHref}>ვიდეო ბანკი</Destination>
-          <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>
+          <Destination className="site-action site-action-secondary nvx-desktop-only" href={videoHref}>{t('ვიდეო ბანკი')}</Destination>
+          <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>{t('ინტერნეტბანკი')}</Destination>
           {login}
           <Search onOpen={nav.close} />
-          <Destination href={englishHref} className="site-language nvx-desktop-only" lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
+          <Language />
           {mobileMenu}
         </div>
       </div>
@@ -459,8 +485,8 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
     <div className="nvl-strip-top nvx-desktop-only">
       <div className="nvl-strip-inner">
         <div {...segmentProps}><Segments seg={seg} vert={vert} home={home} onPick={pick} /></div>
-        <Destination className="nvl-strip-link" href={videoHref}>ვიდეო ბანკი</Destination>
-        <Destination className="nvl-strip-link" href={englishHref} lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
+        <Destination className="nvl-strip-link" href={videoHref}>{t('ვიდეო ბანკი')}</Destination>
+        <Language className="nvl-strip-link" />
       </div>
     </div>
     <div className="nvl-strip-row"><div className="site-header-layout">
@@ -470,7 +496,7 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
         <div className="nvx-row-actions">
           {login}
           <Search onOpen={nav.close} />
-          <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>
+          <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>{t('ინტერნეტბანკი')}</Destination>
           {mobileMenu}
         </div>
       </div>
@@ -488,8 +514,8 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
         <div className="nvx-row-actions">
           {login}
           <Search onOpen={nav.close} />
-          <Destination href={englishHref} className="site-language nvx-desktop-only" lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
-          <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>
+          <Language />
+          <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>{t('ინტერნეტბანკი')}</Destination>
           {mobileMenu}
         </div>
       </div>
@@ -499,7 +525,7 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
     <div className="nvj-bar nvx-desktop-only">
       <div className="nvj-bar-inner">
         {sectionFrame}
-        <Destination className="nvj-bar-link" href={videoHref}>ვიდეო ბანკი</Destination>
+        <Destination className="nvj-bar-link" href={videoHref}>{t('ვიდეო ბანკი')}</Destination>
       </div>
     </div>
   </header>;

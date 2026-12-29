@@ -8,27 +8,31 @@ import Button from '../../components/Button';
 import { useNewPhone } from '../../components/phone-version/use-phone-version';
 import Field from '../../components/Field';
 import Select from '../../components/Select';
-import { HOURS, REGIONS, branches, directions } from './branches-data.mjs';
+import { useLang } from '../../components/lang';
+import { HOURS, REGIONS, branches as ALL, directions } from './branches-data.mjs';
 import { useBranchMap } from './use-branch-map';
 import { openText, useTbilisi } from './open-now';
 import s from './branches.module.css';
 
+const DAYS_EN = { 'ორშაბათი–პარასკევი': 'Monday–Friday', 'შაბათი': 'Saturday', 'ორშაბათი–შაბათი': 'Monday–Saturday', 'ყოველდღე': 'Every day' };
 const FEW = 3; // so many on a phone at first, in its new version
 
 function Branch({ b, city, open, onPress, now }) {
-  const { rows } = HOURS[b.hours], state = open && now && openText(b.hours, now);
+  const { t } = useLang(), { rows } = HOURS[b.hours], state = open && now && openText(b.hours, now, t);
   const under = [city && b.city !== b.name && b.city, b.street].filter(Boolean).join(', ') || b.city;
   return <li className={s.item} data-branch={b.id} data-open={open || undefined}>
     <button type="button" aria-expanded={open} onClick={onPress}><b>{b.name}</b><span>{under}</span><i aria-hidden="true" /></button>
     <div className={s.body} inert={!open}><div><div className={s.in}>
-      <dl>{rows.map(([days, hours]) => <div key={days}><dt>{days}</dt><dd>{hours}</dd></div>)}</dl>
+      <dl>{rows.map(([days, hours]) => <div key={days}><dt>{t(days, DAYS_EN[days])}</dt><dd>{hours}</dd></div>)}</dl>
       <p data-now={state?.open || undefined}>{state?.text}</p>
-      <Button variant="secondary" href={directions(b)} target="_blank" rel="noreferrer">გზის ჩვენება</Button>
+      <Button variant="secondary" href={b.directions ?? directions(b)} target="_blank" rel="noreferrer">{t('გზის ჩვენება', 'Get directions')}</Button>
     </div></div></div>
   </li>;
 }
 
-export default function Branches() {
+// `list`, `regions`, `label`, `sign`: /expats has its own few centres, picks by city, and each has the expats' sign on the map
+export default function Branches({ list: branches = ALL, regions = REGIONS, label = 'რეგიონი', sign }) {
+  const { t, lang } = useLang();
   const [region, setRegion] = useState('all');
   const [open, setOpen] = useState([]); // the last one is on the map
   const list = useRef(null), box = useRef(null), later = useRef(0), now = useTbilisi();
@@ -59,16 +63,16 @@ export default function Branches() {
       if (top || over > 0) box.scrollTo({ top: top ? row.offsetTop : Math.min(row.offsetTop, box.scrollTop + over), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }, 320);
   }
-  useBranchMap(box, { shown, active, onPick: fromMap });
+  useBranchMap(box, { shown, active, onPick: fromMap, sign, lang });
   useEffect(() => { list.current.scrollTop = 0; }, [region]);
   useEffect(() => () => clearTimeout(later.current), []);
 
   return <div className={s.frame}>
     <div className={s.side}>
-      <Field label="რეგიონი" className={s.region}><Select value={region} options={REGIONS} onChange={next => { setRegion(next); setOpen([]); setFirst(null); setAll(false); }} /></Field>
+      <Field label={label} className={s.region}><Select value={region} options={regions} onChange={next => { setRegion(next); setOpen([]); setFirst(null); setAll(false); }} /></Field>
       <ul ref={list} className={s.list}>{names.map(b => <Branch key={b.id} b={b} city={region === 'all'} open={open.includes(b.id)} now={now} onPress={() => press(b.id)} />)}</ul>
-      {phone && !all && shown.length > FEW && <Button variant="secondary" className={s.more} onClick={() => setAll(true)}>ყველა ფილიალი ({shown.length})</Button>}
+      {phone && !all && shown.length > FEW && <Button variant="secondary" className={s.more} onClick={() => setAll(true)}>{t('ყველა ფილიალი', 'All branches')} ({shown.length})</Button>}
     </div>
-    <div className={s.map}><div ref={box} className={s.canvas} role="region" aria-label="სერვისცენტრების რუკა" /></div>
+    <div className={s.map}><div ref={box} className={s.canvas} role="region" aria-label={t('სერვისცენტრების რუკა', 'Map of the service centers')} /></div>
   </div>;
 }

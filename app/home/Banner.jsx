@@ -7,6 +7,7 @@
 import { useMemo } from 'react';
 import Button from '../../components/Button';
 import { Caret } from '../../components/icons';
+import { useLang } from '../../components/lang';
 import D from '../promotions/promo-bank.json';
 import { endText, timing, useNow } from '../promotions/promo-card';
 import { BANNER_FIRST } from './banner-first.mjs';
@@ -35,12 +36,12 @@ function Texts({ slides, turn, look, inside }) {
   const box = useWords(turn, look);
   return <div ref={box} className={b.texts}>{slides.map((slide, i) => <div key={slide.id} className={b.text} data-on={i === turn.active || undefined} aria-hidden={i !== turn.active}><Words slide={slide} main={!i && !inside} /></div>)}</div>;
 }
-const More = ({ slide }) => <Button className={b.action} href={slide.href} aria-label={`გაიგე მეტი: ${slide.title}`}>გაიგე მეტი</Button>;
+const More = ({ slide }) => { const { t } = useLang(), more = t('გაიგე მეტი', 'Learn more'); return <Button className={b.action} href={slide.href} aria-label={`${more}: ${slide.title}`}>{more}</Button>; };
 
-const Pair = ({ turn }) => <div className={b.pair}>
-  <button type="button" aria-label="წინა" onClick={e => turn.go(turn.at.current - 1, e.detail === 0)}><Caret back /></button>
-  <button type="button" aria-label="შემდეგი" onClick={e => turn.go(turn.at.current + 1, e.detail === 0)}><Caret /></button>
-</div>;
+const Pair = ({ turn }) => { const { t } = useLang(); return <div className={b.pair}>
+  <button type="button" aria-label={t('წინა', 'Previous')} onClick={e => turn.go(turn.at.current - 1, e.detail === 0)}><Caret back /></button>
+  <button type="button" aria-label={t('შემდეგი', 'Next')} onClick={e => turn.go(turn.at.current + 1, e.detail === 0)}><Caret /></button>
+</div>; };
 // The dot of the promotion in view is a bar that fills up until the next one (useAuto)
 const Dots = ({ slides, turn }) => <div className={b.dots}>{slides.map((slide, i) => <button type="button" key={slide.id} aria-label={`${i + 1}: ${slide.title}`} aria-current={i === turn.active || undefined} onClick={e => turn.go(i, e.detail === 0)}><span>{i === turn.active && <i data-fill="" />}</span></button>)}</div>;
 
@@ -71,6 +72,6 @@ function InPile({ slides, look, ...rest }) {
 
 // On another page it is a section among others (`inside`): its titles are h2, and it has no space of its own above. `link` stands beside the button.
 export default function Banner({ look = BANNER_FIRST.look, slides: list = SLIDES, label = 'შეთავაზებები და პროდუქტები', inside, link }) {
-  const slides = useSlides(list), Look = look === 'pile' ? InPile : InPlace;
-  return <section className={b.banner} data-look={look} aria-roledescription="კარუსელი" data-inside={inside || undefined} aria-label={label}><Look {...{ slides, look, inside, link }} /></section>;
+  const { t } = useLang(), slides = useSlides(list), Look = look === 'pile' ? InPile : InPlace;
+  return <section className={b.banner} data-look={look} aria-roledescription={t('კარუსელი', 'carousel')} data-inside={inside || undefined} aria-label={label}><Look {...{ slides, look, inside, link }} /></section>;
 }

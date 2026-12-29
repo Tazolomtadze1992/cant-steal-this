@@ -62,12 +62,13 @@ export const SEARCH_STARTS = [
   ] },
 ];
 
-export function findSearchResults(query) {
+// `items`: the same in the page's language
+export function findSearchResults(query, items = SEARCH_ITEMS) {
   const term = normaliseSearch(query);
   if (!term) return [];
   const compact = term.replaceAll(' ', '');
   const tokens = term.split(' ');
-  return SEARCH_ITEMS.map((item, index) => {
+  return items.map((item, index) => {
     const labelCompact = item.labelKey.replaceAll(' ', '');
     const aliasCompact = item.aliasKey.replaceAll(' ', '');
     const text = `${item.labelKey} ${item.aliasKey} ${item.detailKey}`;

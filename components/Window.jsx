@@ -10,6 +10,7 @@ import { useRef, useSyncExternalStore } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Drawer } from 'vaul';
 import { Cross } from './icons';
+import { useLang } from './lang';
 import w from './Window.module.css';
 
 const PHONE = '(max-width:640px)';
@@ -20,7 +21,7 @@ const keepOpen = e => { if (e.detail?.originalEvent?.target?.closest?.('.dialkit
 
 export default function Window({ open, onClose, title, wide, foot, children }) {
   const K = usePhone() ? Drawer : Dialog;
-  const next = useRef(null), from = useRef(null);
+  const { t } = useLang(), next = useRef(null), from = useRef(null);
   const leave = id => { next.current = id; onClose(); };
   function closed(event) {
     const section = next.current && document.getElementById(next.current);
@@ -37,7 +38,7 @@ export default function Window({ open, onClose, title, wide, foot, children }) {
         <div className={w.scroll}>
           <div className={w.head}>
             <K.Title className={w.title}>{title}</K.Title>
-            <K.Close className={w.close} aria-label="დახურვა"><Cross size={18} /></K.Close>
+            <K.Close className={w.close} aria-label={t('დახურვა', 'Close')}><Cross size={18} /></K.Close>
           </div>
           {children}
         </div>

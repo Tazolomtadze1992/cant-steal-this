@@ -1,11 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import { useLang } from './lang';
 import styles from './AppBanner.module.css';
 
 /* The MyCredo download banner. The homepage uses the defaults; other pages can
    pass their own heading and drop the design-review switch. */
 export default function AppShowcase({ id = 'mycredo', title = 'ყველა შენი საბანკო საქმე ერთ სივრცეში'.toUpperCase(), className = 'section-container', switchable = true }) {
+  const { t } = useLang();
   const [storeDownloads, setStoreDownloads] = useState(true);
   const [instantSwitch, setInstantSwitch] = useState(false);
   return <section className={`${className} ${styles.section}`} id={id} aria-labelledby={`${id}-title`} data-download-variant={storeDownloads ? 'stores' : 'button'}>
@@ -14,17 +16,17 @@ export default function AppShowcase({ id = 'mycredo', title = 'ყველა �
     </button>}
     <img className={styles.background} src="/assets/mycredo/app-banner/blue-fold-v1.webp" width="1998" height="787" alt="" loading="lazy" draggable={false} />
     <div className={styles.copy}>
-      <h2 id={`${id}-title`}>{title}</h2>
+      <h2 id={`${id}-title`}>{t(title)}</h2>
       <div id={`${id}-download-options`}>
         {storeDownloads ? <div className={styles.downloads}>
-        <a className={styles.qr} href="https://onelink.to/mycredo" target="_blank" rel="noopener noreferrer" aria-label="დაასკანერე QR კოდი MyCredo-ს გადმოსაწერად" title="დაასკანერე MyCredo-ს გადმოსაწერად">
-          <img src="/assets/mycredo/app-banner/mycredo-download-qr.svg" width="99" height="99" alt="MyCredo-ს გადმოსაწერი QR კოდი" loading="lazy" />
+        <a className={styles.qr} href="https://onelink.to/mycredo" target="_blank" rel="noopener noreferrer" aria-label={t('დაასკანერე QR კოდი MyCredo-ს გადმოსაწერად', 'Scan the QR code to download MyCredo')} title={t('დაასკანერე MyCredo-ს გადმოსაწერად', 'Scan to download MyCredo')}>
+          <img src="/assets/mycredo/app-banner/mycredo-download-qr.svg" width="99" height="99" alt={t('MyCredo-ს გადმოსაწერი QR კოდი', 'QR code to download MyCredo')} loading="lazy" />
         </a>
         <div className={styles.storeLinks}>
-          <a className={styles.storeLink} href="https://apps.apple.com/app/mycredo-mobile-banking/id1535238816" target="_blank" rel="noopener noreferrer" aria-label="გადმოწერე MyCredo App Store-დან">
+          <a className={styles.storeLink} href="https://apps.apple.com/app/mycredo-mobile-banking/id1535238816" target="_blank" rel="noopener noreferrer" aria-label={t('გადმოწერე MyCredo App Store-დან', 'Download MyCredo from the App Store')}>
             <img className={styles.appleBadge} src="/assets/mycredo/app-banner/app-store-badge.svg" width="126" height="42" alt="Download on the App Store" loading="lazy" />
           </a>
-          <a className={styles.storeLink} href="https://play.google.com/store/apps/details?id=ge.qwerty.credo" target="_blank" rel="noopener noreferrer" aria-label="გადმოწერე MyCredo Google Play-დან">
+          <a className={styles.storeLink} href="https://play.google.com/store/apps/details?id=ge.qwerty.credo" target="_blank" rel="noopener noreferrer" aria-label={t('გადმოწერე MyCredo Google Play-დან', 'Download MyCredo from Google Play')}>
             <img className={styles.googleBadge} src="/assets/mycredo/app-banner/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" loading="lazy" />
           </a>
         </div>

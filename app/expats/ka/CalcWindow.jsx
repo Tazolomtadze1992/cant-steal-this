@@ -1,33 +1,29 @@
-"use client";
+'use client';
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+// The loan and deposit calculator in the site's window (components/Window.jsx): an amount, a currency and a term, and the answer in rows.
+import { useId, useLayoutEffect, useRef, useState } from 'react';
+import Button from '../../../components/Button';
+import Field, { FieldBox } from '../../../components/Field';
+import LoanAnswer, { CalcAnswer } from '../../../components/LoanAnswer';
+import { useLang } from '../../../components/lang';
+import { RadioSwitch } from '../../../components/Switch';
+import Window from '../../../components/Window';
+import { money, percent } from './format.mjs';
+import w from './calc-window.module.css';
 
-import LoanAnswer, { CalcAnswer } from "../../../components/LoanAnswer";
-import { RadioSwitch } from "../../../components/Switch";
-import { money, percent } from "./ProductCalculator";
-import Button from "../../../components/Button";
-import w from "./CalcWindow.module.css";
-
-/* The loan and deposit calculator in a window, after Credo-website's /emigrants (components/Window.jsx and
-   app/emigrants/sections/Calculators.jsx): centred on a large screen, a sheet from the bottom on a phone. The title and
-   the cross on top, an amount, a currency and a term to pick, the answer and its facts in rows, and one
-   button at the foot. Built on the browser's own <dialog>: it keeps the focus inside, closes on Esc, and gives it back. */
-
-const SYMBOL = { GEL: "₾", USD: "$", EUR: "€", GBP: "£" };
+const SYMBOL = { GEL: '₾', USD: '$', EUR: '€', GBP: '£' };
 const DEPOSIT_TERMS = [3, 6, 12, 24, 36];
 
-/* Four loan terms in whole years, spread over the loan's range (60 months → 1 · 3 · 4 · 5 წელი) */
+// Four loan terms in whole years, spread over the loan's range (60 months → 1 · 3 · 4 · 5 წელი)
 function loanTerms({ termMin, termMax }) {
-  const years = [1, 2, 3, 4].map((k) => Math.max(termMin, Math.round((termMax * k) / 4 / 12) * 12));
-  return [...new Set(years)].filter((m) => m >= termMin && m <= termMax);
+  const years = [1, 2, 3, 4].map(k => Math.max(termMin, Math.round((termMax * k) / 4 / 12) * 12));
+  return [...new Set(years)].filter(m => m >= termMin && m <= termMax);
 }
+const termLabel = (months, t) => months % 12 === 0 ? t(`${months / 12} წელი`, `${months / 12} ${months === 12 ? 'year' : 'years'}`) : t(`${months} თვე`, `${months} months`);
 
-export const termLabel = (months) => (months % 12 === 0 ? `${months / 12} წელი` : `${months} თვე`);
-
-/* Whole money, grouped while typing (60 000). The caret stays after the digit it was on. */
+// Whole money, grouped while typing (60 000). The caret stays after the digit it was on.
 export function Amount({ label, symbol, value, onChange }) {
-  const input = useRef(null);
-  const caret = useRef(null);
+  const { lang } = useLang(), input = useRef(null), caret = useRef(null);
   useLayoutEffect(() => {
     if (caret.current == null || !input.current) return;
     const text = input.current.value;
@@ -36,141 +32,59 @@ export function Amount({ label, symbol, value, onChange }) {
     input.current.setSelectionRange(at, at);
     caret.current = null;
   });
-  return (
-    <label className={w.field}>
-      <span className={w.label}>{label}</span>
-      <span className={w.box}>
-        <input
-          ref={input}
-          inputMode="numeric"
-          autoComplete="off"
-          value={value ? money(value) : ""}
-          placeholder="0"
-          onChange={(e) => {
-            const { value: text, selectionStart } = e.target;
-            caret.current = text.slice(0, selectionStart ?? text.length).replace(/\D/g, "").length;
-            onChange(Number(text.replace(/[.,]\d{1,2}$/, "").replace(/\D/g, "").slice(0, 8)));
-          }}
-        />
-        <span aria-hidden="true">{symbol}</span>
-      </span>
-    </label>
-  );
+  return <Field label={label}><FieldBox large after={symbol}>
+    <input ref={input} inputMode="numeric" autoComplete="off" value={value ? money(value, 0, lang) : ''} placeholder="0" onChange={e => {
+      const { value: text, selectionStart } = e.target;
+      caret.current = text.slice(0, selectionStart ?? text.length).replace(/\D/g, '').length;
+      // a pasted sum may have cents; in English a comma only parts the thousands
+      onChange(Number(text.replace(lang === 'en' ? /\.\d{0,2}$/ : /[.,]\d{1,2}$/, '').replace(/\D/g, '').slice(0, 8)));
+    }} />
+  </FieldBox></Field>;
 }
 
-/* One of a few answers: our switch for forms */
-export function Pick({ label, options, value, onChange }) {
-  const name = useId();
-  return (
-    <div className={w.field}>
-      <span className={w.label} id={`${name}-label`}>
-        {label}
-      </span>
-      <div role="radiogroup" aria-labelledby={`${name}-label`}>
-        <RadioSwitch wide name={name} options={options} value={value} onChange={onChange} />
-      </div>
-    </div>
-  );
+function Pick({ label, options, value, onChange }) {
+  const id = useId();
+  return <Field as="div" role="radiogroup" labelId={id} aria-labelledby={id} label={label}><RadioSwitch wide name={`${id}pick`} options={options} value={value} onChange={onChange} /></Field>;
 }
-
-const currencyOptions = (codes) => codes.map((c) => ({ id: c, label: `${SYMBOL[c] ?? ""} ${c}`.trim() }));
+const Currency = ({ codes, ...rest }) => { const { t } = useLang(); return codes.length > 1 && <Pick label={t('ვალუტა', 'Currency')} options={codes.map(c => ({ id: c, label: `${SYMBOL[c]} ${c}` }))} {...rest} />; };
+const Term = ({ terms, ...rest }) => { const { t } = useLang(); return <Pick label={t('ვადა', 'Term')} options={terms.map(m => ({ id: m, label: termLabel(m, t) }))} {...rest} />; };
 
 function Loan({ product }) {
-  const terms = loanTerms(product);
+  const { t, lang } = useLang(), terms = loanTerms(product);
   const [amount, setAmount] = useState(Math.round((product.min + product.max) / 4 / 1000) * 1000 || product.min);
   const [currency, setCurrency] = useState(product.currencies[0]);
   const [months, setMonths] = useState(terms[Math.min(1, terms.length - 1)]);
-  const symbol = SYMBOL[currency] ?? currency;
-  const monthly = product.nominal / 12;
-  const payment = amount ? (amount * monthly) / (1 - (1 + monthly) ** -months) : 0;
-  return (
-    <>
-      <div className={w.ask}>
-        <Amount label="სესხის თანხა" symbol={symbol} value={amount} onChange={setAmount} />
-        {product.currencies.length > 1 && <Pick label="ვალუტა" options={currencyOptions(product.currencies)} value={currency} onChange={setCurrency} />}
-        <Pick label="ვადა" options={terms.map((m) => ({ id: m, label: termLabel(m) }))} value={months} onChange={setMonths} />
-      </div>
-      <LoanAnswer className={w.facts} payment={money(payment, 2)} symbol={symbol} rate={percent(product.nominal)} effective={percent(product.effective)} />
-    </>
-  );
+  const monthly = product.nominal / 12, payment = amount ? (amount * monthly) / (1 - (1 + monthly) ** -months) : 0;
+  return <>
+    <div className={w.ask}><Amount label={t('სესხის თანხა', 'Loan amount')} symbol={SYMBOL[currency]} value={amount} onChange={setAmount} /><Currency codes={product.currencies} value={currency} onChange={setCurrency} /><Term terms={terms} value={months} onChange={setMonths} /></div>
+    <LoanAnswer className={w.facts} payment={money(payment, 2, lang)} symbol={SYMBOL[currency]} rate={percent(product.nominal, lang)} effective={percent(product.effective, lang)} />
+  </>;
 }
 
 function Deposit({ product }) {
-  const terms = DEPOSIT_TERMS.filter((m) => m >= product.termMin && m <= product.termMax);
+  const { t, lang } = useLang(), terms = DEPOSIT_TERMS.filter(m => m >= product.termMin && m <= product.termMax);
   const [amount, setAmount] = useState(Math.max(product.min, 10000));
   const [currency, setCurrency] = useState(product.currencies[0]);
   const [months, setMonths] = useState(terms.includes(12) ? 12 : terms[0]);
-  const symbol = SYMBOL[currency] ?? currency;
-  const interest = (amount * product.rate * months) / 12;
-  return (
-    <>
-      <div className={w.ask}>
-        <Amount label="ანაბრის თანხა" symbol={symbol} value={amount} onChange={setAmount} />
-        {product.currencies.length > 1 && <Pick label="ვალუტა" options={currencyOptions(product.currencies)} value={currency} onChange={setCurrency} />}
-        <Pick label="ვადა" options={terms.map((m) => ({ id: m, label: termLabel(m) }))} value={months} onChange={setMonths} />
-      </div>
-      <CalcAnswer
-        className={w.facts}
-        symbol={symbol}
-        rows={[
-          ["სარგებელი", money(interest, 2)],
-          ["საორიენტაციო განაკვეთი", percent(product.rate)],
-          ["საშუალოდ თვეში", `${money(interest / months, 2)} ${symbol}`],
-          ["ვადის ბოლოს მიიღებ", `${money(amount + interest, 2)} ${symbol}`],
-        ]}
-      />
-    </>
-  );
+  const symbol = SYMBOL[currency], interest = (amount * product.rate * months) / 12;
+  return <>
+    <div className={w.ask}><Amount label={t('ანაბრის თანხა', 'Deposit amount')} symbol={symbol} value={amount} onChange={setAmount} /><Currency codes={product.currencies} value={currency} onChange={setCurrency} /><Term terms={terms} value={months} onChange={setMonths} /></div>
+    <CalcAnswer className={w.facts} symbol={symbol} rows={[
+      [t('სარგებელი', 'Interest'), money(interest, 2, lang)], [t('საორიენტაციო განაკვეთი', 'Indicative rate'), percent(product.rate, lang)],
+      [t('საშუალოდ თვეში', 'Average per month'), `${money(interest / months, 2, lang)} ${symbol}`], [t('ვადის ბოლოს მიიღებ', 'You get at the end of the term'), `${money(amount + interest, 2, lang)} ${symbol}`],
+    ]} />
+  </>;
 }
 
-const ACTION = { loan: "შეავსე განაცხადი", deposit: "გახსენი ანაბარი" };
+const ACTION = { loan: ['შეავსე განაცხადი', 'Apply now'], deposit: ['გახსენი ანაბარი', 'Open a deposit'] };
 
-/* `target` opens the window for that product; `at` starts each opening fresh */
+// `target` opens the window for that product; `at` starts each opening fresh. The last one stays drawn while the window closes.
 export default function CalcWindow({ target, onClose }) {
-  const dialog = useRef(null);
-  const titleId = useId();
-
-  useEffect(() => {
-    const el = dialog.current;
-    if (!el) return;
-    if (target && !el.open) el.showModal();
-    if (!target && el.open) el.close();
-  }, [target]);
-
-  return (
-    <dialog
-      ref={dialog}
-      className={w.window}
-      aria-labelledby={titleId}
-      onClose={onClose}
-      onClick={(e) => {
-        // a click on the dim backdrop, outside the window's box, closes it
-        if (e.target === e.currentTarget) {
-          const r = e.currentTarget.getBoundingClientRect();
-          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
-        }
-      }}
-    >
-      {target && (
-        <>
-          <div className={w.scroll}>
-            <div className={w.head}>
-              <h2 id={titleId} className={w.title}>
-                {target.product.title}
-              </h2>
-              <button type="button" className={w.close} aria-label="დახურვა" onClick={() => dialog.current?.close()}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
-              </button>
-            </div>
-            {target.kind === "loan" ? <Loan key={target.at} product={target.product} /> : <Deposit key={target.at} product={target.product} />}
-          </div>
-          <div className={w.foot}>
-            <Button href="#banker" onClick={() => dialog.current?.close()}>{ACTION[target.kind]}</Button>
-          </div>
-        </>
-      )}
-    </dialog>
-  );
+  const { t } = useLang();
+  const [last, setLast] = useState(null);
+  if (target && target !== last) setLast(target);
+  const shown = target ?? last;
+  return <Window open={Boolean(target)} onClose={onClose} title={shown?.product.title} foot={leave => <Button onClick={() => leave('banker')}>{shown && t(...ACTION[shown.kind])}</Button>}>
+    {shown && (shown.kind === 'loan' ? <Loan key={shown.at} product={shown.product} /> : <Deposit key={shown.at} product={shown.product} />)}
+  </Window>;
 }

@@ -1,202 +1,18 @@
-/* 2 · Open an account, from Credo-website's app/expats/video/video.module.css (variant A, "interface") and the
-   expat card of app/expats/offers/offers.module.css. Resting styles are each animation's final frame; animations
-   only play from the start under [data-play] (on screen, motion allowed). */
-
-.section {
-  padding: 80px var(--page-inline-padding) 0;
-  scroll-margin-top: 24px;
-}
-
-.section :is(ul, ol, h2, h3, p) {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* ───── the copy ───── */
-
-.agWrap {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-64);
-  align-items: start;
-}
-
-.agCopy {
-  padding-top: 28px;
-}
-
-/* two-tone heading: the claim in ink, the qualifier quiet */
-.section .heading h2 {
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.heading h2 span {
-  display: block;
-  color: var(--sub);
-}
-
-.section .heading p {
-  max-width: 460px;
-  margin-top: var(--space-16);
-  color: var(--sub);
-  text-wrap: pretty;
-}
-
-.ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-12);
-  margin-top: var(--space-32);
-}
-
-.stepBtn:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: 3px;
-}
-
-/* the step list: icon and short title; the active one in a tinted pill with its text under it */
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: var(--space-48) !important;
-}
-
-.stepBtn {
-  font: var(--type-strong);
-  letter-spacing: var(--type-strong-track);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  margin-left: -12px;
-  padding: 6px 14px 6px 12px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--sub);
-  text-align: left;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-.steps li[data-active] .stepBtn {
-  background: var(--color-picked);
-  color: var(--color-picked-text);
-}
-
-.stepBody {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 450ms var(--ease);
-}
-
-.steps li[data-active] .stepBody {
-  grid-template-rows: 1fr;
-}
-
-.stepBody > div {
-  overflow: hidden;
-}
-
-.section .stepBody p {
-  font: var(--type-text);
-  letter-spacing: var(--type-text-track);
-  position: relative;
-  max-width: 400px;
-  margin: 10px 0 16px 7px;
-  padding-left: 22px;
-  color: var(--sub);
-  opacity: 0;
-  transition: opacity 250ms ease;
-}
-
-.steps li[data-active] .stepBody p {
-  opacity: 1;
-  transition-delay: 150ms;
-}
-
-.stepBody p::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 0;
-  width: 1.5px;
-  background: var(--color-line);
-}
-
-.stepBody b {
-  font-weight: var(--type-strong-weight);
-  color: var(--ink);
-}
-
-/* the timer: a thin rule that fills; its animation end moves to the next step */
-.timer {
-  position: absolute;
-  z-index: 1;
-  top: 2px;
-  bottom: 2px;
-  left: 0;
-  width: 1.5px;
-  overflow: hidden;
-}
-
-.timer > i {
-  position: absolute;
-  inset: 0;
-  background: var(--exp-coral);
-  transform-origin: top;
-  scale: 1 0;
-  animation: fillY linear both;
-}
-
-/* ───── the stage and its dialog: the original animation, with its own colours, font and sizes; the design system stays out of it ───── */
-
-.agStage {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: 660px;
-  padding: 56px 24px;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #f3f5f6;
-  --ink: #223946;
-  --sub: #71808a;
-  --faint: #a3b1b9;
-  --exp-blue: #006393;
-  --exp-coral: #d94828;
-  --navy: #023042;
-  --ease: cubic-bezier(0.19, 1, 0.22, 1);
-  --font-family: Inter, Georgian, "Noto Sans Georgian", "Helvetica Neue", Arial, sans-serif;
-  color: var(--ink);
-  font-family: var(--font-family);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: normal;
-  letter-spacing: normal;
-  font-feature-settings: "cv11";
-}
-
-.cubes {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
+/* The dialog in the picture of OpenAccount.jsx; the block around it is ../../emigrants/steps/steps-section.module.css. Resting styles are each
+   animation's final frame; they play from the start only under [data-play] (on screen, motion allowed) and hold under [data-held]. */
+.stage.stage{display:grid;place-items:center;min-height:620px;padding:56px var(--space-24);--ink:var(--color-text);--sub:var(--color-text-secondary);--exp-blue:var(--blue-500);--ease:var(--ease-out);color:var(--ink);font-size:16px;line-height:normal}
+:where(.stage) :is(h3,p,ul){margin:0;padding:0;list-style:none}
+/* the dialog is an example, not a form: the arrows in it take the brand's two colours */
+.agentArrows path[data-arrow="coral"],.cardArrows path[data-arrow="coral"]{fill:var(--coral-site)}
+.agentArrows path[data-arrow="blue"]{fill:var(--blue-500)}
 
 .modal {
   position: relative;
   width: min(100%, 420px);
   overflow: hidden;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04), 0 30px 60px -30px rgb(2 48 66 / 0.3);
+  border-radius: var(--radius-tile);
+  background: var(--color-raised);
+  box-shadow: var(--shadow-border), 0 30px 60px -30px rgb(2 48 66 / .3);
   transition: height 500ms var(--ease);
 }
 
@@ -214,7 +30,7 @@
 .modalInner[data-play] > :nth-child(n + 5) { animation-delay: 240ms; }
 .modalInner[data-play] > [style] { animation-delay: var(--d); }
 
-.section .mHead h3 {
+.mHead h3 {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
@@ -222,14 +38,14 @@
   color: var(--ink);
 }
 
-.section .mHead p {
+.mHead p {
   margin-top: 3px;
   font-size: 13px;
   line-height: 1.45;
   color: var(--sub);
 }
 
-.section .mLabel {
+.mLabel {
   margin: 18px 0 8px;
   font-size: 12px;
   font-weight: 600;
@@ -269,7 +85,7 @@
 }
 
 .tile[data-pick] {
-  background: rgb(0 99 147 / 0.04);
+  background: var(--blue-50);
   box-shadow: inset 0 0 0 1.5px var(--exp-blue);
 }
 
@@ -361,7 +177,7 @@
   color: var(--sub);
 }
 
-.section .zone b {
+.zone b {
   font-weight: 500;
   color: var(--ink);
 }
@@ -373,7 +189,7 @@
   place-items: center;
   height: 36px;
   padding: 0 16px;
-  border-radius: 9px;
+  border-radius: var(--radius-pill);
   background: var(--exp-blue);
   color: #fff;
   font-size: 13px;
@@ -486,7 +302,7 @@
   margin-top: 16px;
   overflow: hidden;
   border-radius: 12px;
-  background: radial-gradient(70% 70% at 50% 40%, #fff, #eef3f6);
+  background: radial-gradient(70% 70% at 50% 40%, #fff, var(--color-surface));
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
 }
 
@@ -522,7 +338,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #e5484d;
+  background: var(--coral-site);
 }
 
 [data-play] .rec i {
@@ -573,7 +389,7 @@
   position: absolute;
   top: 2px;
   left: 0;
-  color: #1b8a5e;
+  color: var(--color-up);
 }
 
 .spin {
@@ -608,8 +424,8 @@
   height: 40px;
   margin-bottom: 12px;
   border-radius: 50%;
-  background: rgb(31 157 107 / 0.12);
-  color: #1b8a5e;
+  background: oklch(0.95 0.03 159);
+  color: var(--color-up);
 }
 
 [data-play] .badge path {
@@ -625,7 +441,7 @@
   margin-top: 18px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #f4f7f9;
+  background: var(--color-surface);
 }
 
 .iban small {
@@ -636,7 +452,7 @@
 .iban span {
   grid-column: 1;
   overflow: hidden;
-  font-family: Inter, var(--font-family);
+  font-family: Inter, var(--font-ui);
   font-size: 13px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -674,7 +490,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #eef3f6;
+  background: var(--color-surface);
   font-size: 11px;
   font-style: normal;
 }
@@ -717,7 +533,7 @@
   padding: 7% 7.5%;
   overflow: hidden;
   border-radius: clamp(8px, 5.5cqi, 22px);
-  background: radial-gradient(120% 90% at 0% 0%, #0a7fb5, transparent 60%), linear-gradient(135deg, #006393, #023b55 70%);
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 14px 28px -16px rgb(2 30 44 / 0.55);
   color: #fff;
   text-align: left;
@@ -775,7 +591,7 @@
 }
 
 .cardExp path {
-  fill: #ff8f7f;
+  fill: var(--coral-300);
 }
 
 .cardChip {
@@ -823,70 +639,13 @@
 @keyframes unpickPlain { from { background: transparent; color: var(--ink); } }
 @keyframes unpickSmall { from { color: var(--sub); } }
 @keyframes unpickSlot { from { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.09); } }
-@keyframes untick { from { background: transparent; box-shadow: inset 0 0 0 1.5px #c3d0d7; color: transparent; } }
+@keyframes untick { from { background: transparent; box-shadow: inset 0 0 0 1.5px var(--gray-300); color: transparent; } }
 @keyframes focusRing {
   0%, 100% { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1); }
-  12%, 88% { box-shadow: inset 0 0 0 1.5px var(--exp-blue), 0 0 0 3px rgb(0 99 147 / 0.12); }
+  12%, 88% { box-shadow: inset 0 0 0 1.5px var(--exp-blue), 0 0 0 3px var(--blue-100); }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .stepBtn:hover {
-    color: var(--ink);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .agWrap * {
-    animation: none !important;
-  }
-
-  .modal,
-  .stepBody,
-  .stepBody p {
-    transition-property: opacity;
-    transition-duration: 200ms;
-  }
-}
-
-@media (max-width: 1100px) {
-  .agWrap {
-    gap: 40px;
-  }
-}
-
-@media (max-width: 960px) {
-  .agWrap {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .agCopy {
-    padding-top: 0;
-  }
-
-  .agStage {
-    min-height: 600px;
-  }
-}
-
-@media (max-width: 640px) {
-  .ctas > * {
-    flex: 1 1 100%;
-  }
-
-  .steps {
-    margin-top: 32px !important;
-  }
-
-  .agStage {
-    min-height: 0;
-    padding: 40px 12px;
-    border-radius: 20px;
-  }
-
-  .modalInner {
-    padding: 18px;
-  }
-}
-
-/* The new phone version: the picked step's pill starts where everything else does */
-@media(max-width:640px){:global(html[data-phone=new]) .stepBtn{margin-left:0}}
+.modalInner[data-held],.modalInner[data-held] *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.stage *{animation:none!important}.modal{transition:none}}
+/* The same height for all four, so the page under it never jumps */
+@media(max-width:640px){.stage.stage{height:560px;min-height:0;padding:var(--space-40) var(--space-8) var(--space-12)}.modalInner{padding:var(--space-16)}}

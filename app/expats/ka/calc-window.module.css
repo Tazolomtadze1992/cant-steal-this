@@ -1,0 +1,3 @@
+/* CalcWindow.jsx: what you type and pick, close together, then the answer */
+.ask{display:grid;gap:var(--space-16)}
+.facts{margin-top:var(--space-32)}

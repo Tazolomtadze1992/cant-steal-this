@@ -30,8 +30,19 @@ function show(map, lib, list, now) {
   map.fitBounds(box, { padding: map.getContainer().clientWidth < 500 ? 36 : 64, maxZoom: 13, duration: now || calm() ? 0 : 1200 });
 }
 
-export function useBranchMap(box, { shown, active, onPick }) {
+// A place with a picture of its own, on a short stem: a real button, so the keyboard reaches it too
+function signPin(b, sign, press) {
+  const el = document.createElement('button'), head = document.createElement('span'), img = document.createElement('img');
+  el.type = 'button'; el.className = s.sign; el.setAttribute('aria-label', `${b.name}, ${b.city}`);
+  img.src = sign; img.alt = ''; head.append(img); el.append(head);
+  el.addEventListener('click', e => { e.stopPropagation(); press(b.id); });
+  return el;
+}
+
+// `sign`: a picture for every centre (/expats). They stand apart, without the numbers, so it is for a short list.
+export function useBranchMap(box, { shown, active, onPick, sign, lang = 'ka' }) {
   const [api, setApi] = useState(null), pick = useRef(onPick), first = useRef(shown), drawn = useRef(null);
+  const signs = useRef({});
   useEffect(() => { pick.current = onPick; });
 
   useEffect(() => {
@@ -40,22 +51,22 @@ export function useBranchMap(box, { shown, active, onPick }) {
       if (!entry.isIntersecting) return;
       near.disconnect();
       try {
-        const made = await createMap(box.current, { theme: 'gray', lang: 'ka', locale: WORDS, center: [43.6, 42.1], zoom: 6 });
+        const made = await createMap(box.current, { theme: 'gray', ...(lang === 'ka' && { lang, locale: WORDS }), center: [43.6, 42.1], zoom: 6 });
         map = made.map;
         if (gone) return map.remove();
         const start = () => {
           if (gone) return;
           if (innerWidth <= 760) box.current.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
-          addPins(map, first.current);
+          if (!sign) addPins(map, first.current);
           show(map, made.lib, first.current, true);
           // a finger needs more room than the dot has
-          map.on('click', ({ point }) => {
+          if (!sign) map.on('click', ({ point }) => {
             const hit = map.queryRenderedFeatures([[point.x - 10, point.y - 10], [point.x + 10, point.y + 10]], { layers: ['groups', 'pins'] })[0];
             if (!hit) return;
             if (hit.properties.id) return pick.current(hit.properties.id);
             map.getSource('branches').getClusterExpansionZoom(hit.properties.cluster_id).then(zoom => map.easeTo({ center: hit.geometry.coordinates, zoom: zoom + .4, duration: calm() ? 0 : 600 }));
           });
-          for (const layer of ['groups', 'pins']) {
+          if (!sign) for (const layer of ['groups', 'pins']) {
             map.on('mouseenter', layer, () => { map.getCanvas().style.cursor = 'pointer'; });
             map.on('mouseleave', layer, () => { map.getCanvas().style.cursor = ''; });
           }
@@ -66,7 +77,7 @@ export function useBranchMap(box, { shown, active, onPick }) {
     }, { rootMargin: '400px' });
     near.observe(box.current);
     return () => { gone = true; near.disconnect(); map?.remove(); drawn.current = null; setApi(null); };
-  }, [box]);
+  }, [box, sign, lang]);
 
   // Another region
   const key = shown.map(b => b.id).join();
@@ -75,20 +86,35 @@ export function useBranchMap(box, { shown, active, onPick }) {
     const start = drawn.current === null && shown === first.current; // the map has just drawn these
     drawn.current = key;
     if (start) return;
-    api.map.getSource('branches').setData(points(shown));
+    if (!sign) api.map.getSource('branches').setData(points(shown));
     show(api.map, api.lib, shown);
   }, [api, key]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!api || !sign) return;
+    const made = shown.map(b => [b.id, new api.lib.Marker({ element: signPin(b, sign, id => pick.current(id)), anchor: 'bottom' }).setLngLat(at(b)).addTo(api.map)]);
+    signs.current = Object.fromEntries(made);
+    return () => { made.forEach(([, pin]) => pin.remove()); signs.current = {}; };
+  }, [api, key, sign]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The open one has the bank's sign in place of its dot
   useEffect(() => {
     const b = api && shown.find(x => x.id === active);
     if (!b) return;
-    const el = document.createElement('div');
-    el.className = s.pin;
-    el.innerHTML = '<img src="/assets/savings/credo-emblem-v5.svg" alt="">';
-    const pin = new api.lib.Marker({ element: el, anchor: 'center' }).setLngLat(at(b)).addTo(api.map);
+    let away;
+    if (sign) {
+      const el = signs.current[b.id].getElement();
+      el.dataset.active = '';
+      away = () => { delete el.dataset.active; };
+    } else {
+      const el = document.createElement('div');
+      el.className = s.pin;
+      el.innerHTML = '<img src="/assets/savings/credo-emblem-v5.svg" alt="">';
+      const pin = new api.lib.Marker({ element: el, anchor: 'center' }).setLngLat(at(b)).addTo(api.map);
+      away = () => pin.remove();
+    }
     const to = { center: at(b), zoom: Math.max(15, api.map.getZoom()) };
     if (calm()) api.map.jumpTo(to); else api.map.flyTo({ ...to, duration: 1400, curve: 1.5 });
-    return () => pin.remove();
+    return away;
   }, [api, active]); // eslint-disable-line react-hooks/exhaustive-deps
 }

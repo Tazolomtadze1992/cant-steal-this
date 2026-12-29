@@ -35,6 +35,18 @@
 .pin{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--color-raised);box-shadow:var(--shadow-border),0 8px 20px -8px oklch(0 0 0 / .35);pointer-events:none}
 .pin img{width:26px;height:26px}
 
+/* a centre's own picture in a white ring on a short stem (/expats: the carpet) */
+.sign{width:36px;height:46px;padding:0;background:none}
+.sign::after{content:'';position:absolute;left:50%;bottom:0;width:2px;height:10px;margin-left:-1px;border-radius:2px;background:var(--color-text)}
+.sign span{position:absolute;z-index:1;top:0;left:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--color-raised);box-shadow:var(--shadow-border),0 8px 18px -6px oklch(.33 .061 232/.5);transform-origin:50% 130%;transition:scale 300ms var(--ease-out),box-shadow 200ms ease}
+.sign img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.sign:focus-visible{outline:none}
+.sign:focus-visible span{outline:var(--focus-ring);outline-offset:2px}
+.sign[data-active]{z-index:2}
+.sign[data-active] span{scale:1.14;box-shadow:0 0 0 2px var(--coral-site),0 10px 22px -6px oklch(.58 .175 29.5/.55)}
+@media(hover:hover) and (pointer:fine){.sign:hover{z-index:3}.sign:not([data-active]):hover span{scale:1.08}}
+@media(prefers-reduced-motion:reduce){.sign span{transition:none}}
+
 @media(hover:hover) and (pointer:fine){.item button:hover{background:var(--color-surface)}}
 @media(max-width:1023px){.frame{grid-template-columns:minmax(0,320px) minmax(0,1fr)}}
 /* the map on top, the list under it scrolls in its own box, so a picked name and its place are seen together */
