@@ -23,8 +23,8 @@ export default function DialPanels({ onNavigation, onTransfers, onRange, onSteps
     {all && <><ButtonPanel onButtons={onButtons} /><LayoutPanel /></>}
     <ColumnsView />
     <SpacingView />
-    {/* Every DialRoot of the site is without `productionEnabled`: the panels show with `npm run dev` only, never on the live site (25 Dec 2026) */}
-    <DialRoot position="bottom-right" theme="light" />
+    {/* `productionEnabled` on the pages' DialRoots: the panels show on the live site too (Tazo, 29 Dec 2026) */}
+    <DialRoot productionEnabled position="bottom-right" theme="light" />
     <DialTips tips={TIPS} />
   </>;
 }
