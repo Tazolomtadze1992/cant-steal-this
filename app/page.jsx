@@ -64,7 +64,7 @@ export default function Home() {
     <main id="top" className={h.main}>
       {video ? <HeroVideo inside={video === 'inside'} /> : <Banner look={pick.look} />}
 
-      <section className={h.section} id="products" aria-labelledby="products-title"><SectionHeading id="products-title" title="იპოვე შენთვის საჭირო პროდუქტი" />{bento !== 'now' ? <Bento look={bento} loan={loanPhoto} onLoan={toCalculator} /> : <div className="product-grid">
+      <section className={h.section} id="products" aria-labelledby="products-title"><SectionHeading id="products-title" title="პოპულარული პროდუქტები" />{bento !== 'now' ? <Bento look={bento} loan={loanPhoto} onLoan={toCalculator} /> : <div className="product-grid">
         <ProductCard kind="loan" title="მიიღე სესხი სახლიდან გაუსვლელად" background={<LoanRibbonBackground />} onExplore={toCalculator}><ArtStage width={733} height={698}><CredoPhoneVideo /></ArtStage></ProductCard>
         <ProductCard kind="split" title="და-ყა-ვი შენს ტემპში" onExplore={() => window.location.assign('/prototypes/dayavi')}><SplitPayment /></ProductCard>
         <MortgageCard />
